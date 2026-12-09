@@ -4,8 +4,7 @@ import { useSession } from './store/session'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { Home } from './ui/Home'
 
-const LabApp = lazy(() => import('./ui/LabApp'))
-const ExamReport = lazy(() => import('./ui/ExamReport').then((m) => ({ default: m.ExamReport })))
+const TerraApp = lazy(() => import('./terra/TerraApp'))
 
 function BootFallback() {
   return <div className="h-dvh w-full bg-[#070b14]" />
@@ -23,7 +22,7 @@ export default function App() {
         <Home />
       ) : (
         <Suspense fallback={<BootFallback />}>
-          {screen === 'report' ? <ExamReport /> : <LabApp />}
+          <TerraApp />
         </Suspense>
       )}
     </ErrorBoundary>

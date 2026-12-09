@@ -3,7 +3,13 @@ SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-# Licencja MechanicsVR
+# Licencja Terra Mathematica
+
+To repozytorium jest **Terra Mathematica**, edukacyjną grą VR do nauki matematyki. Program jest utworem zależnym od [MechanicsVR](https://github.com/AnnaSibi/MechanicsVR). Kod zostaje na licencji **AGPL-3.0-only**. To nie jest oficjalna wersja MechanicsVR.
+
+Poniższy tekst licencji jest przejęty z MechanicsVR i obowiązuje dalej, razem z tym wstępem.
+
+# Licencja przejęta z MechanicsVR
 
 Prawa majątkowe do programu i do dokumentacji ma **Politechnika Warszawska**.
 

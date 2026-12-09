@@ -34,7 +34,7 @@ jobs:
       - name: Build for GitHub Pages
         run: npm run build
         env:
-          VITE_BASE: /MechanicsVR/
+          VITE_BASE: /TerraMathematica/
 
       - name: SPA fallback and Jekyll bypass
         run: |
@@ -50,10 +50,13 @@ jobs:
           test -f dist/favicon.svg
           test -f dist/fonts/NotoSans.ttf
           test -f dist/wydzial-mechatroniki.png
-          test -f dist/narracja/modul-1/001.mp3
-          grep -q '/MechanicsVR/assets/' dist/index.html
-          grep -q '/MechanicsVR/fonts/NotoSans.ttf' dist/index.html
-          grep -q '/MechanicsVR/favicon.svg' dist/index.html
+          if [ -e dist/narracja ]; then
+            echo "physics narration recordings must not be published"
+            exit 1
+          fi
+          grep -q '/TerraMathematica/assets/' dist/index.html
+          grep -q '/TerraMathematica/fonts/NotoSans.ttf' dist/index.html
+          grep -q '/TerraMathematica/favicon.svg' dist/index.html
           if grep -E '(src|href)="/assets/|(src|href)="/favicon|(src|href)="/fonts/' dist/index.html; then
             echo "index.html still points at the domain root"
             exit 1

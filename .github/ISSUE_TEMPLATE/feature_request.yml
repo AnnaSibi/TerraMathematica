@@ -5,7 +5,7 @@ labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: Masz pomysł na nową funkcję lub usprawnienie dydaktyczne w MechanicsVR? Podziel się nim!
+      value: Masz pomysł na nową funkcję lub usprawnienie dydaktyczne w Terra Mathematica? Podziel się nim!
   - type: dropdown
     id: category
     attributes:

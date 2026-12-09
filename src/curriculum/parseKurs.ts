@@ -1,9 +1,6 @@
 import { parse } from 'yaml'
 import type { Vec3 } from '../lib/vec'
-import type { Goal, ModuleDef, ModuleId, Narration, PathId, SceneSpec, Step, StudentConsultation } from './types'
-import { LESSON_IDS } from './types'
-
-const MODULE_IDS: ModuleId[] = LESSON_IDS
+import type { Goal, ModuleDef, Narration, PathId, SceneSpec, Step, StudentConsultation } from './types'
 
 const GOAL_TYPES = new Set([
   'none',
@@ -204,8 +201,8 @@ export function parseStudentConsultations(value: unknown): StudentConsultation[]
 export function parseKursDocument(text: string, file: string): ModuleDef {
   const doc = rec(parse(text), file, 'plik')
   const id = doc.id
-  if (typeof id !== 'number' || !MODULE_IDS.includes(id as ModuleId)) {
-    fail(file, `id modułu ${String(id)} — brak go na liście lekcji z YAML`)
+  if (typeof id !== 'number' || !Number.isInteger(id) || id < 1) {
+    fail(file, `id modułu ${String(id)}`)
   }
   const list = doc.kroki ?? doc.steps
   if (!Array.isArray(list) || list.length === 0) fail(file, 'brak listy kroki')
@@ -215,10 +212,9 @@ export function parseKursDocument(text: string, file: string): ModuleDef {
     if (seen.has(step.id)) fail(file, `powtórzone id ${step.id}`)
     seen.add(step.id)
   }
-  const moduleId = id as ModuleId
-  const hasPractice = typeof doc.hasPractice === 'boolean' ? doc.hasPractice : moduleId <= 5
+  const hasPractice = doc.hasPractice === true
   return {
-    id: moduleId,
+    id,
     title: asString(doc.title, file, 'title'),
     subtitle: asString(doc.subtitle, file, 'subtitle'),
     color: asString(doc.color, file, 'color'),
@@ -230,24 +226,16 @@ export function parseKursDocument(text: string, file: string): ModuleDef {
   }
 }
 
-export function modulesFromTexts(
-  entries: { file: string; text: string }[],
-  options?: { requireAll?: boolean },
-): ModuleDef[] {
+export function modulesFromTexts(entries: { file: string; text: string }[]): ModuleDef[] {
   const modules = entries
     .filter((e) => e.file.endsWith('.yaml') || e.file.endsWith('.yml'))
     .map((e) => parseKursDocument(e.text, e.file))
     .sort((a, b) => a.id - b.id)
-  if (modules.length === 0) fail('docs/lekcje', 'nie ma plików *-teoria.yaml')
+  if (modules.length === 0) return []
   const ids = new Set<number>()
   for (const mod of modules) {
     if (ids.has(mod.id)) fail('docs/lekcje', `dwa pliki modułu ${mod.id}`)
     ids.add(mod.id)
-  }
-  if (options?.requireAll) {
-    for (const id of MODULE_IDS) {
-      if (!ids.has(id)) fail('docs/lekcje', `brak modułu ${id}`)
-    }
   }
   return modules
 }

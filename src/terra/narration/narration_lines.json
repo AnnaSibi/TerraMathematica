@@ -1,0 +1,244 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "copyright": "2026 Politechnika Warszawska",
+  "author": "dr inż. Anna Sibilska",
+  "series": "Terra Mathematica",
+  "tale": "Tajemnica Schodów do Złotej Bramy",
+  "note": "Każdy audioSlot to miejsce na późniejsze nagranie głosu dr inż. Anny Sibilskiej (klon ElevenLabs). recorded zostaje false, dopóki pliku nie ma w public/. Moduł nie używa innej syntezy mowy.",
+  "lines": [
+    {
+      "id": "01-poranek",
+      "chapter": 1,
+      "beat": "intro",
+      "speaker": "narrator",
+      "text": "Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą. W granatowo-złotej szacie stał tam, gdzie jeszcze wczoraj rosły tylko malwy.",
+      "audioSlot": "terra/narracja/rozdzial-1/01-poranek.webm",
+      "recorded": false
+    },
+    {
+      "id": "02-brama",
+      "chapter": 1,
+      "beat": "intro",
+      "speaker": "narrator",
+      "text": "W miejscu malw wznosiły się marmurowe schody. Na szczycie lśniła złota brama bez ścian i bez płotu. Obok czekali Iwo, Maria z niebieskim notatnikiem i łukiem oraz Jan z kredą i mieczem.",
+      "audioSlot": "terra/narracja/rozdzial-1/02-brama.webm",
+      "recorded": false
+    },
+    {
+      "id": "03-zaproszenie",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "jan",
+      "text": "Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej. Dziwne zaproszenie.",
+      "audioSlot": "terra/narracja/rozdzial-1/03-zaproszenie.webm",
+      "recorded": false
+    },
+    {
+      "id": "04-jeden-odcinek",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "euklides",
+      "text": "To Schody do Złotej Bramy. Nie są zwykłe. Cała droga od podnóża do bramy ma długość jednego odcinka.",
+      "audioSlot": "terra/narracja/rozdzial-1/04-jeden-odcinek.webm",
+      "recorded": false
+    },
+    {
+      "id": "05-polowy",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "euklides",
+      "text": "Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca.",
+      "audioSlot": "terra/narracja/rozdzial-1/05-polowy.webm",
+      "recorded": false
+    },
+    {
+      "id": "06-cala-droga",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "iwo",
+      "text": "To jest cała droga! Pierwszy krok: zamalowuję połowę.",
+      "audioSlot": "terra/narracja/rozdzial-1/06-cala-droga.webm",
+      "recorded": false
+    },
+    {
+      "id": "07-kolejne-kroki",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "iwo",
+      "text": "Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna trzydziesta druga!",
+      "audioSlot": "terra/narracja/rozdzial-1/07-kolejne-kroki.webm",
+      "recorded": false
+    },
+    {
+      "id": "08-zawsze-zostaje",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "iwo",
+      "text": "Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla. Zamalowane jest prawie wszystko. Ale zawsze, zawsze coś zostaje!",
+      "audioSlot": "terra/narracja/rozdzial-1/08-zawsze-zostaje.webm",
+      "recorded": false
+    },
+    {
+      "id": "09-nigdy",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "iwo",
+      "text": "To znaczy, że nigdy nie dojdę do bramy?",
+      "audioSlot": "terra/narracja/rozdzial-1/09-nigdy.webm",
+      "recorded": false
+    },
+    {
+      "id": "10-tak-blisko",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "euklides",
+      "text": "Dojdziesz tak blisko, jak tylko zechcesz. Nie chodzi o to, że dotykasz bramy. Chodzi o to, że możesz się do niej zbliżyć, jak chcesz, i że potem już nie odejdziesz dalej.",
+      "audioSlot": "terra/narracja/rozdzial-1/10-tak-blisko.webm",
+      "recorded": false
+    },
+    {
+      "id": "11-tysieczna",
+      "chapter": 1,
+      "beat": "iwo",
+      "speaker": "euklides",
+      "text": "Chcesz być od bramy bliżej niż o jedną tysięczną drogi? Zrób dziesięć kroków, bo dwa do potęgi dziesiątej to tysiąc dwadzieścia cztery. Chcesz bliżej niż o jedną milionową? Wystarczy dwadzieścia kroków.",
+      "audioSlot": "terra/narracja/rozdzial-1/11-tysieczna.webm",
+      "recorded": false
+    },
+    {
+      "id": "12-suma",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "maria",
+      "text": "Ile dokładnie jest zamalowane po pięciu krokach? Jedna druga plus jedna czwarta plus jedna ósma plus jedna szesnasta plus jedna trzydziesta druga równa się trzydzieści jeden trzydziestych drugich. Brakuje do całości jednej trzydziestej drugiej.",
+      "audioSlot": "terra/narracja/rozdzial-1/12-suma.webm",
+      "recorded": false
+    },
+    {
+      "id": "13-wzor",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "maria",
+      "text": "Po n krokach zamalowane jest jeden minus jeden przez dwa do n, a zostaje tylko jeden przez dwa do n.",
+      "audioSlot": "terra/narracja/rozdzial-1/13-wzor.webm",
+      "recorded": false
+    },
+    {
+      "id": "14-ciag",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "maria",
+      "text": "To jest ciąg. Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz. Nasz ciąg odległości do bramy ma wzór a n równa się jeden przez dwa do n.",
+      "audioSlot": "terra/narracja/rozdzial-1/14-ciag.webm",
+      "recorded": false
+    },
+    {
+      "id": "15-jeden-przez-n",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "iwo",
+      "text": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po n krokach zostaje jeden przez n?",
+      "audioSlot": "terra/narracja/rozdzial-1/15-jeden-przez-n.webm",
+      "recorded": false
+    },
+    {
+      "id": "16-drugi-ciag",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "maria",
+      "text": "Drugi ciąg to b n równa się jeden przez n. Dla n równego dziesięć jest jedna dziesiąta, dla n równego sto jest jedna setna, a dla n równego tysiąc jest jedna tysięczna.",
+      "audioSlot": "terra/narracja/rozdzial-1/16-drugi-ciag.webm",
+      "recorded": false
+    },
+    {
+      "id": "17-szybciej",
+      "chapter": 1,
+      "beat": "maria",
+      "speaker": "maria",
+      "text": "Oba ciągi zmierzają do zera, ale pierwszy robi to dużo szybciej. Dla n równego dziesięć pierwszy ma jeden przez dwa do dziesiątej, a drugi ma jeszcze jedną dziesiątą. Obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
+      "audioSlot": "terra/narracja/rozdzial-1/17-szybciej.webm",
+      "recorded": false
+    },
+    {
+      "id": "18-definicja",
+      "chapter": 1,
+      "beat": "jan",
+      "speaker": "jan",
+      "text": "Brama pyta o odległość, a potem o stopień. Mówimy, że ciąg a n ma granicę g, jeśli dla każdej liczby epsilon większej od zera istnieje takie N, że dla każdego n większego lub równego N zachodzi: wartość bezwzględna a n minus g jest mniejsza niż epsilon.",
+      "audioSlot": "terra/narracja/rozdzial-1/18-definicja.webm",
+      "recorded": false
+    },
+    {
+      "id": "19-epsilon-n",
+      "chapter": 1,
+      "beat": "jan",
+      "speaker": "jan",
+      "text": "Liczba epsilon to ta odległość, którą podajemy bramie. Liczba N to numer stopnia, od którego wszystkie wyrazy leżą już w tej odległości od granicy. Piszemy wtedy: granica a n równa się g.",
+      "audioSlot": "terra/narracja/rozdzial-1/19-epsilon-n.webm",
+      "recorded": false
+    },
+    {
+      "id": "20-pokaz",
+      "chapter": 1,
+      "beat": "jan",
+      "speaker": "maria",
+      "text": "Pokaż na przykładzie.",
+      "audioSlot": "terra/narracja/rozdzial-1/20-pokaz.webm",
+      "recorded": false
+    },
+    {
+      "id": "21-nierownosc",
+      "chapter": 1,
+      "beat": "jan",
+      "speaker": "jan",
+      "text": "Weźmy b n równa się jeden przez n i granicę zero. Warunek jeden przez n mniejsze niż epsilon jest równoważny n większe niż jeden przez epsilon. Nierówność jest ostra: przy równości jeszcze nie jesteśmy bliżej.",
+      "audioSlot": "terra/narracja/rozdzial-1/21-nierownosc.webm",
+      "recorded": false
+    },
+    {
+      "id": "22-sto-jeden",
+      "chapter": 1,
+      "beat": "gate",
+      "speaker": "jan",
+      "text": "Jeśli brama poda epsilon równe jednej setnej, potrzebuję n większe niż sto, więc biorę N równe sto jeden. Od stu pierwszego wyrazu wszystkie wyrazy są bliżej zera niż o jedną setną. Dla jednej tysięcznej wystarczy N równe tysiąc jeden.",
+      "audioSlot": "terra/narracja/rozdzial-1/22-sto-jeden.webm",
+      "recorded": false
+    },
+    {
+      "id": "23-nie-rowna-sie",
+      "chapter": 1,
+      "beat": "gate",
+      "speaker": "jan",
+      "text": "Definicja nie mówi, że wyrazy mają kiedykolwiek równać się granicy. Mówi tylko, że od pewnego miejsca są bliżej, niż ktokolwiek zażąda. Tak samo jeden przez dwa do n dąży do zera.",
+      "audioSlot": "terra/narracja/rozdzial-1/23-nie-rowna-sie.webm",
+      "recorded": false
+    },
+    {
+      "id": "24-miejsce",
+      "chapter": 1,
+      "beat": "gate",
+      "speaker": "iwo",
+      "text": "Czyli granica to miejsce, do którego droga zmierza. Nawet jeśli nigdy go nie dotknę.",
+      "audioSlot": "terra/narracja/rozdzial-1/24-miejsce.webm",
+      "recorded": false
+    },
+    {
+      "id": "25-bebn",
+      "chapter": 1,
+      "beat": "gate",
+      "speaker": "narrator",
+      "text": "Na trzech bębnach Złotej Bramy ustaw kod sztafety: K jeden, K dwa i K trzy.",
+      "audioSlot": "terra/narracja/rozdzial-1/25-bebn.webm",
+      "recorded": false
+    },
+    {
+      "id": "26-rodzaje",
+      "chapter": 1,
+      "beat": "opened",
+      "speaker": "euklides",
+      "text": "Właśnie tak. A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze.",
+      "audioSlot": "terra/narracja/rozdzial-1/26-rodzaje.webm",
+      "recorded": false
+    }
+  ]
+}

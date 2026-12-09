@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { MODULES } from '../curriculum'
-import type { Goal } from '../curriculum/types'
 import {
   SHAFT_HIT_RADIUS,
   TIP_HIT_RADIUS,
@@ -13,12 +11,6 @@ import {
   showZeroTipHandle,
   vectorMeshRaycast,
 } from './vectorGrab'
-
-function touchIds(goal: Goal): string[] {
-  if (goal.type === 'touch') return [goal.id]
-  if (goal.type === 'touch-any' || goal.type === 'touch-all') return [...goal.ids]
-  return []
-}
 
 describe('chwyt wektora', () => {
   const from: [number, number, number] = [0, 0, 0]
@@ -53,37 +45,6 @@ describe('chwyt wektora', () => {
     expect(vectorMeshRaycast({ pick: false })).toBe(false)
     expect(vectorMeshRaycast({})).toBe(true)
     expect(SHAFT_HIT_RADIUS).toBeCloseTo(0.34)
-  })
-
-  it('cele „dotknij wektor” mają walec 0.34, a original-a w 1.3 nie łapie promienia', () => {
-    const named = new Set(['1.2.04', '1.2.05', '1.2.06', '1.4.06'])
-    const seen = new Set<string>()
-    for (const mod of MODULES) {
-      for (const step of mod.steps) {
-        const ids = new Set(touchIds(step.goal))
-        for (const vector of step.scene.vectors) {
-          const label = `${step.id}/${vector.id}`
-          if (vector.pick === false) {
-            expect(showFatHitCylinder(vector), label).toBe(false)
-            expect(vectorMeshRaycast(vector), label).toBe(false)
-          } else {
-            expect(showFatHitCylinder(vector), label).toBe(true)
-            expect(vectorMeshRaycast(vector), label).toBe(true)
-          }
-          if (!ids.has(vector.id)) continue
-          expect(vector.pick, label).not.toBe(false)
-          expect(showFatHitCylinder(vector), label).toBe(true)
-          if (named.has(step.id)) seen.add(step.id)
-        }
-      }
-    }
-    expect([...seen].sort()).toEqual([...named].sort())
-    const lesson = MODULES.find((mod) => mod.id === 1)
-    for (const id of ['1.3.01', '1.3.02', '1.3.03', '1.3.04', '1.3.05']) {
-      const original = lesson?.steps.find((step) => step.id === id)?.scene.vectors.find((vector) => vector.id === 'original-a')
-      expect(original?.pick, id).toBe(false)
-      expect(showFatHitCylinder(original!), id).toBe(false)
-    }
   })
 
   it('przy długości poniżej progu scale zostawia kulkę na końcu', () => {

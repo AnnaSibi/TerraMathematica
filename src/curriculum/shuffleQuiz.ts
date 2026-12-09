@@ -1,4 +1,4 @@
-import { mulberry32, shuffle } from '../exercises/rng'
+import { mulberry32, shuffle } from '../lib/rng'
 import type { Step } from './types'
 
 /** Tasuje odpowiedzi quizu i przesuwa indeks poprawnej. Źródłowy krok zostaje nietknięty. */

@@ -1,9 +1,12 @@
-MechanicsVR
+Terra Mathematica
 Copyright (c) 2026 Politechnika Warszawska
 Autor: dr inż. Anna Sibilska
 
-Ten plik zbiera atrybucje zasobów osób trzecich.
+Utwór zależny od MechanicsVR (https://github.com/AnnaSibi/MechanicsVR).
 Kod programu: AGPL-3.0-only (LICENSE, LICENSES/AGPL-3.0-only.txt).
+To nie jest oficjalna wersja MechanicsVR.
+
+Ten plik zbiera atrybucje zasobów osób trzecich.
 Dokumentacja i testy: CC-BY-SA-4.0. Tekst w LICENSES/CC-BY-SA-4.0.txt.
 
 --------------------------------------------------------------------------------
@@ -50,24 +53,22 @@ public/favicon.svg
 
 Modele 3D
   W repozytorium nie ma plików glTF, GLB, STL, OBJ, FBX ani STEP.
-  Scena jest złożona z prymitywów Three.js. docs/projekt.md opisuje przyszły
-  import CAD i zastrzega, że model z katalogu producenta zostaje na licencji
-  tego katalogu. Żaden taki plik nie został dołączony, więc nie ma czego
-  atrybuować.
+  Scena rozdziału 1 jest złożona z prymitywów Three.js.
 
 Dźwięk
-  public/narracja/**/*.mp3 — nagrania głosu autora z projektu OMNIS2.
-  Prawa majątkowe: Politechnika Warszawska. Licencja programu: AGPL-3.0-only.
-  Metadane próbki public/narracja/modul-1/001.mp3 podają tylko koder
-  Lavf/Lavc, bez pola wykonawcy. Gdy pliku brakuje, sala czyta tekst przez
-  Web Speech API przeglądarki.
+  Nagrań lekcji mechaniki (public/narracja) w tym repozytorium nie ma.
+  Silnik mowy (Web Speech API) zostaje w src/lib/speech.ts dla przyszłych lekcji.
+
+  Moduł bajki (src/terra) nie używa Web Speech API. Kwestie są w
+  src/terra/narration/narration_lines.json. Slot audio czeka na nagranie
+  głosu dr inż. Anny Sibilskiej. Dopóki recorded jest false, widać tylko napisy.
 
 --------------------------------------------------------------------------------
 Zależności programu (bezpośrednie)
 --------------------------------------------------------------------------------
 
 Licencje odczytane z package-lock.json tej gałęzi. Przy dystrybucji paczki
-npm obowiązują licencje tych bibliotek, nie licencja MechanicsVR.
+npm obowiązują licencje tych bibliotek, nie licencja Terra Mathematica.
 
   @react-three/drei 10.7.8          MIT
   @react-three/fiber 9.7.0          MIT
@@ -87,6 +88,9 @@ npm obowiązują licencje tych bibliotek, nie licencja MechanicsVR.
   three 0.186.0                     MIT
   yaml 2.9.1                        ISC
   zustand 5.0.15                    MIT
+  peerjs 1.5.5                      MIT
+                                    Prototyp pokoju bajki (WebRTC). Broker
+                                    0.peerjs.com nie jest częścią repozytorium.
 
   @tailwindcss/vite 4.3.3           MIT
   @types/node 24.13.4               MIT
