@@ -5,6 +5,7 @@ import { ErrorBoundary } from './ui/ErrorBoundary'
 import { Home } from './ui/Home'
 
 const LabApp = lazy(() => import('./ui/LabApp'))
+const TerraApp = lazy(() => import('./terra/TerraApp'))
 const ExamReport = lazy(() => import('./ui/ExamReport').then((m) => ({ default: m.ExamReport })))
 
 function BootFallback() {
@@ -23,7 +24,7 @@ export default function App() {
         <Home />
       ) : (
         <Suspense fallback={<BootFallback />}>
-          {screen === 'report' ? <ExamReport /> : <LabApp />}
+          {screen === 'report' ? <ExamReport /> : screen === 'terra' ? <TerraApp /> : <LabApp />}
         </Suspense>
       )}
     </ErrorBoundary>

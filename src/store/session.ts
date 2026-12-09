@@ -24,7 +24,7 @@ export const SUCCEED_MS = 720
 export const FINISH_MS = 900
 
 export type Pose = { from: Vec3; to: Vec3 }
-export type ScreenId = 'home' | 'lab' | 'report'
+export type ScreenId = 'home' | 'lab' | 'report' | 'terra'
 export type TrackId = 'lesson' | 'practice' | 'exam'
 
 type SessionState = {
@@ -69,6 +69,8 @@ type SessionState = {
   enterLab: (moduleId: ModuleId) => void
   enterPractice: (moduleId: ModuleId) => void
   enterExam: () => void
+  enterTerra: () => void
+  exitTerra: () => void
   skipExamQuestion: () => void
   chooseMenu: (action: 'retry' | 'next' | 'sala') => void
   gotoStep: (index: number) => void
@@ -487,6 +489,18 @@ export const useSession = create<SessionState>((set, get) => ({
       ...runtimeFrom(first, 0),
     })
     queueMicrotask(() => get().speakCurrent())
+  },
+
+  enterTerra: () => {
+    cancelPending()
+    stopSpeech()
+    set({ screen: 'terra' })
+  },
+
+  exitTerra: () => {
+    cancelPending()
+    stopSpeech()
+    set({ screen: 'home' })
   },
 
   skipExamQuestion: () => {

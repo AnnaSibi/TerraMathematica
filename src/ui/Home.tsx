@@ -1,6 +1,7 @@
 import { Headphones, VolumeX } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { APP_NAME, ANNOTATION, ATTRIBUTION, AUTHOR } from '../content/credits'
+import { TERRA_AUTHOR, TERRA_CHAPTERS, TERRA_SERIES, TERRA_TALE } from '../terra/chapters'
 import { MODULES, PATHS } from '../curriculum'
 import { modulesByChapter, START_CHAPTER_ID } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
@@ -19,6 +20,7 @@ export function Home() {
   const enterLab = useSession((s) => s.enterLab)
   const enterPractice = useSession((s) => s.enterPractice)
   const enterExam = useSession((s) => s.enterExam)
+  const enterTerra = useSession((s) => s.enterTerra)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
   const [questUrls, setQuestUrls] = useState<string[]>([])
@@ -78,6 +80,20 @@ export function Home() {
             </Button>
           </div>
         </header>
+
+        <section className="mt-6 max-w-3xl">
+          <article className="rounded-2xl border border-amber-300/40 bg-[#1a1408]/85 p-5 backdrop-blur">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-amber-200/90">{TERRA_SERIES}</p>
+            <h2 className="mt-1 font-serif text-2xl text-white sm:text-3xl">{TERRA_TALE}</h2>
+            <p className="mt-2 text-sm text-amber-50/90">
+              Rozdział 1 z 5. {TERRA_CHAPTERS[0]?.title}. Poranna Złota Brama, trzy poziomy: Iwo, Maria i Jan.
+            </p>
+            <p className="mt-1 text-sm text-slate-300">Autorstwo: {TERRA_AUTHOR}</p>
+            <Button className="mt-4" variant="gold" onClick={() => enterTerra()}>
+              Wejdź do ogrodu
+            </Button>
+          </article>
+        </section>
 
         <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">
           {CHAPTERS.map((item) => {
