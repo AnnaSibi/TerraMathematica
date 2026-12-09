@@ -5,13 +5,13 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Terra Mathematica — Tajemnica Schodów do Złotej Bramy
 
-Prototyp modułu bajki w MechanicsVR. Autorstwo: dr inż. Anna Sibilska. Seria Terra Mathematica. Na razie jest **rozdział 1** z pięciu: połowienie drogi, ciągi \(a_n = 1/2^n\) i \(b_n = 1/n\), granica z \(\varepsilon\) i \(N\).
+Rozdział 1 gry Terra Mathematica, zbudowanej na MechanicsVR. Autor: dr inż. Anna Sibilska. Seria Terra Mathematica. Na razie jest **rozdział 1** z pięciu (Schody połówkowe): połowienie drogi, ciągi \(a_n = 1/2^n\) i \(b_n = 1/n\), granica z \(\varepsilon\) i \(N\).
 
 Rozdziały 2–5 są w spisie, ale bez zadań. Brama rozdziału 1 otwiera tylko tablicę „w przygotowaniu”.
 
 ## Uruchomienie
 
-Z katalogu repozytorium, tak jak reszta sali:
+Z katalogu repozytorium. Ekran startowy to spis Terra Mathematica.
 
 ```bash
 npm install
@@ -19,6 +19,8 @@ npm run dev
 ```
 
 Serwer jest na HTTPS, port **43141**. Na pulpicie: [https://127.0.0.1:43141](https://127.0.0.1:43141), zaakceptuj certyfikat, na stronie głównej **Wejdź do ogrodu**.
+
+Opublikowana gra: [https://annasibi.github.io/TerraMathematica/](https://annasibi.github.io/TerraMathematica/). Build Pages ustawia bazę Vite `/TerraMathematica/` (`VITE_BASE` w `.github/workflows/pages.yml`).
 
 ```bash
 npm test

@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from 'vite'
 
 const PORT = 43141
 
-/** Pusty lub `/` zostawia serwer deweloperski i zwykły build w korzeniu. GitHub Pages ustawia `/MechanicsVR/`. */
+/** Pusty lub `/` zostawia serwer deweloperski i zwykły build w korzeniu. GitHub Pages ustawia `/TerraMathematica/`. */
 function pagesBase(): string {
   const raw = process.env.VITE_BASE?.trim()
   if (!raw || raw === '/') return '/'
@@ -49,7 +49,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     basicSsl({
-      name: 'mechanicsvr-lan',
+      name: 'terramathematica-lan',
       domains: ['localhost', '127.0.0.1', '::1', ...lanIps()],
     }),
     lanHostsPlugin(),

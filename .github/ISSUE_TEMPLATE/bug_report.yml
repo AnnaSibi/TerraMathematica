@@ -5,7 +5,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Dziękujemy za zgłoszenie błędu w MechanicsVR!
+      value: Dziękujemy za zgłoszenie błędu w Terra Mathematica!
   - type: input
     id: lesson
     attributes:

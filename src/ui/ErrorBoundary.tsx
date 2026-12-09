@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { APP_NAME } from '../content/credits'
+import { TERRA_SERIES } from '../terra/chapters'
 
 type Props = { children: ReactNode }
 type State = { error: Error | null }
@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div className="flex h-dvh flex-col gap-3 overflow-auto bg-[#070b14] px-6 py-8 text-slate-100">
         <p className="text-[11px] uppercase tracking-[0.2em] text-rose-300">Błąd aplikacji</p>
-        <h1 className="font-serif text-2xl text-white">{APP_NAME} nie wstała</h1>
+        <h1 className="font-serif text-2xl text-white">{TERRA_SERIES} nie wstała</h1>
         <p className="max-w-xl text-sm leading-relaxed text-slate-300">
           Odśwież stronę w Meta Browser (przytrzymaj i Reload). Jeśli wraca, skopiuj komunikat poniżej.
         </p>

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { modulesFromTexts, stepsFromKroki } from '../src/curriculum/parseKurs'
 import type { ModuleDef, Step } from '../src/curriculum/types'
@@ -10,6 +10,7 @@ function moduleIdOf(text: string): number | undefined {
 
 /** Odczyt teorii z docs/lekcje plus kroki z bliźniaczych plików ćwiczeń. */
 export function loadKursDir(dir: string): ModuleDef[] {
+  if (!existsSync(dir)) return []
   const names = readdirSync(dir).filter((name) => name.endsWith('.yaml') || name.endsWith('.yml'))
   const teoria = names.filter((name) => !name.includes('-cwiczenia.'))
   const extras = new Map<number, Step[]>()

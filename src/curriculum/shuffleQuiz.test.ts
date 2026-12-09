@@ -1,10 +1,21 @@
+// SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+// SPDX-License-Identifier: CC-BY-SA-4.0
+
 import { describe, expect, it } from 'vitest'
-import { getModule } from './index'
+import { emptyScene, say, type Step } from './types'
 import { shuffleQuizOptions } from './shuffleQuiz'
 
-describe('kolejność odpowiedzi w quizie', () => {
-  const source = getModule(1).steps.find((step) => step.id === '1.e.02')!
+const source: Step = {
+  id: 'quiz',
+  section: 'quiz',
+  title: 'Quiz',
+  mode: 'goal',
+  narration: say(''),
+  scene: emptyScene(2),
+  goal: { type: 'quiz', options: ['(3, 1)', 'a', 'b', 'c'], correct: 0 },
+}
 
+describe('kolejność odpowiedzi w quizie', () => {
   it('zostawia treść poprawnej odpowiedzi i nie rusza oryginału', () => {
     expect(source.goal.type).toBe('quiz')
     if (source.goal.type !== 'quiz') return
@@ -25,6 +36,5 @@ describe('kolejność odpowiedzi w quizie', () => {
       if (step.goal.type === 'quiz') indexes.add(step.goal.correct)
     }
     expect(indexes.size).toBeGreaterThan(1)
-    expect(indexes.has(0) && indexes.size === 1).toBe(false)
   })
 })

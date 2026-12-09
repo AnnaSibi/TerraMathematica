@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 
 import { describe, expect, it } from 'vitest'
-import { TERRA_AUTHOR } from '../chapters'
+import { TERRA_AUTHOR, TERRA_CHAPTER1, TERRA_CHAPTERS } from '../chapters'
 import { NARRATION, linesFor } from './lines'
 import { playLine } from './play'
 
@@ -28,5 +28,10 @@ describe('kwestie rozdziału 1', () => {
     expect(all).toContain('trzydzieści jeden trzydziestych drugich')
     expect(all).toContain('sto jeden')
     expect(all.includes('Sibilska-Mroziewicz')).toBe(false)
+  })
+
+  it('zostawia grywalny tylko rozdział 1, Schody połówkowe', () => {
+    expect(TERRA_CHAPTER1).toBe('Schody połówkowe')
+    expect(TERRA_CHAPTERS.map((chapter) => chapter.available)).toEqual([true, false, false, false, false])
   })
 })

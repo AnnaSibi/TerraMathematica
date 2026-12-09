@@ -43,7 +43,7 @@ export function loadBundledModules(): ModuleDef[] {
   } catch {
     return []
   }
-  if (!teoria || typeof teoria !== 'object') return []
+  if (!teoria || typeof teoria !== 'object' || Object.keys(teoria).length === 0) return []
   const extras = new Map<number, Step[]>()
   for (const [file, text] of Object.entries(cwiczenia)) {
     if (file.endsWith('/00-egzamin-cwiczenia.yaml')) continue
@@ -53,10 +53,7 @@ export function loadBundledModules(): ModuleDef[] {
     if (steps.length) extras.set(id, steps)
   }
   return withExerciseSteps(
-    modulesFromTexts(
-      Object.entries(teoria).map(([file, text]) => ({ file, text })),
-      { requireAll: true },
-    ),
+    modulesFromTexts(Object.entries(teoria).map(([file, text]) => ({ file, text }))),
     extras,
   )
 }

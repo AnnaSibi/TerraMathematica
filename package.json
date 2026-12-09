@@ -1,9 +1,9 @@
 {
-  "name": "mechanicsvr",
+  "name": "terramathematica",
   "private": true,
   "version": "1.0.0",
   "license": "AGPL-3.0-only",
-  "description": "Wirtualne laboratorium mechaniki ogólnej (WebXR): 35 lekcji w sali — preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika.",
+  "description": "Terra Mathematica — edukacyjna gra VR do nauki matematyki. Rozdział 1: schody połówkowe. Zbudowane na MechanicsVR.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 43141",

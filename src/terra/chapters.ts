@@ -17,6 +17,8 @@ export type TerraChapter = {
 export const TERRA_SERIES = 'Terra Mathematica'
 export const TERRA_TALE = 'Tajemnica Schodów do Złotej Bramy'
 export const TERRA_AUTHOR = 'dr inż. Anna Sibilska'
+/** Krótka nazwa grywalnego modułu rozdziału 1. */
+export const TERRA_CHAPTER1 = 'Schody połówkowe'
 
 export const TERRA_CHAPTERS: readonly TerraChapter[] = [
   { id: 1, title: 'Schody, które dzielą drogę na pół', available: true },

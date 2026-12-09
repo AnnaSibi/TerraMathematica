@@ -51,7 +51,7 @@ export function TerraHud() {
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col">
       <header className="pointer-events-auto flex flex-wrap items-center gap-2 bg-[#1a1408]/75 px-3 py-2 text-amber-50">
         <Button variant="ghost" size="sm" data-testid="terra-back" onClick={() => useSession.getState().exitTerra()}>
-          Sala
+          Rozdziały
         </Button>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{TERRA_SERIES}</p>
