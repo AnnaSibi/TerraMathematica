@@ -3,18 +3,25 @@
 
 import script from './narracja.json'
 import type { CastId } from './cast'
+import { castLine } from './cast'
 import type { RoundId } from './relayBook'
+import { shownLine } from './wzory'
 
 export type SpeakerName = 'Narrator' | 'Euklides' | 'Iwo' | 'Maria' | 'Jan'
 
 export type NarrBeat = {
   speaker: SpeakerName
+  /** Cytat z tekstu książeczki (OCR). Służy testowi podciągu. */
   text: string
+  /** Tekst na ekranie. Wzory są w {{ }} i nie zawierają glifów OCR. */
+  display: string
   /** Kto czyta na głos. Narrator i postacie poboczne należą do Euklidesa. */
   owner: CastId
+  /** Poziom pytania zamiast nagłówka „Pytanie do dzieci” albo „A dla starszych”. */
+  levels: readonly CastId[]
 }
 
-type RawBeat = { speaker: SpeakerName; text: string }
+type RawBeat = { speaker: SpeakerName; text: string; display?: string; levels?: CastId[] }
 
 const OWNER: Record<SpeakerName, CastId> = {
   Narrator: 'euklides',
@@ -25,7 +32,21 @@ const OWNER: Record<SpeakerName, CastId> = {
 }
 
 function beats(rows: readonly RawBeat[]): NarrBeat[] {
-  return rows.map((row) => ({ speaker: row.speaker, text: row.text, owner: OWNER[row.speaker] }))
+  return rows.map((row) => ({
+    speaker: row.speaker,
+    text: row.text,
+    display: row.display ?? row.text,
+    owner: OWNER[row.speaker],
+    levels: row.levels ?? [],
+  }))
+}
+
+export function beatShown(beat: NarrBeat): string {
+  return shownLine(beat.display)
+}
+
+export function levelCaption(beat: NarrBeat): string {
+  return beat.levels.map((cast) => castLine(cast)).join(', ')
 }
 
 export type ChapterScript = {

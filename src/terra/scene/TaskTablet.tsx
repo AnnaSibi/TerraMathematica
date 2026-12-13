@@ -8,6 +8,7 @@ import { FONT } from '../../lab/font'
 import type { GameState } from '../game'
 import { ROOM_ALPHABET } from '../roomCode'
 import { chapterBook, quizFor, type Choice } from '../story/book'
+import { beatShown, levelCaption } from '../story/narracja'
 import { canAdvanceBeat, currentBeat } from '../story/play'
 import { CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { waitingLabel } from '../story/play'
@@ -144,7 +145,7 @@ function StoryPlates() {
   const beat = currentBeat(story)
   const text =
     beat
-      ? `${beat.speaker}. ${beat.text}`
+      ? `${levelCaption(beat) ? `${levelCaption(beat)}. ` : ''}${beat.speaker}. ${beatShown(beat)}`
       : story.phase === 'quiz' && quizCast && !story.quizDone[quizCast]
         ? `${quizCast}. ${quizFor(story.chapter, quizCast).map((item) => item.prompt).join(' ')}`
         : story.phase === 'relay'

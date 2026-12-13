@@ -76,7 +76,8 @@
         },
         {
           "speaker": "Iwo",
-          "text": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ?"
+          "text": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ?",
+          "display": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po n krokach zostaje {{1/n}}?"
         },
         {
           "speaker": "Maria",
@@ -84,7 +85,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Ale pierwszy robi to dużo szybciej. Dla 𝑛 = 10 mamy 2110 ≈ 0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie."
+          "text": "Ale pierwszy robi to dużo szybciej. Dla 𝑛 = 10 mamy 2110 ≈ 0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
+          "display": "Ale pierwszy robi to dużo szybciej. Dla n = 10 mamy {{1/2^10}} ≈ 0,00098, a przy tym samym n drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie."
         },
         {
           "speaker": "Jan",
@@ -124,11 +126,20 @@
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?"
+          "text": "Pytanie do dzieci: Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?",
+          "display": "Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?",
+          "levels": [
+            "iwo"
+          ]
         },
         {
           "speaker": "Narrator",
-          "text": "A dla starszych: jak działa definicja granicy z 𝜀 i 𝑁 i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?"
+          "text": "A dla starszych: jak działa definicja granicy z 𝜀 i 𝑁 i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
+          "display": "Jak działa definicja granicy z ε i N i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
         }
       ],
       "bridge": [
@@ -159,7 +170,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą. Tu 𝑟 = 4."
+          "text": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą. Tu 𝑟 = 4.",
+          "display": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby r, zwanej różnicą. Tu r = 4."
         },
         {
           "speaker": "Iwo",
@@ -183,7 +195,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem."
+          "text": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem.",
+          "display": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem."
         },
         {
           "speaker": "Maria",
@@ -191,7 +204,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0."
+          "text": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0.",
+          "display": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli {{a_{n+1} − a_n > 0}}."
         },
         {
           "speaker": "Iwo",
@@ -199,11 +213,13 @@
         },
         {
           "speaker": "Jan",
-          "text": "Zacznijmy od ciągu arytmetycznego. Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞."
+          "text": "Zacznijmy od ciągu arytmetycznego. Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞.",
+          "display": "Zacznijmy od ciągu arytmetycznego. Jeśli r > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞."
         },
         {
           "speaker": "Jan",
-          "text": "Ciekawiej jest z ciągiem 𝑞 𝑛 . Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0."
+          "text": "Ciekawiej jest z ciągiem 𝑞 𝑛 . Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0.",
+          "display": "Ciekawiej jest z ciągiem {{q^n}}. Jeśli |q| < 1, to {{q^n → 0}}."
         },
         {
           "speaker": "Jan",
@@ -223,11 +239,20 @@
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na których za każdym razem mnożymy?"
+          "text": "Pytanie do dzieci: Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na których za każdym razem mnożymy?",
+          "display": "Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na których za każdym razem mnożymy?",
+          "levels": [
+            "iwo"
+          ]
         },
         {
           "speaker": "Narrator",
-          "text": "A dla starszych: dlaczego 𝑞 𝑛 → 0 dla |𝑞| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?"
+          "text": "A dla starszych: dlaczego 𝑞 𝑛 → 0 dla |𝑞| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
+          "display": "Dlaczego {{q^n → 0}} dla |q| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
         }
       ],
       "bridge": [
@@ -250,11 +275,13 @@
         },
         {
           "speaker": "Maria",
-          "text": "To jest wyrażenie (1 + 𝑛1 ) !"
+          "text": "To jest wyrażenie (1 + 𝑛1 ) !",
+          "display": "To jest wyrażenie {{(1 + 1/n)^n}}!"
         },
         {
           "speaker": "Maria",
-          "text": "Dla 𝑛 = 1 mamy 2. Dla 𝑛 = 2 mamy 2,25. Dla 𝑛 = 3 jest około 2,370."
+          "text": "Dla 𝑛 = 1 mamy 2. Dla 𝑛 = 2 mamy 2,25. Dla 𝑛 = 3 jest około 2,370.",
+          "display": "Dla n = 1 mamy 2. Dla n = 2 mamy 2,25. Dla n = 3 jest około 2,370."
         },
         {
           "speaker": "Iwo",
@@ -278,19 +305,23 @@
         },
         {
           "speaker": "Jan",
-          "text": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 ."
+          "text": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 .",
+          "display": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania ε i N."
         },
         {
           "speaker": "Maria",
-          "text": "A jak tego użyć do ciągu 3𝑛+1"
+          "text": "A jak tego użyć do ciągu 3𝑛+1",
+          "display": "A jak tego użyć do ciągu {{(3n + 1)/(n + 2)}}?"
         },
         {
           "speaker": "Jan",
-          "text": "Dzielimy licznik i mianownik przez 𝑛:"
+          "text": "Dzielimy licznik i mianownik przez 𝑛:",
+          "display": "Dzielimy licznik i mianownik przez n:"
         },
         {
           "speaker": "Iwo",
-          "text": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞"
+          "text": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞ ∞ = 1? Nie wolno?",
+          "display": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞ = 1}}? Nie wolno?"
         },
         {
           "speaker": "Euklides",
@@ -306,19 +337,23 @@
         },
         {
           "speaker": "Maria",
-          "text": "Pokaż ∞ − ∞"
+          "text": "Pokaż ∞ − ∞",
+          "display": "Pokaż ∞ − ∞"
         },
         {
           "speaker": "Jan",
-          "text": "Weźmy 𝑛2 + 𝑛 − 𝑛. Obydwa składniki rosną do nieskończoności."
+          "text": "Weźmy 𝑛2 + 𝑛 − 𝑛. Obydwa składniki rosną do nieskończoności.",
+          "display": "Weźmy {{√(n^2 + n) − n}}. Obydwa składniki rosną do nieskończoności."
         },
         {
           "speaker": "Iwo",
-          "text": "A 1∞ ?"
+          "text": "A 1∞ ?",
+          "display": "A {{1^∞}}?"
         },
         {
           "speaker": "Jan",
-          "text": "To właśnie nasza liczba 𝑒"
+          "text": "To właśnie nasza liczba 𝑒",
+          "display": "To właśnie nasza liczba e"
         },
         {
           "speaker": "Iwo",
@@ -330,15 +365,25 @@
         },
         {
           "speaker": "Euklides",
-          "text": "O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach."
+          "text": "O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach.",
+          "display": "O liczbie e opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach."
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech?"
+          "text": "Pytanie do dzieci: Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech?",
+          "display": "Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech?",
+          "levels": [
+            "iwo"
+          ]
         },
         {
           "speaker": "Narrator",
-          "text": "A dla starszych: √ dlaczego ∞ ∞ i1 ∞ nazywamy symbolami nieoznaczonymi i jak 𝑛2 + 𝑛 − 𝑛 pokazuje, że ∞ − ∞ nie musi być zerem?"
+          "text": "A dla starszych: √ dlaczego ∞ ∞ i1 ∞ nazywamy symbolami nieoznaczonymi i jak 𝑛2 + 𝑛 − 𝑛 pokazuje, że ∞ − ∞ nie musi być zerem?",
+          "display": "Dlaczego {{∞/∞}} i {{1^∞}} nazywamy symbolami nieoznaczonymi i jak {{√(n^2 + n) − n}} pokazuje, że ∞ − ∞ nie musi być zerem?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
         }
       ],
       "bridge": [
@@ -373,7 +418,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie."
+          "text": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
+          "display": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w samym punkcie."
         },
         {
           "speaker": "Euklides",
@@ -381,7 +427,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest"
+          "text": "Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest 𝑥 0,99998. To zmierza do jedynki. A 𝑒 𝑥−1 : dla 𝑥 = 1 jest około 1,718, dla 𝑥 = 0,5 około 1,297, dla 𝑥 = 0,1 około 1,0517, dla 𝑥 = 0,01 około 1,00502 i dla 𝑥 = 0,001 około 1,0005. Też do jedynki!",
+          "display": "Dla x = 1 mamy {{(sin x)/x}} ≈ 0,8415, dla x = 0,5 wychodzi 0,9589, dla x = 0,1 jest 0,99833, dla x = 0,01 jest 0,99998. To zmierza do jedynki. A {{(e^x − 1)/x}}: dla x = 1 jest około 1,718, dla x = 0,5 około 1,297, dla x = 0,1 około 1,0517, dla x = 0,01 około 1,00502 i dla x = 0,001 około 1,0005. Też do jedynki!"
         },
         {
           "speaker": "Jan",
@@ -393,7 +440,8 @@
         },
         {
           "speaker": "Jan",
-          "text": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 ."
+          "text": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 .",
+          "display": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu {{0/0}}."
         },
         {
           "speaker": "Iwo",
@@ -401,7 +449,8 @@
         },
         {
           "speaker": "Maria",
-          "text": "Czyli wiele granic typu 00 to właściwie pochodne"
+          "text": "Czyli wiele granic typu 00 to właściwie pochodne",
+          "display": "Czyli wiele granic typu {{0/0}} to właściwie pochodne"
         },
         {
           "speaker": "Maria",
@@ -421,11 +470,20 @@
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2 −4 , gdy podchodzimy do dziury z lewej i z prawej strony?"
+          "text": "Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2 −4 , gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "display": "Co się dzieje z wysokością mostu {{(x^2 − 4)/(x − 2)}}, gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "levels": [
+            "iwo"
+          ]
         },
         {
           "speaker": "Narrator",
-          "text": "A dla starszych: dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu 00 ?"
+          "text": "A dla starszych: dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu 00 ?",
+          "display": "Dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu {{0/0}}?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
         }
       ],
       "bridge": [
@@ -548,11 +606,20 @@
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala?"
+          "text": "Pytanie do dzieci: Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala?",
+          "display": "Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala?",
+          "levels": [
+            "iwo"
+          ]
         },
         {
           "speaker": "Narrator",
-          "text": "A dla starszych: dlaczego granica ilorazu 𝑥+sin 𝑥 𝑥 istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w regule?"
+          "text": "A dla starszych: dlaczego granica ilorazu 𝑥+sin 𝑥 𝑥 istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w regule?",
+          "display": "Dlaczego granica ilorazu {{(x + sin x)/x}} istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w regule?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
         }
       ],
       "bridge": [

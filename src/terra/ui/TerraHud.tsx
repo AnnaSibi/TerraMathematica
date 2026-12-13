@@ -10,7 +10,9 @@ import { detailText, objectiveText, phaseTitle } from '../game'
 import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
+import { levelCaption } from '../story/narracja'
 import { canAdvanceBeat, currentBeat, waitingLabel, type StoryState } from '../story/play'
+import { FormulaText } from './FormulaText'
 import { relayCode } from '../story/relayBook'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
 import { playLine } from '../narration/play'
@@ -545,7 +547,15 @@ function NarrationLine({
         Rozdział {story.chapter}. {book.title} · {beat.speaker}
         {beat.speaker === 'Narrator' ? ' · czyta Euklides' : ''}
       </p>
-      <p className={`mt-2 max-h-[28vh] overflow-y-auto text-lg leading-relaxed ${dim ? 'text-amber-100/70' : 'text-white'}`}>{beat.text}</p>
+      {beat.levels.length > 0 && (
+        <p className="mt-1 text-xs text-amber-100" data-testid="terra-level">
+          {levelCaption(beat)}
+        </p>
+      )}
+      <FormulaText
+        display={beat.display}
+        className={`mt-2 max-h-[28vh] overflow-y-auto text-lg leading-relaxed ${dim ? 'text-amber-100/70' : 'text-white'}`}
+      />
       {owns && (
         <Button className="mt-3 h-12 px-5" data-testid="terra-next-scene" onClick={onSay}>
           Powiedziane
@@ -581,6 +591,7 @@ function QuizForm({
         if (first && second) onSubmit([first, second])
       }}
     >
+      <p className="text-xs uppercase tracking-wide text-amber-200">{castLine(cast)}</p>
       {items.map((item, index) => (
         <fieldset key={item.prompt} className="space-y-1">
           <legend className="text-sm">{item.prompt}</legend>

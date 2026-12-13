@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest'
 import { chamberCode, type ChamberId } from '../math/chambers'
 import bookletRaw from './ksiazeczka.txt?raw'
 import { quizKey } from './book'
-import { allNarrationBeats, chapterScript } from './narracja'
+import { allNarrationBeats, beatShown, chapterScript } from './narracja'
+import { FORMULA_FIXES } from './wzory'
 import { actingCast, canAdvanceBeat, initialStory, reduceStory, waitingLabel } from './play'
 import { relayCode, round3Gap, round3Gate } from './relayBook'
 import { cmp, rat } from '../math/rational'
@@ -103,6 +104,34 @@ describe('książeczka', () => {
     const booklet = bookletRaw.replace(/\f/g, '\n').replace(/-\n\s*/g, '').replace(/\s+/g, ' ')
     for (const beat of allNarrationBeats()) {
       expect(booklet.includes(beat.text), beat.text.slice(0, 80)).toBe(true)
+    }
+  })
+
+  it('pokazywany tekst nie ma glifów OCR, a wzór jest zapisany czytelnie', () => {
+    const booklet = bookletRaw.replace(/\f/g, '\n').replace(/-\n\s*/g, '').replace(/\s+/g, ' ')
+    const maths = /[\u{1D400}-\u{1D7FF}]/u
+    for (const beat of allNarrationBeats()) {
+      const shown = beatShown(beat)
+      expect(shown, shown.slice(0, 80)).not.toMatch(maths)
+      expect(shown).not.toContain('A dla starszych')
+      expect(shown).not.toContain('Pytanie do dzieci')
+      expect(shown).not.toContain('{{')
+    }
+    for (const fix of FORMULA_FIXES) {
+      expect(booklet.includes(fix.ocr), fix.ocr).toBe(true)
+      expect(fix.plain).not.toMatch(maths)
+      const beat = allNarrationBeats().find((item) => item.text.includes(fix.ocr) && beatShown(item).includes(fix.plain))
+      expect(beat, `${fix.ocr} → ${fix.plain}`).toBeTruthy()
+    }
+    const older = allNarrationBeats().filter((beat) => beat.text.startsWith('A dla starszych'))
+    expect(older).toHaveLength(5)
+    for (const beat of older) {
+      expect(beat.levels).toEqual(['maria', 'jan'])
+    }
+    const younger = allNarrationBeats().filter((beat) => beat.text.startsWith('Pytanie do dzieci'))
+    expect(younger).toHaveLength(5)
+    for (const beat of younger) {
+      expect(beat.levels).toEqual(['iwo'])
     }
   })
 })
