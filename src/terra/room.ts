@@ -3,6 +3,21 @@
 
 import type { NetMessage, PeerProgress } from './game'
 import { peerIdForCode } from './roomCode'
+import type { CastId } from './story/cast'
+import type { StoryAction, StoryState } from './story/play'
+
+export type TableSnapshot = {
+  seats: Partial<Record<CastId, string>>
+  story: StoryState
+}
+
+export type TableMessage =
+  | { kind: 'seat'; client: string; cast: CastId }
+  | { kind: 'seat-deny'; client: string; cast: CastId }
+  | { kind: 'story'; cast: CastId; action: StoryAction }
+  | { kind: 'table'; seats: Partial<Record<CastId, string>>; story: StoryState }
+
+export type RoomMessage = NetMessage | TableMessage
 
 /**
  * Pokój prototypu.
@@ -17,7 +32,7 @@ export type LinkStatus = {
 }
 
 export type RoomLink = {
-  send: (message: NetMessage) => void
+  send: (message: RoomMessage) => void
   close: () => void
 }
 
@@ -29,7 +44,7 @@ type Wire = {
   on(event: 'error', cb: () => void): void
 }
 
-function asMessage(data: unknown): NetMessage | null {
+function asMessage(data: unknown): RoomMessage | null {
   if (!data || typeof data !== 'object') return null
   const kind = (data as { kind?: unknown }).kind
   if (kind === 'hello') return { kind: 'hello' }
@@ -44,6 +59,9 @@ function asMessage(data: unknown): NetMessage | null {
     if (!progress || (progress.from !== 'child' && progress.from !== 'parent')) return null
     return { kind: 'progress', progress }
   }
+  if (kind === 'seat' || kind === 'seat-deny' || kind === 'story' || kind === 'table') {
+    return data as TableMessage
+  }
   return null
 }
 
@@ -52,11 +70,13 @@ export function connectRoom(opts: {
   code: string
   hostRole?: 'child' | 'parent'
   getSnapshot: () => PeerProgress
-  onMessage: (message: NetMessage) => void
+  onMessage: (message: RoomMessage) => void
   onStatus: (status: LinkStatus) => void
+  table?: boolean
+  getTable?: () => TableSnapshot
 }): RoomLink {
   let closed = false
-  const conns: { open: boolean; send: (data: NetMessage) => void; close: () => void }[] = []
+  const conns: { open: boolean; send: (data: RoomMessage) => void; close: () => void }[] = []
   let destroyPeer: (() => void) | null = null
   const status: LinkStatus = {
     broker: 'łączenie z PeerJS',
@@ -66,7 +86,7 @@ export function connectRoom(opts: {
   const emit = () => {
     if (!closed) opts.onStatus({ ...status })
   }
-  const send = (message: NetMessage) => {
+  const send = (message: RoomMessage) => {
     if (closed) return
     channel?.postMessage(message)
     for (const conn of conns) {
@@ -78,8 +98,14 @@ export function connectRoom(opts: {
     emit()
   }
   const welcome = () => {
-    if (opts.mode !== 'host' || !opts.hostRole) return
+    if (opts.mode !== 'host') return
     markPartner()
+    if (opts.table && opts.getTable) {
+      const table = opts.getTable()
+      send({ kind: 'table', seats: table.seats, story: table.story })
+      return
+    }
+    if (!opts.hostRole) return
     send({
       kind: 'assign',
       youAre: opts.hostRole === 'child' ? 'parent' : 'child',
@@ -100,7 +126,7 @@ export function connectRoom(opts: {
       opts.onMessage(message)
       if (message.kind !== 'open') markPartner()
     }
-    if (opts.mode === 'guest') channel.postMessage({ kind: 'hello' } satisfies NetMessage)
+    if (opts.mode === 'guest') channel.postMessage({ kind: 'hello' } satisfies RoomMessage)
   } catch {
     status.note = 'Ta przeglądarka nie otworzyła kanału lokalnego. Zostaje PeerJS.'
   }
@@ -108,7 +134,7 @@ export function connectRoom(opts: {
   const wire = (conn: Wire) => {
     const entry = {
       open: false,
-      send: (data: NetMessage) => conn.send(data),
+      send: (data: RoomMessage) => conn.send(data),
       close: () => conn.close(),
     }
     conns.push(entry)

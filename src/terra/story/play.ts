@@ -1,0 +1,227 @@
+// SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { chamberCode, type ChamberId } from '../math/chambers'
+import { chapterBook, quizFor, type Choice } from './book'
+import { CAST_LABEL, castLine, type CastId, type SolverId } from './cast'
+import { relayStepValue, type RoundId } from './relayBook'
+
+export type StoryPhase = 'scene' | 'quiz' | 'relay' | 'chamber' | 'finale'
+
+export type GuideNote = {
+  cast: SolverId
+  given: string
+  ok: boolean
+  key: string
+  why: string
+}
+
+export type StoryState = {
+  chapter: RoundId
+  phase: StoryPhase
+  scene: number
+  quizDone: Partial<Record<SolverId, true>>
+  relayTurn: 0 | 1 | 2
+  relayGot: [number | null, number | null, number | null]
+  chamberStep: number
+  drums: [number, number, number]
+  drumFocus: 0 | 1 | 2
+  chamberOpen: boolean
+  note: string
+  guide: GuideNote[]
+}
+
+export type StoryAction =
+  | { type: 'next' }
+  | { type: 'quiz'; picks: readonly [Choice, Choice] }
+  | { type: 'relay'; value: number }
+  | { type: 'drum'; id: string }
+  | { type: 'open-chamber' }
+
+const SOLVERS: readonly SolverId[] = ['iwo', 'maria', 'jan']
+
+export function initialStory(): StoryState {
+  return {
+    chapter: 1,
+    phase: 'scene',
+    scene: 0,
+    quizDone: {},
+    relayTurn: 0,
+    relayGot: [null, null, null],
+    chamberStep: 0,
+    drums: [0, 0, 0],
+    drumFocus: 0,
+    chamberOpen: false,
+    note: 'Euklides czyta pierwszą scenę.',
+    guide: [],
+  }
+}
+
+export function currentChamber(state: StoryState): ChamberId | null {
+  if (state.phase !== 'chamber') return null
+  return chapterBook(state.chapter).chambers[state.chamberStep] ?? null
+}
+
+export function waitingLabel(state: StoryState): string {
+  if (state.phase === 'scene') return 'Czekamy na Euklidesa. On prowadzi czytanie.'
+  if (state.phase === 'quiz') {
+    const left = SOLVERS.filter((cast) => !state.quizDone[cast])
+    if (left.length === 0) return 'Quiz zamknięty.'
+    return `Czekamy na: ${left.map(castLine).join(', ')}.`
+  }
+  if (state.phase === 'relay') return `Czekamy na: ${castLine(SOLVERS[state.relayTurn])}.`
+  if (state.phase === 'chamber') return 'Czekamy, aż brama komnaty otworzy się na właściwy kod.'
+  return 'Opowieść jest przeczytana.'
+}
+
+function note(state: StoryState, text: string, guide: GuideNote[] = state.guide): StoryState {
+  return { ...state, note: text, guide }
+}
+
+function freshQuiz(state: StoryState, chapter: RoundId, scene: number, phase: StoryPhase): StoryState {
+  return {
+    ...state,
+    chapter,
+    phase,
+    scene,
+    quizDone: {},
+    relayTurn: 0,
+    relayGot: [null, null, null],
+    chamberStep: 0,
+    drums: [0, 0, 0],
+    chamberOpen: false,
+  }
+}
+
+function afterRelay(state: StoryState): StoryState {
+  const chambers = chapterBook(state.chapter).chambers
+  if (chambers.length === 0) return nextChapter(state)
+  return note(
+    { ...state, phase: 'chamber', chamberStep: 0, drums: [0, 0, 0], chamberOpen: false },
+    `Sztafeta zamknięta. Komnata: kod z komnaty, nie z rundy.`,
+  )
+}
+
+function nextChapter(state: StoryState): StoryState {
+  if (state.chapter === 5) {
+    return note({ ...state, phase: 'finale' }, 'Złota Brama stoi otworem.')
+  }
+  const chapter = (state.chapter + 1) as RoundId
+  return note(freshQuiz(state, chapter, 0, 'scene'), `Rozdział ${chapter}. ${chapterBook(chapter).title}`)
+}
+
+function applyDrum(drums: [number, number, number], focus: 0 | 1 | 2, id: string): [number, number, number] | null {
+  const digit = new RegExp(`^drum-${focus}-digit-([0-9])$`).exec(id)
+  const back = id === `drum-${focus}-back`
+  const set = new RegExp(`^drum-${focus}-set-(\\d+)$`).exec(id)
+  const step = new RegExp(`^drum-${focus}-([mp])(\\d+)$`).exec(id)
+  const next: [number, number, number] = [drums[0], drums[1], drums[2]]
+  if (digit) {
+    const grown = next[focus] * 10 + Number(digit[1])
+    if (grown <= 9999) next[focus] = grown
+    return next
+  }
+  if (back) {
+    next[focus] = Math.floor(next[focus] / 10)
+    return next
+  }
+  if (set) {
+    next[focus] = Math.min(9999, Math.max(0, Number(set[1])))
+    return next
+  }
+  if (step) {
+    const sign = step[1] === 'm' ? -1 : 1
+    next[focus] = Math.min(9999, Math.max(0, next[focus] + sign * Number(step[2])))
+    return next
+  }
+  return null
+}
+
+export function reduceStory(state: StoryState, cast: CastId, action: StoryAction): StoryState {
+  if (state.phase === 'finale') return state
+  if (action.type === 'next') {
+    if (cast !== 'euklides') return note(state, 'Dalej prowadzi Euklides.')
+    if (state.phase !== 'scene') return note(state, waitingLabel(state))
+    const book = chapterBook(state.chapter)
+    if (state.scene + 1 < book.scenes.length) {
+      return note({ ...state, scene: state.scene + 1 }, 'Następna scena.')
+    }
+    return note({ ...state, phase: 'quiz', quizDone: {} }, 'Quiz. Każdy rozwiązuje swoje pytania.')
+  }
+  if (action.type === 'quiz') {
+    if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')
+    if (state.quizDone[cast]) return note(state, 'Twoje odpowiedzi są już złożone.')
+    const items = quizFor(state.chapter, cast)
+    const ok = items.every((item, index) => item.answer === action.picks[index])
+    const guide = [
+      ...state.guide,
+      ...items.map((item, index) => ({
+        cast,
+        given: action.picks[index],
+        ok: item.answer === action.picks[index],
+        key: item.answer,
+        why: item.why,
+      })),
+    ]
+    if (!ok) return note(state, 'Któraś odpowiedź nie zgadza się z kluczem. Sprawdź i złóż jeszcze raz.', guide)
+    const quizDone = { ...state.quizDone, [cast]: true as const }
+    const all = SOLVERS.every((solver) => quizDone[solver])
+    if (!all) return note({ ...state, quizDone }, 'Odpowiedzi złożone. Czekamy na resztę zespołu.', guide)
+    return note(
+      { ...state, quizDone, phase: 'relay', relayTurn: 0, relayGot: [null, null, null] },
+      'Quiz zamknięty. Sztafeta: najpierw Iwo.',
+      guide,
+    )
+  }
+  if (action.type === 'relay') {
+    if (state.phase !== 'relay' || cast === 'euklides') return note(state, waitingLabel(state))
+    if (SOLVERS[state.relayTurn] !== cast) return note(state, waitingLabel(state))
+    const expected = relayStepValue(state.chapter, state.relayTurn)
+    const book = chapterBook(state.chapter)
+    const guide = [
+      ...state.guide,
+      {
+        cast,
+        given: String(action.value),
+        ok: action.value === expected,
+        key: String(expected),
+        why: book.relayWhy[state.relayTurn],
+      },
+    ]
+    if (action.value !== expected) return note(state, 'To nie jest wynik z karty sztafety.', guide)
+    const relayGot: [number | null, number | null, number | null] = [state.relayGot[0], state.relayGot[1], state.relayGot[2]]
+    relayGot[state.relayTurn] = action.value
+    if (state.relayTurn < 2) {
+      const relayTurn = (state.relayTurn + 1) as 1 | 2
+      return note({ ...state, relayGot, relayTurn }, `K${state.relayTurn + 1} przyjęte. Teraz ${CAST_LABEL[SOLVERS[relayTurn]].name}.`, guide)
+    }
+    return afterRelay(note({ ...state, relayGot }, 'Kod sztafety się zgadza.', guide))
+  }
+  if (action.type === 'drum' || action.type === 'open-chamber') {
+    if (state.phase !== 'chamber') return note(state, waitingLabel(state))
+    if (cast === 'euklides') return note(state, 'Euklides nie ustawia bębnów. Widzi klucz i podpowiada.')
+    const chamber = currentChamber(state)
+    if (chamber == null) return state
+    if (action.type === 'drum') {
+      const focus = /^drum-focus-([012])$/.exec(action.id)
+      if (focus) return { ...state, drumFocus: Number(focus[1]) as 0 | 1 | 2 }
+      const drums = applyDrum(state.drums, state.drumFocus, action.id)
+      if (!drums) return state
+      return { ...state, drums, chamberOpen: false, note: `Bębny [${drums.join(', ')}].` }
+    }
+    const code = chamberCode(chamber)
+    if (state.drums[0] !== code[0] || state.drums[1] !== code[1] || state.drums[2] !== code[2]) {
+      return note(state, `Bębny [${state.drums.join(', ')}] nie otwierają komnaty.`)
+    }
+    const book = chapterBook(state.chapter)
+    const chamberStep = state.chamberStep + 1
+    if (chamberStep < book.chambers.length) {
+      return note(
+        { ...state, chamberStep, drums: [0, 0, 0], chamberOpen: false },
+        'Komnata otwarta. Następna komnata tego rozdziału.',
+      )
+    }
+    return nextChapter({ ...state, chamberOpen: true })
+  }
+  return state
+}

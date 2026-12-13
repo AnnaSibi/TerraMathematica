@@ -8,6 +8,7 @@ import { useEffect } from 'react'
 import { useTerra } from '../store'
 import { autoView, VIEWS, type ViewId } from '../views'
 import { terraXr } from '../xr'
+import { ChamberRoom } from './ChamberRoom'
 import { Garden } from './Garden'
 
 type OrbitHandle = {
@@ -50,31 +51,59 @@ function DeskOrbit() {
       enableDamping
       makeDefault
       dampingFactor={0.08}
-      minDistance={2.2}
-      maxDistance={24}
+      minDistance={1.1}
+      maxDistance={30}
       target={[0.15, 1.05, 4.3]}
     />
   )
 }
 
+function ChamberWheel() {
+  const gl = useThree((state) => state.gl)
+  const chamberId = useTerra((state) => state.chamber.id)
+  const chamberAct = useTerra((state) => state.chamberAct)
+  useEffect(() => {
+    if (chamberId == null) return
+    const element = gl.domElement
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      event.stopPropagation()
+      chamberAct(event.deltaY > 0 ? 'along-p1' : 'along-m1')
+    }
+    element.addEventListener('wheel', onWheel, { capture: true, passive: false })
+    return () => element.removeEventListener('wheel', onWheel, { capture: true })
+  }, [chamberId, gl, chamberAct])
+  return null
+}
+
 export function TerraCanvas() {
   const game = useTerra((s) => s.game)
+  const chamber = useTerra((s) => s.chamber)
+  const drumFocus = useTerra((s) => s.drumFocus)
   const viewLock = useTerra((s) => s.viewLock)
   const act = useTerra((s) => s.act)
-  const view = viewLock ?? autoView(game)
+  const view = chamber.id != null ? 'komnata' : (viewLock ?? autoView(game))
   return (
     <Canvas
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      camera={{ position: VIEWS.ogrod.pos, fov: 48, near: 0.08, far: 80 }}
+      camera={{ position: VIEWS.ogrod.pos, fov: 48, near: 0.05, far: 240 }}
       onCreated={({ gl }) => {
         gl.setClearColor('#b7d4ef')
         gl.domElement.style.touchAction = 'none'
       }}
     >
       <XR store={terraXr}>
-        <Garden game={game} onAct={act} />
+        {chamber.id == null ? (
+          <Garden game={game} onAct={act} drumFocus={drumFocus} />
+        ) : (
+          <>
+            <color attach="background" args={['#101820']} />
+            <ChamberRoom chamber={chamber} />
+          </>
+        )}
         <DeskOrbit />
+        <ChamberWheel />
         <CameraRig view={view} />
       </XR>
     </Canvas>

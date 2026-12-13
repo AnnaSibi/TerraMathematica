@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { parseDrumId } from './drums'
 import type { Action } from './game'
 import type { GameState } from './game'
 
@@ -42,11 +43,8 @@ export function actionFromId(id: string): Action | null {
     const sign = jan[1] === 'm' ? -1 : 1
     return { type: 'jan-n', delta: sign * Number(jan[2]) }
   }
-  const drum = /^drum-([012])-([mp])(\d+)$/.exec(id)
-  if (drum) {
-    const sign = drum[2] === 'm' ? -1 : 1
-    return { type: 'drum', index: Number(drum[1]) as 0 | 1 | 2, delta: sign * Number(drum[3]) }
-  }
+  const drum = parseDrumId(id)
+  if (drum) return drum
   const goto = /^goto-(\d+)$/.exec(id)
   if (goto) return { type: 'goto-step', step: Number(goto[1]) }
   return null
@@ -89,20 +87,8 @@ export function taskList(s: GameState): { id: string; label: string }[] {
         { id: 'confirm-k3', label: 'Zatwierdź N' },
         line,
       ]
-    case 'gate': {
-      const drums = [0, 1, 2].flatMap((index) => {
-        const name = `K${index + 1}`
-        return [
-          { id: `drum-${index}-m100`, label: `${name} −100` },
-          { id: `drum-${index}-m10`, label: `${name} −10` },
-          { id: `drum-${index}-m1`, label: `${name} −1` },
-          { id: `drum-${index}-p1`, label: `${name} +1` },
-          { id: `drum-${index}-p10`, label: `${name} +10` },
-          { id: `drum-${index}-p100`, label: `${name} +100` },
-        ]
-      })
-      return [...drums, { id: 'open', label: 'Otwórz bramę' }, line]
-    }
+    case 'gate':
+      return [{ id: 'open', label: 'Otwórz bramę' }, line]
     case 'opened':
       return [line]
   }

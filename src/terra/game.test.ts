@@ -84,6 +84,19 @@ describe('rozdział 1, solo', () => {
     expect(open.drums).toEqual([4, 10, 101])
     expect(open.gateOpen).toBe(true)
     expect(open.phase).toBe('opened')
+
+    const typed = play(
+      [
+        { type: 'drum-set', index: 0, value: 4 },
+        { type: 'drum-digit', index: 1, digit: 1 },
+        { type: 'drum-digit', index: 1, digit: 0 },
+        { type: 'drum-set', index: 2, value: 101 },
+        { type: 'open-gate' },
+      ],
+      done,
+    )
+    expect(typed.drums).toEqual([4, 10, 101])
+    expect(typed.gateOpen).toBe(true)
   })
 
   it('odrzuca zbyt małe i zbyt duże n oraz N = 100', () => {

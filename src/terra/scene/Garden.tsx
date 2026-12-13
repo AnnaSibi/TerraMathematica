@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Sky, Text } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
-import type { Group, Mesh } from 'three'
+import { Billboard, Sky, Text } from '@react-three/drei'
 import { WorldLabel } from '../../lab/WorldLabel'
 import { FONT } from '../../lab/font'
 import { nextChapter } from '../chapters'
@@ -35,6 +32,9 @@ import {
 } from '../math/geometry'
 import { formatRat } from '../math/rational'
 import { janCheckLine, speedLine } from '../math/relay'
+import type { DrumIndex } from '../drums'
+import { ChamberMenu } from './ChamberRoom'
+import { CodeDrums } from './CodeDrums'
 import { StoryFigure } from './Figures'
 import { TaskTablet } from './TaskTablet'
 
@@ -48,7 +48,15 @@ const FLOWERS: [number, number, number, string][] = [
   [-3.6, 0, -1.2, '#c86b9a'],
 ]
 
-export function Garden({ game, onAct }: { game: GameState; onAct: (id: string) => void }) {
+export function Garden({
+  game,
+  onAct,
+  drumFocus,
+}: {
+  game: GameState
+  onAct: (id: string) => void
+  drumFocus: DrumIndex
+}) {
   const paint = shownPaint(game)
   const step = shownStep(game)
   const placed = shownPlaced(game)
@@ -147,9 +155,22 @@ export function Garden({ game, onAct }: { game: GameState; onAct: (id: string) =
         {`zostaje ${formatRat(span.remaining)}`}
       </WorldLabel>
       <Axis placed={placed} />
+      <StairLengths />
       <Board game={game} />
-      <Gate open={game.gateOpen} drums={game.drums} onAct={onAct} />
-      {game.gateOpen && <NextSign />}
+      <CodeDrums
+        variant="gate"
+        gateZ={GATE_Z}
+        drums={game.drums}
+        focus={drumFocus}
+        open={game.gateOpen}
+        onAct={onAct}
+        motto="Podaj mi odległość, a wskażę ci stopień"
+        status={game.phase === 'gate' || game.phase === 'opened' ? (game.feedback ?? undefined) : undefined}
+      />
+      {game.gateOpen && <NextSign onAct={onAct} />}
+      <group position={[-6.2, 1.55, 3.6]} rotation={[0, Math.PI / 2, 0]}>
+        <ChamberMenu onAct={onAct} />
+      </group>
       <group position={iwoPosition(iwoAt)}>
         <StoryFigure who="iwo" remote={game.role === 'parent'} />
       </group>
@@ -161,7 +182,7 @@ export function Garden({ game, onAct }: { game: GameState; onAct: (id: string) =
       </group>
       <group position={[1.55, 0, GATE_Z - 0.7]}>
         <StoryFigure who="euklides" />
-        <WorldLabel position={[0, 2.05, 0]} fontSize={0.12}>
+        <WorldLabel position={[0, 1.72, 0]} fontSize={0.1}>
           Euklides
         </WorldLabel>
       </group>
@@ -205,20 +226,55 @@ function Axis({ placed }: { placed: number }) {
               <sphereGeometry args={[0.045, 12, 12]} />
               <meshStandardMaterial color="#e2b657" emissive="#e2b657" emissiveIntensity={0.35} />
             </mesh>
-            <WorldLabel position={[a[0] - 0.28, 0.28 + (n % 4) * 0.14, a[2]]} fontSize={0.07} color="#f0d78c">
-              {formatRat(aN(n))}
-            </WorldLabel>
             <mesh position={b}>
               <sphereGeometry args={[0.045, 12, 12]} />
               <meshStandardMaterial color="#7ec8f0" emissive="#7ec8f0" emissiveIntensity={0.3} />
             </mesh>
-            <WorldLabel position={[b[0] + 0.32, 0.28 + (n % 4) * 0.14, b[2]]} fontSize={0.07} color="#d7f1ff">
-              {formatRat(bN(n))}
-            </WorldLabel>
           </group>
         )
       })}
+      {placed > 0 && (
+        <Billboard position={[AXIS_WORLD.x + 0.72, 1.15, AXIS_WORLD.z + 1.1]}>
+          <Text
+            font={FONT}
+            fontSize={0.055}
+            color="#f6edd8"
+            anchorX="left"
+            anchorY="top"
+            outlineWidth={0.003}
+            outlineColor="#1a1408"
+            raycast={() => null}
+          >
+            {['n    1/2^n    1/n', ...Array.from({ length: placed }, (_, index) => {
+              const n = index + 1
+              return `${n}    ${formatRat(aN(n))}    ${formatRat(bN(n))}`
+            })].join('\n')}
+          </Text>
+        </Billboard>
+      )}
     </group>
+  )
+}
+
+function StairLengths() {
+  return (
+    <Billboard position={[-1.55, 1.35, 3.1]}>
+      <Text
+        font={FONT}
+        fontSize={0.055}
+        color="#f6edd8"
+        anchorX="left"
+        anchorY="middle"
+        outlineWidth={0.003}
+        outlineColor="#1a1408"
+        raycast={() => null}
+      >
+        {Array.from({ length: VISIBLE_STEPS }, (_, index) => {
+          const step = index + 1
+          return `${step}    ${formatRat(stepLength(step))}`
+        }).join('\n')}
+      </Text>
+    </Billboard>
   )
 }
 
@@ -246,107 +302,29 @@ function Board({ game }: { game: GameState }) {
   )
 }
 
-function Gate({
-  open,
-  drums,
-  onAct,
-}: {
-  open: boolean
-  drums: [number, number, number]
-  onAct: (id: string) => void
-}) {
-  return (
-    <group>
-      {([-1, 1] as const).map((side) => (
-        <Door key={side} side={side} open={open} />
-      ))}
-      {([-0.72, 0.72] as const).map((x) => (
-        <mesh key={x} position={[x, 1.15, GATE_Z]}>
-          <cylinderGeometry args={[0.08, 0.1, 2.3, 10]} />
-          <meshStandardMaterial color="#e2b657" metalness={0.62} roughness={0.28} />
-        </mesh>
-      ))}
-      <mesh position={[0, 2.25, GATE_Z]}>
-        <boxGeometry args={[1.7, 0.12, 0.12]} />
-        <meshStandardMaterial color="#f0d78c" metalness={0.55} roughness={0.3} />
-      </mesh>
-      <WorldLabel position={[0, 2.55, GATE_Z]} fontSize={0.09}>
-        Podaj mi odległość, a wskażę ci stopień
-      </WorldLabel>
-      {drums.map((value, index) => (
-        <Drum key={index} index={index as 0 | 1 | 2} value={value} onAct={onAct} />
-      ))}
-    </group>
-  )
-}
-
-function Door({ side, open }: { side: -1 | 1; open: boolean }) {
-  const ref = useRef<Group>(null)
-  useFrame(() => {
-    const group = ref.current
-    if (!group) return
-    const target = open ? side * -1.15 : 0
-    group.rotation.y += (target - group.rotation.y) * 0.08
-  })
-  return (
-    <group ref={ref} position={[side * 0.66, 0, GATE_Z]}>
-      <mesh position={[-side * 0.3, 0.95, 0]}>
-        <boxGeometry args={[0.6, 1.85, 0.07]} />
-        <meshStandardMaterial
-          color="#f0d78c"
-          metalness={0.58}
-          roughness={0.25}
-          emissive="#8a5a10"
-          emissiveIntensity={open ? 0.45 : 0.12}
-        />
-      </mesh>
-    </group>
-  )
-}
-
-function Drum({ index, value, onAct }: { index: 0 | 1 | 2; value: number; onAct: (id: string) => void }) {
-  const ref = useRef<Mesh>(null)
-  useFrame(() => {
-    const mesh = ref.current
-    if (!mesh) return
-    const target = value * 0.8
-    mesh.rotation.y += (target - mesh.rotation.y) * 0.12
-  })
-  return (
-    <group position={[(index - 1) * 0.95, 0.85, GATE_Z - 1.35]}>
-      <mesh
-        ref={ref}
-        onClick={(event) => {
-          event.stopPropagation()
-          onAct(`drum-${index}-p1`)
-        }}
-      >
-        <cylinderGeometry args={[0.28, 0.28, 0.7, 16]} />
-        <meshStandardMaterial color="#d7b15a" metalness={0.7} roughness={0.25} />
-      </mesh>
-      <WorldLabel position={[0, 0.55, 0]} fontSize={0.16}>
-        {String(value)}
-      </WorldLabel>
-      <WorldLabel position={[0, -0.5, 0]} fontSize={0.08}>
-        {`K${index + 1}`}
-      </WorldLabel>
-    </group>
-  )
-}
-
-function NextSign() {
+function NextSign({ onAct }: { onAct: (id: string) => void }) {
   const chapter = nextChapter(1)
   return (
-    <group position={[0, 1.3, GATE_Z + 1.1]}>
+    <group position={[0, 1.35, GATE_Z + 1.15]}>
       <mesh>
-        <boxGeometry args={[2.2, 0.7, 0.08]} />
+        <boxGeometry args={[2.4, 0.95, 0.08]} />
         <meshStandardMaterial color="#fff8ea" emissive="#e2b657" emissiveIntensity={0.25} />
       </mesh>
-      <WorldLabel position={[0, 0.16, 0.06]} fontSize={0.1}>
-        {chapter ? `Rozdział ${chapter.id}` : 'Dalej'}
+      <WorldLabel position={[0, 0.28, 0.06]} fontSize={0.09}>
+        {chapter ? `Rozdział ${chapter.id} — w przygotowaniu` : 'w przygotowaniu'}
       </WorldLabel>
-      <WorldLabel position={[0, -0.08, 0.06]} fontSize={0.07}>
-        {chapter ? `${chapter.title} — w przygotowaniu` : 'w przygotowaniu'}
+      <mesh
+        position={[0, -0.16, 0.06]}
+        onClick={(event) => {
+          event.stopPropagation()
+          onAct('chamber-3')
+        }}
+      >
+        <boxGeometry args={[1.7, 0.28, 0.04]} />
+        <meshStandardMaterial color="#243044" emissive="#e2b657" emissiveIntensity={0.25} />
+      </mesh>
+      <WorldLabel position={[0, -0.16, 0.1]} fontSize={0.08}>
+        Komnata Bramy
       </WorldLabel>
     </group>
   )

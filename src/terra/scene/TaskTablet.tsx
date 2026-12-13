@@ -3,11 +3,15 @@
 
 import { Billboard, Text } from '@react-three/drei'
 import { useXR } from '@react-three/xr'
+import { useState } from 'react'
 import { FONT } from '../../lab/font'
 import type { GameState } from '../game'
-import { taskList } from '../tasks'
 import { ROOM_ALPHABET } from '../roomCode'
+import { chapterBook, quizFor, type Choice } from '../story/book'
+import { CAST_ORDER, castLine, type CastId } from '../story/cast'
+import { waitingLabel } from '../story/play'
 import { useTerra } from '../store'
+import { taskList } from '../tasks'
 
 function PlateButton({
   label,
@@ -51,12 +55,17 @@ export function TaskTablet({ game }: { game: GameState }) {
   const inXR = useXR((state) => state.session != null)
   const act = useTerra((s) => s.act)
   const startSolo = useTerra((s) => s.startSolo)
-  const host = useTerra((s) => s.host)
   const join = useTerra((s) => s.join)
   const appendDraft = useTerra((s) => s.appendDraft)
   const backspaceDraft = useTerra((s) => s.backspaceDraft)
   const draft = useTerra((s) => s.joinDraft)
+  const table = useTerra((s) => s.table)
+  const pickCast = useTerra((s) => s.pickCast)
+  const openTable = useTerra((s) => s.openTable)
+  const joinTable = useTerra((s) => s.joinTable)
+  const roomCode = useTerra((s) => s.roomCode)
   if (!inXR) return null
+  const full = !!table && CAST_ORDER.every((cast) => table.seats[cast])
   const tasks = game.phase === 'lobby' ? [] : taskList(game)
   return (
     <Billboard position={[-3.7, 1.65, 1.1]} follow>
@@ -64,13 +73,24 @@ export function TaskTablet({ game }: { game: GameState }) {
         <boxGeometry args={[2.35, game.phase === 'lobby' ? 2.5 : 2.15, 0.06]} />
         <meshStandardMaterial color="#e7d7b8" roughness={0.85} />
       </mesh>
-      {game.phase === 'lobby' ? (
+      {full && table && table.story.phase !== 'chamber' ? (
+        <StoryPlates />
+      ) : game.phase === 'lobby' ? (
         <group>
-          <PlateButton label="Gram sam" position={[-0.55, 0.95, 0]} onPress={startSolo} />
-          <PlateButton label="Jestem dzieckiem" position={[0.55, 0.95, 0]} onPress={() => host('child')} />
-          <PlateButton label="Jestem rodzicem" position={[-0.55, 0.74, 0]} onPress={() => host('parent')} />
-          <PlateButton label={`Dołącz ${draft || '----'}`} position={[0.55, 0.74, 0]} onPress={join} />
-          <PlateButton label="Cofnij znak" position={[0, 0.52, 0]} onPress={backspaceDraft} width={1.4} />
+          {CAST_ORDER.map((cast, index) => (
+            <PlateButton
+              key={cast}
+              label={castLine(cast).split(' · ')[0]}
+              width={0.52}
+              position={[-0.78 + (index % 4) * 0.52, 1.15, 0]}
+              onPress={() => pickCast(cast as CastId)}
+            />
+          ))}
+          <PlateButton label="Załóż czwórkę" position={[-0.55, 0.95, 0]} onPress={openTable} />
+          <PlateButton label="Dołącz czwórkę" position={[0.55, 0.95, 0]} onPress={joinTable} />
+          <PlateButton label={roomCode ? `Kod ${roomCode}` : 'Gram sam'} position={[0, 0.74, 0]} width={1.6} onPress={startSolo} />
+          <PlateButton label={`Stary pokój ${draft || '----'}`} position={[0, 0.52, 0]} width={1.6} onPress={join} />
+          <PlateButton label="Cofnij znak" position={[0, 0.32, 0]} onPress={backspaceDraft} width={1.4} />
           {ROOM_ALPHABET.split('').map((char, index) => {
             const col = index % 8
             const row = Math.floor(index / 8)
@@ -102,5 +122,77 @@ export function TaskTablet({ game }: { game: GameState }) {
         </group>
       )}
     </Billboard>
+  )
+}
+
+function StoryPlates() {
+  const table = useTerra((state) => state.table)
+  const storyAct = useTerra((state) => state.storyAct)
+  const [picks, setPicks] = useState<[Choice | '', Choice | '']>(['', ''])
+  const [value, setValue] = useState(0)
+  if (!table?.self) return null
+  const story = table.story
+  const book = chapterBook(story.chapter)
+  const mine = table.self
+  const turn = (['iwo', 'maria', 'jan'] as const)[story.relayTurn]
+  const text =
+    story.phase === 'scene'
+      ? book.scenes[story.scene]
+      : story.phase === 'quiz' && mine !== 'euklides'
+        ? quizFor(story.chapter, mine).map((item) => item.prompt).join(' ')
+        : story.phase === 'relay'
+          ? book.relay[story.relayTurn]
+          : waitingLabel(story)
+  return (
+    <group>
+      <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.04} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
+        {`${waitingLabel(story)} ${text}`.slice(0, 320)}
+      </Text>
+      {story.phase === 'scene' && mine === 'euklides' && (
+        <PlateButton label="Dalej" position={[0, -0.7, 0]} onPress={() => storyAct({ type: 'next' })} />
+      )}
+      {story.phase === 'quiz' && mine !== 'euklides' && !story.quizDone[mine] && (
+        <group>
+          {([0, 1] as const).map((index) =>
+            (['A', 'B', 'C'] as const).map((letter, column) => (
+              <PlateButton
+                key={`${index}${letter}`}
+                label={`${index + 1}${letter}`}
+                width={0.32}
+                position={[-0.7 + column * 0.36, -0.35 - index * 0.28, 0]}
+                onPress={() => {
+                  const next: [Choice | '', Choice | ''] = [picks[0], picks[1]]
+                  next[index] = letter
+                  setPicks(next)
+                }}
+              />
+            )),
+          )}
+          <PlateButton
+            label="Złóż"
+            position={[0.85, -0.5, 0]}
+            width={0.5}
+            onPress={() => {
+              if (picks[0] && picks[1]) storyAct({ type: 'quiz', picks: [picks[0], picks[1]] })
+            }}
+          />
+        </group>
+      )}
+      {story.phase === 'relay' && mine === turn && (
+        <group>
+          <PlateButton label={String(value)} position={[-0.7, -0.45, 0]} width={0.6} onPress={() => setValue(0)} />
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit, index) => (
+            <PlateButton
+              key={digit}
+              label={String(digit)}
+              width={0.28}
+              position={[-0.2 + (index % 5) * 0.32, -0.35 - Math.floor(index / 5) * 0.28, 0]}
+              onPress={() => setValue((current) => Math.min(9999, current * 10 + digit))}
+            />
+          ))}
+          <PlateButton label="Złóż" position={[0, -0.95, 0]} onPress={() => storyAct({ type: 'relay', value })} />
+        </group>
+      )}
+    </group>
   )
 }
