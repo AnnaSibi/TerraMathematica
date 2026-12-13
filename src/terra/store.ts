@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { create } from 'zustand'
+import { INITIAL_CHAMBER, reduceChamber, type ChamberState } from './chamber'
+import type { DrumIndex } from './drums'
 import {
   INITIAL_GAME,
   reduce,
@@ -22,6 +24,8 @@ type TerraState = {
   joinDraft: string
   link: LinkStatus
   sound: boolean
+  chamber: ChamberState
+  drumFocus: DrumIndex
   reset: () => void
   leave: () => void
   act: (id: string) => void
@@ -34,6 +38,7 @@ type TerraState = {
   host: (role: 'child' | 'parent') => void
   join: () => void
   pick: (id: number) => void
+  chamberAct: (id: string) => void
   beginRole: (role: 'child' | 'parent') => void
   receive: (progress: PeerProgress) => void
   receiveOpen: () => void
@@ -60,6 +65,8 @@ export const useTerra = create<TerraState>((set, get) => ({
   joinDraft: '',
   link: IDLE_LINK,
   sound: true,
+  chamber: INITIAL_CHAMBER,
+  drumFocus: 0,
 
   reset: () => {
     room?.close()
@@ -70,6 +77,8 @@ export const useTerra = create<TerraState>((set, get) => ({
       roomCode: null,
       joinDraft: '',
       link: IDLE_LINK,
+      chamber: INITIAL_CHAMBER,
+      drumFocus: 0,
     })
   },
 
@@ -78,6 +87,14 @@ export const useTerra = create<TerraState>((set, get) => ({
   },
 
   act: (id) => {
+    if (id === 'leave-chamber' || id.startsWith('chamber-') || id.startsWith('lupa-') || id.startsWith('along-') || id === 'open-chamber') {
+      set({ chamber: reduceChamber(get().chamber, id), viewLock: null })
+      return
+    }
+    if (/^drum-focus-[012]$/.test(id)) {
+      set({ drumFocus: Number(id.slice(-1)) as DrumIndex })
+      return
+    }
     const action = actionFromId(id)
     if (!action) return
     const before = get().game.phase
@@ -87,6 +104,18 @@ export const useTerra = create<TerraState>((set, get) => ({
       viewLock: game.phase === before ? get().viewLock : null,
     })
     publish(game)
+  },
+
+  chamberAct: (id) => {
+    if (/^drum-focus-[012]$/.test(id)) {
+      const focus = Number(id.slice(-1)) as DrumIndex
+      set({
+        drumFocus: focus,
+        chamber: reduceChamber(get().chamber, id),
+      })
+      return
+    }
+    set({ chamber: reduceChamber(get().chamber, id), viewLock: id.startsWith('chamber-') || id === 'leave-chamber' ? null : get().viewLock })
   },
 
   setView: (viewLock) => set({ viewLock }),
@@ -103,6 +132,7 @@ export const useTerra = create<TerraState>((set, get) => ({
       link: IDLE_LINK,
       game: reduce(get().game.phase === 'lobby' ? get().game : INITIAL_GAME, { type: 'start-solo' }),
       viewLock: null,
+      chamber: INITIAL_CHAMBER,
     })
   },
 
@@ -114,6 +144,7 @@ export const useTerra = create<TerraState>((set, get) => ({
       game,
       roomCode: code,
       viewLock: null,
+      chamber: INITIAL_CHAMBER,
       link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
     })
     room = connectRoom({
@@ -137,6 +168,7 @@ export const useTerra = create<TerraState>((set, get) => ({
       game: INITIAL_GAME,
       roomCode: code,
       viewLock: null,
+      chamber: INITIAL_CHAMBER,
       link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
     })
     room = connectRoom({

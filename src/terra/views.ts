@@ -13,7 +13,8 @@ export const VIEWS = {
   schody: { pos: [-4.8, 3.4, 1.6] as [number, number, number], target: [0.15, 0.45, 4.6] as [number, number, number] },
   os: { pos: [2.45, 4.8, 5.2] as [number, number, number], target: [2.45, 0.15, 3.6] as [number, number, number] },
   jan: { pos: [6.4, 2.3, 4.2] as [number, number, number], target: [3.5, 1.15, 4.2] as [number, number, number] },
-  brama: { pos: [0.2, 2.4, 4.1] as [number, number, number], target: [0, 1.2, 7.6] as [number, number, number] },
+  brama: { pos: [0.15, 1.85, 4.35] as [number, number, number], target: [0, 1.05, 6.9] as [number, number, number] },
+  komnata: { pos: [0.35, 2.8, -1.4] as [number, number, number], target: [0, 0.7, 4.2] as [number, number, number] },
 }
 
 export type ViewId = keyof typeof VIEWS

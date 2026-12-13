@@ -27,6 +27,7 @@ import {
   smallestHalvingBelow,
   speedLine,
 } from './math/relay'
+import { nextDrums, type DrumAction } from './drums'
 import { cmp, formatRat } from './math/rational'
 
 export type Role = 'solo' | 'child' | 'parent'
@@ -104,7 +105,7 @@ export type Action =
   | { type: 'faster'; which: Faster }
   | { type: 'jan-n'; delta: number }
   | { type: 'confirm-k3' }
-  | { type: 'drum'; index: 0 | 1 | 2; delta: number }
+  | DrumAction
   | { type: 'open-gate' }
   | { type: 'next-line' }
   | { type: 'peer'; progress: PeerProgress }
@@ -147,6 +148,12 @@ function clamp(n: number, lo: number, hi: number): number {
 
 function note(s: GameState, feedback: string): GameState {
   return { ...s, feedback }
+}
+
+function applyDrums(s: GameState, action: DrumAction): GameState {
+  if (s.phase !== 'gate') return note(s, 'Bębny są przy Złotej Bramie.')
+  const drums = nextDrums(s.drums, action)
+  return commit(s, { drums, drumRev: s.drumRev + 1, feedback: `Bębny [${drums.join(', ')}].` })
 }
 
 function commit(s: GameState, patch: Partial<GameState>): GameState {
@@ -362,12 +369,14 @@ export function reduce(s: GameState, action: Action): GameState {
         feedback: `N = ${s.janN} spełnia definicję. Czekam, aż ${other} potwierdzi.`,
       })
     }
-    case 'drum': {
-      if (s.phase !== 'gate') return note(s, 'Bębny są przy Złotej Bramie.')
-      const drums: [number, number, number] = [s.drums[0], s.drums[1], s.drums[2]]
-      drums[action.index] = clamp(drums[action.index] + action.delta, 0, 9999)
-      return commit(s, { drums, drumRev: s.drumRev + 1, feedback: `Bębny [${drums.join(', ')}].` })
-    }
+    case 'drum':
+      return applyDrums(s, action)
+    case 'drum-set':
+      return applyDrums(s, action)
+    case 'drum-digit':
+      return applyDrums(s, action)
+    case 'drum-back':
+      return applyDrums(s, action)
     case 'open-gate': {
       if (s.phase !== 'gate') return s
       const code = chapter1RelayCode()
@@ -518,9 +527,9 @@ export function objectiveText(s: GameState): string {
     case 'jan':
       return 'Wskaż, który ciąg szybciej dąży do zera. Dla ε = 1/(10·K2) znajdź najmniejsze N takie, że dla każdego n ≥ N zachodzi 1/n < ε. Sprawdź też wyraz N−1 — nierówność jest ostra.'
     case 'gate':
-      return 'Ustaw na trzech bębnach kod sztafety [K1, K2, K3]. Dobry kod otwiera bramę ku rozdziałowi 2.'
+      return 'Ustaw na trzech bębnach kod sztafety [K1, K2, K3]. Wpisz liczbę z klawiatury albo z klawiatury przy bramie. Dobry kod otwiera bramę ku rozdziałowi 2.'
     case 'opened':
-      return 'Brama jest otwarta. Rozdział 2 czeka w tym samym ogrodzie, jeszcze bez zadań.'
+      return 'Brama jest otwarta. Rozdział 2 czeka w tym samym ogrodzie, jeszcze bez zadań. Zakończenie tego rozdziału to Komnata Bramy.'
   }
 }
 

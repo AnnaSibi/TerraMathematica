@@ -4,16 +4,18 @@
 import { useEffect, useState } from 'react'
 import { useSession } from '../../store/session'
 import { Button } from '../../ui/Button'
+import type { DrumIndex } from '../drums'
 import { nextChapter, TERRA_AUTHOR, TERRA_CHAPTERS, TERRA_SERIES, TERRA_TALE } from '../chapters'
 import { detailText, objectiveText, phaseTitle } from '../game'
+import { CHAMBER_MENU, chamberInfo } from '../math/chambers'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
 import { playLine } from '../narration/play'
 import { useTerra } from '../store'
 import { taskList } from '../tasks'
-import { VIEWS, type ViewId } from '../views'
+import { type ViewId } from '../views'
 import { enterTerraVR } from '../xr'
 
-const VIEW_LABEL: Record<ViewId, string> = {
+const VIEW_LABEL: Record<Exclude<ViewId, 'komnata'>, string> = {
   ogrod: 'Ogród',
   kafel: 'Kafel',
   schody: 'Schody',
@@ -22,9 +24,18 @@ const VIEW_LABEL: Record<ViewId, string> = {
   brama: 'Brama',
 }
 
+const GARDEN_VIEWS = (Object.keys(VIEW_LABEL) as Exclude<ViewId, 'komnata'>[])
+
+function digitTarget(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+}
+
 export function TerraHud() {
   const game = useTerra((s) => s.game)
+  const chamber = useTerra((s) => s.chamber)
+  const drumFocus = useTerra((s) => s.drumFocus)
   const act = useTerra((s) => s.act)
+  const chamberAct = useTerra((s) => s.chamberAct)
   const setView = useTerra((s) => s.setView)
   const sound = useTerra((s) => s.sound)
   const setSound = useTerra((s) => s.setSound)
@@ -39,7 +50,46 @@ export function TerraHud() {
   const line = lineAt(game.beat, game.lineIndex)
   const [vrError, setVrError] = useState<string | null>(null)
   const [panel, setPanel] = useState(true)
+  const [roomsOpen, setRoomsOpen] = useState(false)
   const ahead = game.phase === 'opened' ? nextChapter(1) : undefined
+  const inChamber = chamber.id != null
+  const focus: DrumIndex = inChamber ? chamber.focus : drumFocus
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (digitTarget(event.target)) return
+      const typing = inChamber || game.phase === 'gate'
+      if (!typing) return
+      const send = inChamber ? chamberAct : act
+      if (event.key >= '0' && event.key <= '9' && !event.shiftKey) {
+        event.preventDefault()
+        send(`drum-${focus}-digit-${event.key}`)
+        return
+      }
+      if (event.key === 'Backspace') {
+        event.preventDefault()
+        send(`drum-${focus}-back`)
+        return
+      }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault()
+        const next = (focus + (event.key === 'ArrowRight' ? 1 : 2)) % 3
+        send(`drum-focus-${next}`)
+        return
+      }
+      if (!inChamber) return
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault()
+        chamberAct(event.key === 'ArrowDown' ? 'along-p1' : 'along-m1')
+        return
+      }
+      if (event.shiftKey && event.code === 'Digit1') chamberAct('lupa-1')
+      if (event.shiftKey && event.code === 'Digit2') chamberAct('lupa-10')
+      if (event.shiftKey && event.code === 'Digit3') chamberAct('lupa-100')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [act, chamberAct, focus, game.phase, inChamber])
 
   useEffect(() => {
     if (!line) return
@@ -80,24 +130,47 @@ export function TerraHud() {
         </Button>
       </header>
       <div className="pointer-events-auto flex flex-wrap gap-1 px-3 pt-2">
-        {(Object.keys(VIEWS) as ViewId[]).map((id) => (
+        {inChamber ? (
           <button
-            key={id}
             type="button"
-            data-testid={`terra-view-${id}`}
             className="rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs text-white"
-            onClick={() => setView(id)}
+            onClick={() => chamberAct('leave-chamber')}
           >
-            {VIEW_LABEL[id]}
+            Ogród
           </button>
-        ))}
+        ) : (
+          GARDEN_VIEWS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              data-testid={`terra-view-${id}`}
+              className="rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs text-white"
+              onClick={() => {
+                setPanel(false)
+                setView(id)
+              }}
+            >
+              {VIEW_LABEL[id]}
+            </button>
+          ))
+        )}
+        {!inChamber && (
+          <button
+            type="button"
+            data-testid="terra-view-auto"
+            className="rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs text-white"
+            onClick={() => setView(null)}
+          >
+            Kadr zadania
+          </button>
+        )}
         <button
           type="button"
-          data-testid="terra-view-auto"
-          className="rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs text-white"
-          onClick={() => setView(null)}
+          data-testid="terra-rooms"
+          className="rounded-full border border-amber-200/50 bg-black/35 px-3 py-1 text-xs text-white"
+          onClick={() => setRoomsOpen((open) => !open)}
         >
-          Kadr zadania
+          {roomsOpen ? 'Zwiń komnaty' : 'Komnaty'}
         </button>
         <button
           type="button"
@@ -108,9 +181,38 @@ export function TerraHud() {
           {panel ? 'Zwiń panel' : 'Pokaż zadania'}
         </button>
       </div>
+      {roomsOpen && (
+        <div className="pointer-events-auto mx-3 mt-2 max-h-[40vh] overflow-y-auto rounded-2xl border border-amber-200/30 bg-[#1a1408]/90 p-3 text-amber-50">
+          {CHAMBER_MENU.map((group) => (
+            <div key={group.chapter} className="mb-2">
+              <p className="text-[11px] uppercase tracking-wide text-amber-200/80">
+                Rozdział {group.chapter}. {group.title}
+              </p>
+              <div className="mt-1 flex flex-wrap gap-1">
+                {group.ids.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    data-testid={`terra-room-${id}`}
+                    className="rounded-full border border-amber-200/40 px-3 py-1 text-xs text-white"
+                    onClick={() => {
+                      setRoomsOpen(false)
+                      chamberAct(`chamber-${id}`)
+                    }}
+                  >
+                    {chamberInfo(id).name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       {vrError && <p className="pointer-events-none px-3 pt-1 text-sm text-amber-100">{vrError}</p>}
 
-      {game.phase === 'lobby' ? (
+      {inChamber && chamber.id != null ? (
+        panel ? <ChamberPanel /> : null
+      ) : game.phase === 'lobby' && panel ? (
         <div className="pointer-events-none flex flex-1 items-start justify-center p-4">
           <section className="pointer-events-auto w-full max-w-xl rounded-3xl border border-amber-200/30 bg-[#1a1408]/88 p-5 text-amber-50 shadow-2xl">
             <h2 className="font-serif text-3xl text-white">Rozdział 1</h2>
@@ -175,6 +277,7 @@ export function TerraHud() {
                 {game.feedback}
               </p>
             )}
+            <p className="mt-4 text-sm text-amber-100/80">Komnaty Korytarza Granic są zakończeniami rozdziałów. Otworzysz je z przycisku Komnaty.</p>
           </section>
         </div>
       ) : (
@@ -214,6 +317,14 @@ export function TerraHud() {
                 Pokój {roomCode}. {link.broker}. Druga osoba: {link.partner}. {link.note}
               </p>
             )}
+            {(game.phase === 'gate' || game.phase === 'opened') && (
+              <DrumFields
+                drums={game.drums}
+                focus={drumFocus}
+                onFocus={(index) => act(`drum-focus-${index}`)}
+                onSet={(index, value) => act(`drum-${index}-set-${value}`)}
+              />
+            )}
             <div className="mt-3 flex flex-wrap gap-2">
               {taskList(game).map((task) => (
                 <Button key={task.id} size="sm" variant="gold" data-testid={`terra-act-${task.id}`} onClick={() => act(task.id)}>
@@ -225,6 +336,114 @@ export function TerraHud() {
           ) : null}
         </div>
       )}
+    </div>
+  )
+}
+
+function DrumFields({
+  drums,
+  focus,
+  onFocus,
+  onSet,
+}: {
+  drums: [number, number, number]
+  focus: DrumIndex
+  onFocus: (index: DrumIndex) => void
+  onSet: (index: DrumIndex, value: number) => void
+}) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {drums.map((value, index) => {
+        const drum = index as DrumIndex
+        return (
+          <label key={drum} className="flex items-center gap-1 text-xs text-amber-100">
+            {`K${drum + 1}`}
+            <input
+              data-testid={`terra-drum-input-${drum}`}
+              inputMode="numeric"
+              value={value === 0 ? '' : String(value)}
+              placeholder="0"
+              aria-label={`Bęben K${drum + 1}`}
+              onFocus={() => onFocus(drum)}
+              onChange={(event) => {
+                const digits = event.target.value.replace(/\D/g, '').slice(0, 4)
+                onSet(drum, digits === '' ? 0 : Number(digits))
+              }}
+              className={`h-10 w-20 rounded-xl border bg-black/30 px-2 font-mono text-base text-white ${
+                focus === drum ? 'border-amber-200' : 'border-white/20'
+              }`}
+            />
+          </label>
+        )
+      })}
+    </div>
+  )
+}
+
+function ChamberPanel() {
+  const chamber = useTerra((state) => state.chamber)
+  const chamberAct = useTerra((state) => state.chamberAct)
+  if (chamber.id == null) return null
+  const info = chamberInfo(chamber.id)
+  return (
+    <div className="pointer-events-none mt-auto p-3">
+      <section className="pointer-events-auto max-h-[34vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#120e08]/88 p-4 text-amber-50">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl text-white" data-testid="terra-chamber-title">
+            {info.name}
+          </h2>
+          <p className="font-mono text-sm text-amber-200" data-testid="terra-drums">
+            [{chamber.drums.join(', ')}]
+          </p>
+        </div>
+        <p className="mt-1 text-sm leading-relaxed">{info.euclid}</p>
+        {info.tasks.map((task) => (
+          <p key={task.role} className="mt-2 text-sm leading-relaxed">
+            <span className="text-amber-200">
+              {task.role} · {task.level}.{' '}
+            </span>
+            {task.text}
+          </p>
+        ))}
+        <DrumFields
+          drums={chamber.drums}
+          focus={chamber.focus}
+          onFocus={(index) => chamberAct(`drum-focus-${index}`)}
+          onSet={(index, value) => chamberAct(`drum-${index}-set-${value}`)}
+        />
+        {chamber.feedback && (
+          <p className="mt-2 text-sm text-white" data-testid="terra-feedback">
+            {chamber.feedback}
+          </p>
+        )}
+        <p className="mt-2 text-xs leading-relaxed text-amber-100/80">
+          Cyfry wpisują aktywny bęben. Strzałki w lewo i w prawo zmieniają bęben. Strzałki w górę i w dół oraz kółko myszy
+          przesuwają wzdłuż korytarza. Shift+1, Shift+2 i Shift+3 ustawiają lupę ×1, ×10 i ×100. W VR jest klawiatura przy bębnach.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button size="sm" variant="gold" data-testid="terra-open-chamber" onClick={() => chamberAct('open-chamber')}>
+            Otwórz
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('along-m10')}>
+            −10 słupków
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('along-p10')}>
+            +10 słupków
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('lupa-1')}>
+            lupa ×1
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('lupa-10')}>
+            lupa ×10
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('lupa-100')}>
+            lupa ×100
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => chamberAct('leave-chamber')}>
+            Ogród
+          </Button>
+        </div>
+      </section>
     </div>
   )
 }
