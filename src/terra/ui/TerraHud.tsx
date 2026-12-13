@@ -7,7 +7,11 @@ import { Button } from '../../ui/Button'
 import type { DrumIndex } from '../drums'
 import { nextChapter, TERRA_AUTHOR, TERRA_CHAPTERS, TERRA_SERIES, TERRA_TALE } from '../chapters'
 import { detailText, objectiveText, phaseTitle } from '../game'
-import { CHAMBER_MENU, chamberInfo } from '../math/chambers'
+import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
+import { chapterBook, FINALE, quizFor } from '../story/book'
+import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
+import { waitingLabel, type StoryState } from '../story/play'
+import { relayCode } from '../story/relayBook'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
 import { playLine } from '../narration/play'
 import { useTerra } from '../store'
@@ -44,9 +48,14 @@ export function TerraHud() {
   const joinDraft = useTerra((s) => s.joinDraft)
   const setDraft = useTerra((s) => s.setDraft)
   const startSolo = useTerra((s) => s.startSolo)
+  const chosen = useTerra((s) => s.chosen)
+  const pickCast = useTerra((s) => s.pickCast)
+  const openTable = useTerra((s) => s.openTable)
+  const joinTable = useTerra((s) => s.joinTable)
   const host = useTerra((s) => s.host)
   const join = useTerra((s) => s.join)
   const pick = useTerra((s) => s.pick)
+  const table = useTerra((s) => s.table)
   const line = lineAt(game.beat, game.lineIndex)
   const [vrError, setVrError] = useState<string | null>(null)
   const [panel, setPanel] = useState(true)
@@ -210,7 +219,9 @@ export function TerraHud() {
       )}
       {vrError && <p className="pointer-events-none px-3 pt-1 text-sm text-amber-100">{vrError}</p>}
 
-      {inChamber && chamber.id != null ? (
+      {table ? (
+        panel ? <TablePanel /> : null
+      ) : inChamber && chamber.id != null ? (
         panel ? <ChamberPanel /> : null
       ) : game.phase === 'lobby' && panel ? (
         <div className="pointer-events-none flex flex-1 items-start justify-center p-4">
@@ -234,6 +245,28 @@ export function TerraHud() {
                   {chapter.id}. {chapter.available ? 'otwarty' : 'wkrótce'}
                 </button>
               ))}
+            </div>
+            <p className="mt-4 text-sm text-amber-100">Czwórka: wybierz postać, załóż pokój albo wpisz kod i dołącz.</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {CAST_ORDER.map((cast) => (
+                <Button
+                  key={cast}
+                  size="sm"
+                  variant={chosen === cast ? 'gold' : 'outline'}
+                  data-testid={`terra-cast-${cast}`}
+                  onClick={() => pickCast(cast)}
+                >
+                  {CAST_LABEL[cast].name} · {CAST_LABEL[cast].level}
+                </Button>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button data-testid="terra-open-table" onClick={() => openTable()} disabled={!chosen}>
+                Załóż pokój czwórki
+              </Button>
+              <Button variant="outline" data-testid="terra-join-table" onClick={() => joinTable()} disabled={!chosen}>
+                Dołącz do czwórki
+              </Button>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               <Button data-testid="terra-solo" onClick={() => startSolo()}>
@@ -335,6 +368,208 @@ export function TerraHud() {
           </section>
           ) : null}
         </div>
+      )}
+    </div>
+  )
+}
+
+function seatedCount(seats: Partial<Record<CastId, string>>): number {
+  return CAST_ORDER.filter((cast) => seats[cast]).length
+}
+
+function TablePanel() {
+  const table = useTerra((state) => state.table)
+  const pickCast = useTerra((state) => state.pickCast)
+  const openTable = useTerra((state) => state.openTable)
+  const joinTable = useTerra((state) => state.joinTable)
+  const storyAct = useTerra((state) => state.storyAct)
+  const roomCode = useTerra((state) => state.roomCode)
+  const joinDraft = useTerra((state) => state.joinDraft)
+  const setDraft = useTerra((state) => state.setDraft)
+  const [relayDraft, setRelayDraft] = useState('')
+  if (!table) return null
+  const story = table.story
+  const full = seatedCount(table.seats) === 4
+  const book = chapterBook(story.chapter)
+  const mine = table.self
+  return (
+    <div className="pointer-events-none mt-auto p-3">
+      <section className="pointer-events-auto max-h-[58vh] overflow-y-auto rounded-3xl border border-amber-200/30 bg-[#120e08]/92 p-4 text-amber-50">
+        <h2 className="font-serif text-2xl text-white">Czwórka przy Złotej Bramie</h2>
+        <p className="mt-1 text-sm text-amber-100/90">
+          {roomCode ? `Kod pokoju ${roomCode}. ` : ''}
+          {table.notice}
+        </p>
+        <ul className="mt-2 space-y-1 text-sm" data-testid="terra-roster">
+          {CAST_ORDER.map((cast) => (
+            <li key={cast}>
+              {castLine(cast)} — {table.seats[cast] ? 'w pokoju' : 'wolne'}
+              {mine === cast ? ' · to Ty' : ''}
+            </li>
+          ))}
+        </ul>
+        {!roomCode && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {CAST_ORDER.map((cast) => (
+              <Button
+                key={cast}
+                size="sm"
+                variant={mine === cast ? 'gold' : 'outline'}
+                data-testid={`terra-cast-${cast}`}
+                onClick={() => pickCast(cast)}
+              >
+                {CAST_LABEL[cast].name}
+              </Button>
+            ))}
+            <Button size="sm" data-testid="terra-open-table" onClick={() => openTable()} disabled={!mine}>
+              Załóż pokój
+            </Button>
+          </div>
+        )}
+        {!table.host && (
+          <form
+            className="mt-3 flex flex-wrap gap-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              joinTable()
+            }}
+          >
+            <input
+              value={joinDraft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder="kod pokoju"
+              className="h-10 w-32 rounded-xl border border-white/20 bg-black/30 px-3 font-mono uppercase text-white"
+              aria-label="Kod pokoju czwórki"
+            />
+            <Button type="submit" size="sm" variant="gold">
+              Dołącz jako {mine ? CAST_LABEL[mine].name : '…'}
+            </Button>
+          </form>
+        )}
+        {!full && <p className="mt-3 text-sm">Czekamy, aż Iwo, Maria, Jan i Euklides zajmą miejsca. Jest {seatedCount(table.seats)} z 4.</p>}
+        {full && story.phase === 'scene' && (
+          <div className="mt-3">
+            <p className="text-xs uppercase tracking-wide text-amber-200">Rozdział {story.chapter}. {book.title}</p>
+            <p className="mt-2 text-sm leading-relaxed">{book.scenes[story.scene]}</p>
+            {mine === 'euklides' ? (
+              <Button className="mt-3" size="sm" data-testid="terra-next-scene" onClick={() => storyAct({ type: 'next' })}>
+                Dalej
+              </Button>
+            ) : (
+              <p className="mt-3 text-sm">{waitingLabel(story)}</p>
+            )}
+          </div>
+        )}
+        {full && story.phase === 'quiz' && mine && mine !== 'euklides' && !story.quizDone[mine] && (
+          <QuizForm cast={mine} chapter={story.chapter} onSubmit={(picks) => storyAct({ type: 'quiz', picks })} />
+        )}
+        {full && story.phase === 'quiz' && (mine === 'euklides' || (mine && story.quizDone[mine])) && (
+          <p className="mt-3 text-sm">{waitingLabel(story)}</p>
+        )}
+        {full && story.phase === 'relay' && mine === ['iwo', 'maria', 'jan'][story.relayTurn] && (
+          <form
+            className="mt-3 flex flex-wrap items-center gap-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              storyAct({ type: 'relay', value: Number(relayDraft) })
+            }}
+          >
+            <p className="w-full text-sm leading-relaxed">{book.relay[story.relayTurn]}</p>
+            <input
+              value={relayDraft}
+              onChange={(event) => setRelayDraft(event.target.value.replace(/\D/g, '').slice(0, 4))}
+              inputMode="numeric"
+              aria-label="Wynik sztafety"
+              data-testid="terra-relay-input"
+              className="h-10 w-24 rounded-xl border border-white/20 bg-black/30 px-3 font-mono text-white"
+            />
+            <Button type="submit" size="sm" variant="gold">
+              Złóż wynik
+            </Button>
+          </form>
+        )}
+        {full && story.phase === 'relay' && mine !== ['iwo', 'maria', 'jan'][story.relayTurn] && (
+          <p className="mt-3 text-sm">{waitingLabel(story)}</p>
+        )}
+        {full && story.phase === 'chamber' && (
+          <p className="mt-3 text-sm">
+            {chamberInfo(book.chambers[story.chamberStep]).name}. {waitingLabel(story)}
+          </p>
+        )}
+        {full && story.phase === 'finale' && <p className="mt-3 text-sm leading-relaxed">{FINALE}</p>}
+        {story.note && <p className="mt-2 text-sm text-white">{story.note}</p>}
+        {mine === 'euklides' && <GuideList story={story} />}
+      </section>
+    </div>
+  )
+}
+
+function QuizForm({
+  cast,
+  chapter,
+  onSubmit,
+}: {
+  cast: 'iwo' | 'maria' | 'jan'
+  chapter: 1 | 2 | 3 | 4 | 5
+  onSubmit: (picks: ['A' | 'B' | 'C', 'A' | 'B' | 'C']) => void
+}) {
+  const items = quizFor(chapter, cast)
+  const [first, setFirst] = useState<'A' | 'B' | 'C' | ''>('')
+  const [second, setSecond] = useState<'A' | 'B' | 'C' | ''>('')
+  return (
+    <form
+      className="mt-3 space-y-3"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (first && second) onSubmit([first, second])
+      }}
+    >
+      {items.map((item, index) => (
+        <fieldset key={item.prompt} className="space-y-1">
+          <legend className="text-sm">{item.prompt}</legend>
+          {item.options.map((option, optionIndex) => {
+            const letter = (['A', 'B', 'C'] as const)[optionIndex]
+            const selected = (index === 0 ? first : second) === letter
+            return (
+              <label key={letter} className="flex gap-2 text-sm">
+                <input
+                  type="radio"
+                  name={`q-${index}`}
+                  checked={selected}
+                  onChange={() => (index === 0 ? setFirst(letter) : setSecond(letter))}
+                />
+                {letter}. {option}
+              </label>
+            )
+          })}
+        </fieldset>
+      ))}
+      <Button type="submit" size="sm" variant="gold" data-testid="terra-quiz-submit">
+        Złóż odpowiedzi
+      </Button>
+    </form>
+  )
+}
+
+function GuideList({ story }: { story: StoryState }) {
+  const book = chapterBook(story.chapter)
+  const relay = relayCode(story.chapter)
+  return (
+    <div className="mt-3 border-t border-white/10 pt-3 text-sm" data-testid="terra-guide">
+      <p className="text-amber-200">Klucz Euklidesa</p>
+      {story.guide.slice(-8).map((note, index) => (
+        <p key={`${note.cast}-${index}`} className="mt-1">
+          {CAST_LABEL[note.cast].name} złożył {note.given}. {note.ok ? 'Dobrze.' : 'Źle.'} Poprawnie: {note.key}. {note.why}
+        </p>
+      ))}
+      {story.phase === 'relay' && (
+        <p className="mt-2">Kod rundy z książeczki: [{relay.join(', ')}]. Teraz krok {story.relayTurn + 1}: {book.relayWhy[story.relayTurn]}</p>
+      )}
+      {story.phase === 'chamber' && (
+        <p className="mt-2">
+          Kod komnaty {chamberInfo(book.chambers[story.chamberStep]).name}: [
+          {chamberCode(book.chambers[story.chamberStep]).join(', ')}]. To inny kod niż runda.
+        </p>
       )}
     </div>
   )

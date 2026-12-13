@@ -12,10 +12,22 @@ import {
   type NetMessage,
   type PeerProgress,
 } from './game'
-import { connectRoom, type LinkStatus, type RoomLink } from './room'
+import { connectRoom, type LinkStatus, type RoomLink, type RoomMessage, type TableSnapshot } from './room'
 import { normalizeRoomCode, randomRoomCode } from './roomCode'
 import { actionFromId } from './tasks'
+import { CAST_ORDER, isCastId, type CastId } from './story/cast'
+import { currentChamber, initialStory, reduceStory, type StoryAction, type StoryState } from './story/play'
 import { type ViewId } from './views'
+
+const CLIENT_ID = crypto.randomUUID()
+
+export type TableState = {
+  host: boolean
+  self: CastId | null
+  seats: Partial<Record<CastId, string>>
+  story: StoryState
+  notice: string
+}
 
 type TerraState = {
   game: GameState
@@ -26,6 +38,12 @@ type TerraState = {
   sound: boolean
   chamber: ChamberState
   drumFocus: DrumIndex
+  table: TableState | null
+  chosen: CastId | null
+  pickCast: (cast: CastId) => void
+  openTable: () => void
+  joinTable: () => void
+  storyAct: (action: StoryAction) => void
   reset: () => void
   leave: () => void
   act: (id: string) => void
@@ -67,6 +85,8 @@ export const useTerra = create<TerraState>((set, get) => ({
   sound: true,
   chamber: INITIAL_CHAMBER,
   drumFocus: 0,
+  table: null,
+  chosen: null,
 
   reset: () => {
     room?.close()
@@ -79,6 +99,8 @@ export const useTerra = create<TerraState>((set, get) => ({
       link: IDLE_LINK,
       chamber: INITIAL_CHAMBER,
       drumFocus: 0,
+      table: null,
+      chosen: null,
     })
   },
 
@@ -107,6 +129,12 @@ export const useTerra = create<TerraState>((set, get) => ({
   },
 
   chamberAct: (id) => {
+    const table = get().table
+    if (table?.story.phase === 'chamber' && table.self) {
+      const action: StoryAction = id === 'open-chamber' || id === 'open' ? { type: 'open-chamber' } : { type: 'drum', id }
+      get().storyAct(action)
+      return
+    }
     if (/^drum-focus-[012]$/.test(id)) {
       const focus = Number(id.slice(-1)) as DrumIndex
       set({
@@ -133,7 +161,95 @@ export const useTerra = create<TerraState>((set, get) => ({
       game: reduce(get().game.phase === 'lobby' ? get().game : INITIAL_GAME, { type: 'start-solo' }),
       viewLock: null,
       chamber: INITIAL_CHAMBER,
+      table: null,
+      chosen: null,
     })
+  },
+
+  pickCast: (cast) => {
+    const table = get().table
+    if (table?.seats[cast] && table.seats[cast] !== CLIENT_ID) {
+      set({ table: { ...table, notice: 'Ta postać jest już w pokoju.' }, chosen: get().chosen })
+      return
+    }
+    set({ chosen: cast })
+  },
+
+  openTable: () => {
+    const picked = get().chosen
+    if (!picked) return
+    room?.close()
+    const code = randomRoomCode()
+    const story = initialStory()
+    const seats: Partial<Record<CastId, string>> = { [picked]: CLIENT_ID }
+    set({
+      roomCode: code,
+      viewLock: null,
+      chamber: INITIAL_CHAMBER,
+      game: INITIAL_GAME,
+      link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
+      table: { host: true, self: picked, seats, story, notice: 'Podaj kod czwórce.' },
+    })
+    room = connectRoom({
+      mode: 'host',
+      code,
+      table: true,
+      getSnapshot: () => snapshot(INITIAL_GAME),
+      getTable: () => tableSnapshot(),
+      onMessage: (message) => acceptTable(message),
+      onStatus: (link) => set({ link }),
+    })
+  },
+
+  joinTable: () => {
+    const picked = get().chosen || get().table?.self
+    const code = normalizeRoomCode(get().joinDraft)
+    if (!picked) return
+    if (code.length !== 4) {
+      set({ link: { ...get().link, note: 'Kod pokoju ma 4 znaki.' } })
+      return
+    }
+    room?.close()
+    set({
+      roomCode: code,
+      viewLock: null,
+      chamber: INITIAL_CHAMBER,
+      game: INITIAL_GAME,
+      link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
+      table: { host: false, self: picked, seats: { [picked]: CLIENT_ID }, story: initialStory(), notice: 'Łączę z pokojem.' },
+    })
+    room = connectRoom({
+      mode: 'guest',
+      code,
+      table: true,
+      getSnapshot: () => snapshot(INITIAL_GAME),
+      getTable: () => tableSnapshot(),
+      onMessage: (message) => acceptTable(message),
+      onStatus: (link) => {
+        set({ link })
+        if (link.broker === 'PeerJS gotowy' || link.partner === 'jest w ogrodzie') {
+          room?.send({ kind: 'seat', client: CLIENT_ID, cast: picked })
+        }
+      },
+    })
+    room.send({ kind: 'seat', client: CLIENT_ID, cast: picked })
+  },
+
+  storyAct: (action) => {
+    const table = get().table
+    if (!table?.self) return
+    const ready = CAST_ORDER.every((cast) => table.seats[cast])
+    if (!ready) {
+      set({ table: { ...table, notice: 'Czekamy na cztery postacie: Iwo, Maria, Jan i Euklides.' } })
+      return
+    }
+    if (table.host) {
+      const next = applyHost(table, table.self, action)
+      set({ table: next.table, chamber: next.chamber, viewLock: null })
+      room?.send({ kind: 'table', seats: next.table.seats, story: next.table.story })
+      return
+    }
+    room?.send({ kind: 'story', cast: table.self, action })
   },
 
   host: (role) => {
@@ -145,6 +261,7 @@ export const useTerra = create<TerraState>((set, get) => ({
       roomCode: code,
       viewLock: null,
       chamber: INITIAL_CHAMBER,
+      table: null,
       link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
     })
     room = connectRoom({
@@ -152,7 +269,11 @@ export const useTerra = create<TerraState>((set, get) => ({
       code,
       hostRole: role,
       getSnapshot: () => snapshot(useTerra.getState().game),
-      onMessage: (message) => accept(message),
+      onMessage: (message) => {
+        if (message.kind === 'hello' || message.kind === 'assign' || message.kind === 'progress' || message.kind === 'open') {
+          accept(message)
+        }
+      },
       onStatus: (link) => set({ link }),
     })
   },
@@ -169,13 +290,18 @@ export const useTerra = create<TerraState>((set, get) => ({
       roomCode: code,
       viewLock: null,
       chamber: INITIAL_CHAMBER,
+      table: null,
       link: { broker: 'łączenie z PeerJS', partner: 'czekam', note: '' },
     })
     room = connectRoom({
       mode: 'guest',
       code,
       getSnapshot: () => snapshot(useTerra.getState().game),
-      onMessage: (message) => accept(message),
+      onMessage: (message) => {
+        if (message.kind === 'hello' || message.kind === 'assign' || message.kind === 'progress' || message.kind === 'open') {
+          accept(message)
+        }
+      },
       onStatus: (link) => set({ link }),
     })
   },
@@ -197,6 +323,76 @@ export const useTerra = create<TerraState>((set, get) => ({
     set({ game: reduce(get().game, { type: 'peer-open' }), viewLock: null })
   },
 }))
+
+function tableSnapshot(): TableSnapshot {
+  const table = useTerra.getState().table
+  return { seats: table?.seats ?? {}, story: table?.story ?? initialStory() }
+}
+
+function applyHost(table: TableState, cast: CastId, action: StoryAction): { table: TableState; chamber: ChamberState } {
+  const story = reduceStory(table.story, cast, action)
+  return { table: { ...table, story, notice: story.note }, chamber: chamberFromStory(story) }
+}
+
+function acceptTable(message: RoomMessage) {
+  if (message.kind === 'hello' || message.kind === 'assign' || message.kind === 'progress' || message.kind === 'open') return
+  const api = useTerra.getState()
+  const table = api.table
+  if (!table) return
+  if (message.kind === 'table') {
+    setTable({ ...table, seats: message.seats, story: message.story, notice: message.story.note })
+    return
+  }
+  if (message.kind === 'seat-deny') {
+    if (message.client === CLIENT_ID) {
+      setTable({ ...table, self: null, notice: 'Ta postać jest już zajęta. Wybierz inną.' })
+    }
+    return
+  }
+  if (!table.host) return
+  if (message.kind === 'seat') {
+    if (!isCastId(message.cast)) return
+    const taken = table.seats[message.cast]
+    if (taken && taken !== message.client) {
+      room?.send({ kind: 'seat-deny', client: message.client, cast: message.cast })
+      room?.send({ kind: 'table', seats: table.seats, story: table.story })
+      return
+    }
+    const seats = { ...table.seats, [message.cast]: message.client }
+    const next = { ...table, seats }
+    setTable(next)
+    room?.send({ kind: 'table', seats, story: table.story })
+    return
+  }
+  if (message.kind === 'story') {
+    const owner = table.seats[message.cast]
+    if (!owner) return
+    const next = applyHost(table, message.cast, message.action)
+    setTable(next.table)
+    useTerra.setState({ chamber: next.chamber, viewLock: null })
+    room?.send({ kind: 'table', seats: next.table.seats, story: next.table.story })
+  }
+}
+
+function setTable(table: TableState) {
+  const chamber = chamberFromStory(table.story)
+  useTerra.setState({ table, chamber, viewLock: null })
+}
+
+function chamberFromStory(story: StoryState): ChamberState {
+  const id = currentChamber(story)
+  if (!id) return INITIAL_CHAMBER
+  const previous = useTerra.getState().chamber
+  return {
+    id,
+    drums: story.drums,
+    focus: story.drumFocus,
+    open: story.chamberOpen,
+    magnifier: previous.id === id ? previous.magnifier : 1,
+    along: previous.id === id ? previous.along : 0,
+    feedback: story.note,
+  }
+}
 
 function accept(message: NetMessage) {
   const api = useTerra.getState()
