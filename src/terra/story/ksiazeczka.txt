@@ -1,0 +1,2515 @@
+                T E R R A M AT H E M AT I C A
+
+
+
+
+Tajemnica Schodów
+  do Złotej Bramy
+ Opowieść o ciągach, granicach i regule de l’Hospitala
+     z quizami, pięcioma sztafetami na trzech poziomach
+                i wskazówkami dla nauczyciela
+
+
+
+
+   Autor koncepcji i narracji: dr inż. Anna Sibilska
+     Opowieść dla dzieci i rodziców · warsztaty ScienceQuest
+Spis treści
+
+OPOWIEŚĆ
+
+ 1. Schody, które dzielą drogę na pół . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+ 2. Dwa rodzaje schodów – ciąg arytmetyczny i geometryczny . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+ 3. Liczba e i twierdzenia o granicach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+ 4. Mgła nad zerem – granica funkcji i pochodna . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+ 5. Klucz de l'Hospitala . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+ ★ Blok FAKTY (zweryfikowane źródła) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+NA KOŃCU KSIĄŻECZKI
+
+ A Odpowiedzi do quizów (wszystkie rozdziały) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+
+ B Sztafety: pięć rund, piętnaście kart do wycięcia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+
+               Runda I (rozdział 1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+
+               Runda II (rozdział 2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+
+               Runda III (rozdział 3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+
+               Runda IV (rozdział 4) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+
+               Runda V (rozdział 5) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+
+ C Rozwiązania sztafet i kody rund (dla prowadzącego) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+
+ D Wskazówki dla nauczyciela . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+
+               Notatki i obliczenia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+
+
+
+
+   Autor koncepcji i narracji: dr inż. Anna Sibilska.
+   Seria Terra Mathematica. Opowieść o ciągach, granicach i regule de l’Hospitala, z quizami, sztafetami na pozio-
+   mach 5, 10 i 15 oraz wskazówkami dla nauczyciela.
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                                                                                              2
+Bohaterowie i poziomy
+
+Kolorowy pasek przy wypowiedzi pokazuje, kto mówi, a mały znak na początku paska powtarza to samo: Iwo,
+Maria, Jan, Euklides. Poziom jest więc oznaczony kolorem, znakiem i napisem, dlatego książeczka jest czytelna
+także w druku czarno-białym. Te same znaki wracają na kartach sztafet, a kształt rogów ramki karty zdradza poziom:
+Iwo ma rogi bardzo zaokrąglone, Maria lekko zaokrąglone, Jan proste.
+
+
+
+                        Iwo poziom 5                      (koło)
+                        ok. 5–8 lat
+
+
+
+
+                        Maria poziom 10                        (kwadrat)
+                        ok. 10–12 lat
+
+
+
+
+                        Jan poziom 15                     (romb)
+                        ok. 15 lat i więcej
+
+
+
+
+                        Euklides nauczyciel             (trójkąt)
+                        opiekun Schodów, w granatowo-złotej szacie
+
+
+
+
+Jak korzystać z książeczki
+   1 Bajka. Czytamy rozdział na głos. Na końcu rozdziału jest pytanie do dzieci i quiz (same pytania).
+   2 Quiz. Zespół odpowiada na sześć pytań A/B/C. Odpowiedzi znajdują się dopiero na końcu książeczki.
+   3 Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan. Karty są do wycięcia lub skopiowania,
+   jedna na stronie.
+Na końcu książeczki: A odpowiedzi do quizów, B sztafety, C rozwiązania sztafet (dla prowadzącego), D wskazówki
+dla nauczyciela. Autor koncepcji i narracji: dr inż. Anna Sibilska.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                          3
+CZĘŚĆ 1 ⋅ ROZDZIAŁ 1
+
+
+Schody, które dzielą drogę na pół
+
+
+
+
+Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą. W granatowo-złotej szacie Euklides stał
+na końcu alejki, tam gdzie jeszcze wczoraj rosły tylko malwy, i uśmiechał się tak, jak uśmiecha się ktoś, kto przygo-
+tował niespodziankę. Obok niego czekali Iwo, który podskakiwał z niecierpliwości, Maria z niebieskim, świecącym
+holograficznym notatnikiem i łukiem przewieszonym przez ramię, oraz Jan w okularach, z kredą w jednej dłoni i ręką
+na rękojeści miecza.
+W miejscu malw wznosiły się teraz marmurowe schody. Prowadziły na niewielkie wzgórze, a na jego szczycie lśniła
+w słońcu złota brama bez ścian i bez płotu, stojąca sama pośrodku trawy. Pod bramą widać było wąski napis.
+    – „Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej” – odczytał Jan, poprawiając
+    okulary. – Dziwne zaproszenie.
+
+    – To Schody do Złotej Bramy – powiedział Euklides. – Nie są zwykłe. Cała droga od podnóża do bramy ma
+    długość jednego odcinka. Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co
+    jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca.
+Iwo nie czekał na dalsze wyjaśnienia. Przyniósł z grządki duży, kwadratowy kafel z jasnego kamienia i położył go na
+ścieżce.
+    – To jest cała droga! – zawołał. – Pierwszy krok: zamalowuję połowę.
+Sięgnął po kawałek kredy, który podał mu Jan, i zamalował połowę kafla.
+    – Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna
+    trzydziesta druga!
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                               4
+Na kamiennej płycie pojawiły się coraz mniejsze prostokąty, ułożone jak schodki w dół. Iwo przechylił głowę.
+    – Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla. A zamalowane jest
+    prawie wszystko. Ale zawsze, zawsze coś zostaje!
+
+    – Ile dokładnie jest zamalowane po pięciu krokach? – zapytała Maria i otworzyła notatnik. Błękitne światło
+    odbiło się w jej oczach. – Policzmy: 12 + 41 + 18 + 16
+                                                        1     1
+                                                           + 32 = 31                       1
+                                                                  32 . Brakuje do całości 32 . Po 𝑛 krokach zamalowane
+    jest 1 − 21𝑛 , a zostaje tylko 21𝑛 .
+
+    – To znaczy, że nigdy nie dojdę do bramy? – zasmucił się Iwo.
+
+    – Dojdziesz tak blisko, jak tylko zechcesz – odpowiedział Euklides. – Chcesz być od bramy bliżej niż o jedną
+    tysięczną drogi? Zrób dziesięć kroków, bo 210 = 1024, a więc zostanie ci mniej niż jedna tysięczna. Chcesz
+    bliżej niż o jedną milionową? Wystarczy dwadzieścia kroków. Zawsze znajdziesz stopień, od którego już do
+    końca będziesz blisko. Zapamiętaj to, Iwo: nie chodzi o to, że dotykasz bramy. Chodzi o to, że możesz się do
+    niej zbliżyć jak chcesz i że potem już nie odejdziesz dalej.
+Maria przyjrzała się liście liczb, które zapisała: 12 , 41 , 18 , 16
+                                                                   1
+                                                                     , … Pod spodem dopisała numerację.
+
+    – To jest ciąg – powiedziała. – Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wy-
+    raz, trzeci wyraz. Zapisujemy go jako 𝑎1 , 𝑎2 , 𝑎3 , …, a ogólny wyraz jako 𝑎𝑛 . Matematycznie to funkcja, której
+    argumentami są kolejne liczby naturalne. Nasz ciąg odległości do bramy ma wzór 𝑎𝑛 = 21𝑛 .
+
+    – A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ? – zapytał Iwo, który
+    zaczął się bawić ideą.
+Maria zapisała w notatniku drugi ciąg: 𝑏𝑛 = 𝑛1 . Wyrazy to 1, 21 , 13 , 14 , … Dla 𝑛 = 10 wychodzi 0,1, dla 𝑛 = 100 jest 0,01,
+a dla 𝑛 = 1000 jest 0,001.
+    – Oba ciągi zmierzają do zera – powiedziała. – Ale pierwszy robi to dużo szybciej. Dla 𝑛 = 10 mamy 2110 ≈
+    0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy,
+    ale w innym tempie.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                     5
+Jan, który do tej pory słuchał w milczeniu, odłożył kredę na balustradę i podszedł do tablicy z napisem.
+    – Brama pyta o odległość, a potem o stopień. To dokładnie definicja granicy ciągu, tylko zapisana językiem
+    opowieści. Mówimy, że ciąg (𝑎𝑛 ) ma granicę 𝑔, jeśli dla każdej liczby 𝜀 > 0 istnieje takie 𝑁 , że dla każdego
+    𝑛 ≥ 𝑁 zachodzi
+
+                                                          |𝑎𝑛 − 𝑔| < 𝜀.
+    Liczba 𝜀 to ta odległość, którą podajemy bramie. Liczba 𝑁 to numer stopnia, od którego wszystkie wyrazy leżą
+    już w tej odległości od 𝑔. Piszemy wtedy lim𝑛→∞ 𝑎𝑛 = 𝑔.
+
+    – Pokaż na przykładzie – poprosiła Maria.
+
+    – Weźmy 𝑏𝑛 = 𝑛1 i granicę 𝑔 = 0. Mamy |𝑏𝑛 − 0| = 𝑛1 . Warunek 𝑛1 < 𝜀 jest równoważny 𝑛 > 1𝜀 . Jeśli brama
+                   1
+    poda mi 𝜀 = 100  , to potrzebuję 𝑛 > 100, więc mogę wziąć 𝑁 = 101. Od stu pierwszego wyrazu wszystkie
+                                                      1
+    wyrazy są bliżej zera niż o jedną setną. Dla 𝜀 = 1000 wystarczy 𝑁 = 1001. Dla każdego 𝜀 potrafię podać 𝑁 ,
+                        1
+    więc granica ciągu 𝑛 jest równa zero.
+
+    – A przy schodach połówkowych? – zapytał Iwo. – Tam też jest zero?
+
+    – Też – potwierdził Jan. – Bo 21𝑛 < 𝜀 dla dostatecznie dużych 𝑛, a więc lim 21𝑛 = 0. Zauważ coś jeszcze: definicja
+    nie mówi, że wyrazy mają kiedykolwiek równać się granicy. Mówi tylko, że od pewnego miejsca są bliżej, niż
+    ktokolwiek zażąda.
+Iwo spojrzał na kafel z kredowymi schodkami, a potem na złotą bramę na wzgórzu. Brama jakby zamigotała, jakby
+przytakiwała.
+    – Czyli granica to miejsce, do którego droga zmierza – powiedział powoli. – Nawet jeśli nigdy go nie dotknę.
+
+    – Właśnie tak – odpowiedział Euklides. – A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  6
+                                  Kafel Iwa po pięciu krokach połowienia oraz ciągi 𝑏𝑛 = 𝑛1 i 𝑎𝑛 = 21𝑛 .
+
+
+    Pytanie do dzieci: Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje? A dla starszych: jak
+    działa definicja granicy z 𝜀 i 𝑁 i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?
+
+
+       Quiz
+       1. Pierwszy krok zamalowuje połowę kafla, drugi połowę reszty. Po dwóch krokach zamalowane jest: A)
+          1      3
+          2 ; B) 4 ; C) 1.
+       2. Po 𝑛 krokach zostaje niezamalowana część równa: A) 𝑛1 ; B) 1 − 21𝑛 ; C) 21𝑛 .
+       3. Ciąg to: A) lista liczb, w której każda ma swój numer; B) pojedyncza liczba; C) funkcja określona tylko dla
+          𝑥 = 0.
+       4. Które zdanie jest prawdziwe? A) ciąg 𝑛1 zmierza do 0, ale nigdy nie jest równy 0; B) ciąg 𝑛1 ma granicę 1;
+          C) ciąg 𝑛1 rośnie.
+       5. Dla 𝑏𝑛 = 𝑛1 i 𝜀 = 100
+                             1
+                                wystarczy wziąć: A) 𝑁 = 99; B) 𝑁 = 101; C) 𝑁 = 10.
+       6. Definicja granicy ciągu wymaga, aby: A) wyrazy od pewnego miejsca leżały w odległości mniejszej niż 𝜀
+          od 𝑔, dla każdego 𝜀 > 0; B) wyraz 𝑎100 był równy 𝑔; C) ciąg był rosnący.
+
+    Twoje odpowiedzi: 1                  2        3       4   5       6
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                 7
+CZĘŚĆ 1 ⋅ ROZDZIAŁ 2
+
+
+Dwa rodzaje schodów – ciąg arytmetyczny i
+geometryczny
+
+
+
+
+Na wzgórzu schody rozdzielały się na dwie boczne ścieżki. Po lewej stronie stopnie były równe i wysokie, ułożone
+jak drabina. Po prawej każdy następny stopień był albo dwa razy większy od poprzedniego, albo trzy razy mniejszy.
+Na pierwszym stopniu lewej drabiny leżały trzy kamyki, na drugim siedem, na trzecim jedenaście.
+    – Policzę, ile kamyków jest na następnych stopniach! – zawołał Iwo i zaczął liczyć na palcach. – Trzy, siedem,
+    jedenaście, piętnaście, dziewiętnaście. Za każdym razem dodaję cztery!
+
+    – Tak właśnie wygląda ciąg arytmetyczny – powiedziała Maria i zapisała w notatniku: 3, 7, 11, 15, 19, …
+    – Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą. Tu 𝑟 = 4. Wyraz
+    ogólny wyraża się wzorem
+
+                                                          𝑎𝑛 = 𝑎1 + (𝑛 − 1) 𝑟.
+    Dla naszych kamyków: 𝑎𝑛 = 3 + 4(𝑛 − 1) = 4𝑛 − 1. Dwudziesty stopień ma więc 𝑎20 = 79 kamyków.
+
+    – A ile kamyków jest razem na pierwszych pięciu stopniach? – zapytał Iwo.
+
+    – Dodajemy 3+7 +11+15+19 = 55. Można to zrobić sprytnie: pierwszy i ostatni dają 22, drugi i przedostatni
+    też 22, a środkowy to 11, czyli połowa tej liczby. Ogólnie suma 𝑛 pierwszych wyrazów wynosi
+
+                                                                 𝑛 (𝑎1 + 𝑎𝑛 )
+                                                          𝑆𝑛 =                .
+                                                                      2
+                                                          20 (3+79)
+    Dla 𝑛 = 5 jest 𝑆5 = 5⋅22
+                          2 = 55, a dla 𝑛 = 20 mamy 𝑆20 =      2    = 820.
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                              8
+Po prawej stronie schody wyglądały inaczej. Pierwszy stopień miał trzy kamyki, drugi sześć, trzeci dwanaście,
+czwarty dwadzieścia cztery.
+    – Tu się podwaja! – wykrzyknął Iwo. – Gdybym tak podwajał monetę, po dziesięciu razach miałbym 1024 mo-
+    nety!
+
+    – Ciąg geometryczny – powiedziała Maria. – Każdy wyraz powstaje z poprzedniego przez pomnożenie przez
+    tę samą liczbę 𝑞, zwaną ilorazem. Tutaj 𝑞 = 2. Wyraz ogólny to
+
+                                                           𝑏𝑛 = 𝑏1 𝑞 𝑛−1 ,
+    więc dla tego ciągu 𝑏𝑛 = 3 ⋅ 2𝑛−1 . Suma pierwszych 𝑛 wyrazów, gdy 𝑞 ≠ 1, wynosi
+
+                                                                     1 − 𝑞𝑛
+                                                          𝑆𝑛 = 𝑏 1          .
+                                                                      1−𝑞
+    Dla 𝑛 = 5 otrzymujemy 𝑆5 = 3 ⋅ 1−32
+                                    1−2 = 93. Rzeczywiście: 3 + 6 + 12 + 24 + 48 = 93.
+
+Na prawej ścieżce, nieco dalej, stały też stopnie dzielone przez trzy: 81, 27, 9, 3, 1. Maria zapisała to jako ciąg geome-
+tryczny z 𝑏1 = 81 i 𝑞 = 31 . Po pięciu wyrazach suma wynosi 121.
+
+    – Spójrzcie teraz na to, jak ciągi się zachowują – powiedziała Maria. – Mówimy, że ciąg jest rosnący, gdy każdy
+    następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0. Jest malejący, gdy ta różnica jest ujemna.
+    Ciąg arytmetyczny jest rosnący, gdy 𝑟 > 0, stały, gdy 𝑟 = 0, i malejący, gdy 𝑟 < 0. Ciąg geometryczny o
+    dodatnim pierwszym wyrazie jest rosnący, gdy 𝑞 > 1, i malejący, gdy 0 < 𝑞 < 1. Natomiast gdy 𝑞 < 0, wyrazy
+    na przemian zmieniają znak i ciąg nie jest monotoniczny. Weźmy 8, −4, 2, −1, 21 , … z 𝑞 = − 21 . Skacze raz w
+    górę, raz w dół, a mimo to zbliża się do zera.
+
+    – Czyli ciąg może nie być monotoniczny, a i tak mieć granicę – powiedział Iwo, kiwając głową z uznaniem.
+Jan oparł kredę o balustradę i zaczął pisać na kamiennej płycie.
+    – Zacznijmy od ciągu arytmetycznego. Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa
+    +∞. Jeśli 𝑟 < 0, to −∞. Tylko dla 𝑟 = 0 ciąg jest stały i ma granicę równą swojej wartości. Nasza drabina z
+    kamykami nigdy nie ustabilizuje się na jednej liczbie.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                 9
+Zakreślił kredą ciąg geometryczny.
+                                                                                                             1
+    – Ciekawiej jest z ciągiem 𝑞 𝑛 . Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0. Pokażę dlaczego dla 0 < 𝑞 < 1. Napiszmy 𝑞 = 1+ℎ dla
+                                                             𝑛
+    pewnego ℎ > 0. Z nierówności Bernoulliego (1 + ℎ) ≥ 1 + 𝑛ℎ dostajemy
+
+                                                                   1         1      1
+                                                    0 < 𝑞𝑛 =            ≤        <    ,
+                                                               (1 + ℎ)𝑛   1 + 𝑛ℎ   𝑛ℎ
+    a prawa strona dąży do zera. Dla 𝑞 > 1 potęgi 𝑞 𝑛 rosną do +∞. Dla 𝑞 = −1 ciąg (−1)𝑛 skacze między −1 i 1 i
+    nie ma granicy.
+                                                                                                       𝑛
+    – To mi daje coś nowego – dodał po chwili Jan. – Skoro 𝑞 𝑛 → 0 dla |𝑞| < 1, to w sumie 𝑆𝑛 = 𝑏1 1−𝑞
+                                                                                                    1−𝑞 zbliża się
+    do liczby
+
+                                                                           𝑏1
+                                                               lim 𝑆𝑛 =       .
+                                                               𝑛→∞        1−𝑞
+    To jest suma nieskończenie wielu wyrazów, czyli szereg geometryczny. Dla kafla Iwa mamy 𝑏1 = 21 i 𝑞 = 12 , więc
+                   1/2
+    suma wynosi 1/2    = 1. Dokładnie tyle, ile ma cała droga do bramy. Zamalowane kawałki w limicie wypełniają
+    cały kafel, choć żaden skończony krok nie zamaluje go w całości.
+
+                                                                                              9     9      9
+    – A co z liczbą 0,999 …? – zapytała Maria, zerkając do notatnika. – Można ją zapisać jako 10 + 100 + 1000 + …,
+                                        9       1           9/10
+    czyli szereg geometryczny z 𝑏1 = 10 i 𝑞 = 10 . Suma to 9/10 = 1.
+
+    – Tak. I nie ma w tym oszustwa, bo „=” oznacza tu, że granica ciągu sum częściowych jest równa 1.
+Na koniec Jan podniósł kredę i napisał jedno zdanie, które otoczył podwójną linią:
+    – Ciąg rosnący i ograniczony z góry ma granicę. Podobnie ciąg malejący i ograniczony z dołu. To twierdzenie
+    przyda nam się za chwilę.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                               10
+                           Cztery ciągi z rozdziału: arytmetyczny, geometryczny, malejący i naprzemienny.
+
+
+    Pytanie do dzieci: Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na
+    których za każdym razem mnożymy? A dla starszych: dlaczego 𝑞 𝑛 → 0 dla |𝑞| < 1 i jak z tego wynika wzór na
+    sumę szeregu geometrycznego?
+
+
+       Quiz
+       1. W ciągu 3, 7, 11, 15, 19, … różnica wynosi: A) 3; B) 4; C) 7.
+       2. Dwudziesty wyraz ciągu 𝑎𝑛 = 4𝑛 − 1 to: A) 79; B) 80; C) 83.
+       3. Suma pierwszych pięciu wyrazów ciągu geometrycznego 3, 6, 12, 24, 48 wynosi: A) 93; B) 48; C) 96.
+       4. Ciąg geometryczny 𝑏1 = 81, 𝑞 = 31 jest: A) rosnący; B) malejący; C) niemonotoniczny.
+       5. Suma szeregu 12 + 41 + 81 + … jest równa: A) 12 ; B) 1; C) 2.
+       6. Który ciąg nie jest monotoniczny, ale ma granicę? A) 8, −4, 2, −1, 21 , …; B) 1, 2, 3, 4, …; C) 1, 12 , 31 , ….
+
+
+    Twoje odpowiedzi: 1                  2        3       4   5   6
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                     11
+CZĘŚĆ 1 ⋅ ROZDZIAŁ 3
+
+
+Liczba e i twierdzenia o granicach
+
+
+
+
+Powyżej rozdroża schody zwężały się i prowadziły do okrągłego tarasu. Pośrodku stał kamienny stolik, a na nim
+leżała złota moneta. Wokół stolika, na niskiej kamiennej ławie, ktoś ułożył dziwną tabliczkę z napisem: „Dzielę rok
+na coraz więcej części i w każdej doliczam coraz mniejszy procent”.
+    – To brzmi jak zagadka o oprocentowaniu – powiedział Euklides. – Wyobraźcie sobie, że macie jedną monetę,
+    a kupiec obiecuje dodać do niej całą jej wartość na koniec roku. Jeśli doliczy raz, dostaniecie 2 monety. Jeśli
+    podzieli rok na dwie połowy i doliczy w każdej po połowie bieżącej wartości, będzie więcej. A co, jeśli podzieli
+    rok na dziesięć, sto, tysiąc części?
+                                          𝑛
+    – To jest wyrażenie (1 + 𝑛1 ) ! – zawołała Maria i wpisała do notatnika kilka liczb. Notatnik świecił jasnym
+    błękitem, gdy liczył. – Dla 𝑛 = 1 mamy 2. Dla 𝑛 = 2 mamy 2,25. Dla 𝑛 = 3 jest około 2,370. Dla 𝑛 = 10 jest
+    około 2,594. Dla 𝑛 = 100 jest około 2,705, dla 𝑛 = 1000 około 2,717, a dla miliona około 2,71828.
+
+    – Rośnie! – zauważył Iwo. – Ale coraz wolniej. Jakby wchodził po schodach, które są coraz niższe.
+
+    – I wygląda na to, że nigdy nie przekroczy trzech – dodała Maria.
+Jan zdjął okulary, przetarł je rąbkiem rękawa i znowu założył.
+                                                               𝑛
+    – Wyobraźmy to sobie jako ciąg 𝑒𝑛 = (1 + 𝑛1 ) . Można pokazać, że jest rosnący i ograniczony z góry przez 3.
+    A skoro ciąg rosnący i ograniczony z góry ma granicę, ta granica istnieje. Nazywamy ją liczbą 𝑒:
+
+                                                                         1 𝑛
+                                                          𝑒 = lim (1 +     ) ≈ 2,71828.
+                                                             𝑛→∞         𝑛
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                12
+    – To jedna z najważniejszych liczb w matematyce – powiedział Euklides. – Pojawia się tam, gdzie coś rośnie
+    albo maleje proporcjonalnie do własnej wielkości. Wróci jeszcze w naszej opowieści.
+
+
+
+
+Jan wyjął z torby gładką kamienną płytę, położył ją obok stolika i zaczął pisać.
+    – Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 .
+    Oto twierdzenia o granicach. Jeśli 𝑎𝑛 → 𝑎 oraz 𝑏𝑛 → 𝑏, to
+
+                                                                                 𝑎𝑛  𝑎
+                                  𝑎𝑛 + 𝑏𝑛 → 𝑎 + 𝑏,            𝑎𝑛 ⋅ 𝑏𝑛 → 𝑎 ⋅ 𝑏,      → (gdy 𝑏 ≠ 0).
+                                                                                 𝑏𝑛  𝑏
+    Dodatkowo mamy twierdzenie o trzech ciągach: jeśli 𝑎𝑛 ≤ 𝑐𝑛 ≤ 𝑏𝑛 od pewnego miejsca, a ciągi 𝑎𝑛 i 𝑏𝑛 mają
+    tę samą granicę 𝑔, to także 𝑐𝑛 → 𝑔.
+
+    – A jak tego użyć do ciągu 3𝑛+1
+                                𝑛+2 ? – zapytała Maria. – Licznik i mianownik rosną do nieskończoności, więc nie
+    widać, co z tego wyjdzie.
+
+    – Dzielimy licznik i mianownik przez 𝑛:
+
+                                                          3𝑛 + 1   3 + 𝑛1   3+0
+                                                                 =        →     = 3.
+                                                           𝑛+2     1 + 𝑛2   1+0
+    Tu liczy się to, że 𝑛1 → 0 i twierdzenia o sumie oraz ilorazie. A jeśli brama zapyta o 𝜀 = 100
+                                                                                                1
+                                                                                                   , policzymy dokład-
+          3𝑛+1             5                5      1
+    nie: ∣ 𝑛+2 − 3∣ = 𝑛+2 . Nierówność 𝑛+2 < 100 daje 𝑛 > 498, więc 𝑁 = 499. Sprawdźmy: dla 𝑛 = 499 mamy
+     5                                                 5
+    501 ≈ 0,00998 < 0,01, a dla 𝑛 = 498 dokładnie 500 = 0,01, czyli nie jest mniejsze.
+
+                             2
+    – A co z ciągiem 2𝑛𝑛2+3𝑛
+                         +1 ? – spytała Maria.
+
+
+                                                2+ 3
+    – Dzielimy przez 𝑛2 i dostajemy 1+ 𝑛1 → 2.
+                                                  𝑛2
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  13
+Iwo patrzył na zapisy w skupieniu. Zaczął marszczyć brwi.
+    – Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞
+                                                                                             ∞ = 1? Nie wolno?
+
+
+    – Bardzo dobre pytanie – odpowiedział czarodziej. – Jan, opowiedz o symbolach nieoznaczonych.
+
+    – Napis ∞
+            ∞ nie jest liczbą ani działaniem – zaczął Jan. – To skrót, który mówi: licznik i mianownik obydwa rosną
+                                                    2
+    nieograniczenie. Dla 𝑛𝑛 granica wynosi 1, dla 𝑛𝑛 jest +∞, dla 𝑛𝑛2 jest 0, a dla 3𝑛+1
+                                                                                     𝑛+2 jest 3. Ten sam symbol, różne
+    wyniki. Dlatego nazywamy go nieoznaczonym. Takich symboli jest siedem: 00 , ∞                           ∞    0
+                                                                                        ∞ , 0 ⋅ ∞, ∞ − ∞, 1 , ∞ i 0 .
+                                                                                                                     0
+
+    Nieoznaczony nie znaczy nieskończony. Znaczy: sama postać nie rozstrzyga, trzeba wykonać rachunek.
+
+    – Pokaż ∞ − ∞ – poprosiła Maria.
+             √
+    – Weźmy 𝑛2 + 𝑛 − 𝑛. Obydwa składniki rosną do nieskończoności. Mnożymy i dzielimy przez wyrażenie
+    sprzężone:
+                                              2
+                              √𝑛2 + 𝑛 − 𝑛 = (𝑛  + 𝑛) − 𝑛2       𝑛             1     1
+                                             √            =√            =          → .
+                                               𝑛2 + 𝑛 + 𝑛    𝑛2 + 𝑛 + 𝑛         1
+                                                                          √1 + + 1  2
+                                                                                    𝑛
+
+    Różnica dwóch ogromnych liczb zbliża się do połowy. Ani do zera, ani do nieskończoności.
+
+    – A 1∞ ? – zapytał Iwo, bo ten symbol brzmiał najdziwniej.
+
+    – To właśnie nasza liczba 𝑒 – wskazał Jan na tabelkę Marii. – Podstawa 1 + 𝑛1 zbliża się do jedynki, wykład-
+    nik rośnie do nieskończoności. Gdyby nie było nieoznaczoności, mielibyśmy 1∞ = 1. A mamy 𝑒 ≈ 2,718.
+                            𝑛                  𝑛
+    Weźmy jeszcze (1 + 𝑛2 ) → 𝑒2 , a (1 + 𝑛12 ) → 1. Wszystkie trzy mają kształt 1∞ , a wyniki są różne. Podobnie
+             𝑛
+    (1 − 𝑛1 ) → 1𝑒 .
+
+    – To pewnie dlatego rozmawiamy o bramie, która pyta o numer stopnia – mruknął Iwo. – Bo nie wystarczy
+    napisać symbol. Trzeba policzyć.
+Euklides uśmiechnął się i położył dłoń na ramieniu chłopca.
+    – O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach. Jakub Bernoulli w roku
+                                                                                      𝑛
+    1683 badał ciągły procent składany i próbował znaleźć granicę wyrażenia (1 + 𝑛1 ) . Pokazał, że leży ona mię-
+    dzy 2 a 3. A oznaczenie 𝑒 pojawiło się po raz pierwszy w liście Eulera do Goldbacha w roku 1731. Powodu, dla
+    którego Euler wybrał akurat tę literę, nie znamy, więc nie warto zgadywać.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  14
+                                                                          √
+                                         Ciąg (1 + 𝑛1 )𝑛 rośnie ku 𝑒, a       𝑛2 + 𝑛 − 𝑛 zbliża się do 12 .
+
+
+    Pytanie do dzieci: Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech? A dla starszych:
+                                                                   √
+    dlaczego ∞
+             ∞ i1
+                  ∞
+                    nazywamy symbolami nieoznaczonymi i jak 𝑛2 + 𝑛 − 𝑛 pokazuje, że ∞ − ∞ nie musi być
+    zerem?
+
+
+       Quiz
+                                    𝑛
+       1. Ile wynosi (1 + 𝑛1 ) dla 𝑛 = 2? A) 2; B) 2,25; C) 3.
+       2. Liczba 𝑒 jest w przybliżeniu równa: A) 2,718; B) 3,141; C) 1,618.
+       3. Granica 3𝑛+1
+                   𝑛+2 przy 𝑛 → ∞ to: A) 1; B) 3; C) +∞.
+                   1
+       4. Dla 𝜀 = 100 w ciągu 3𝑛+1
+                               𝑛+2 i granicy 3 wystarczy wziąć: A) 𝑁 = 499; B) 𝑁 = 50; C) 𝑁 = 5.
+                  √
+       5. Granica 𝑛 + 𝑛 − 𝑛 wynosi: A) 0; B) 12 ; C) +∞.
+                      2
+
+       6. Wyrażenie 1∞ jest symbolem nieoznaczonym, ponieważ: A) różne ciągi tego kształtu mają różne gra-
+                                     𝑛
+          nice, na przykład (1 + 𝑛1 ) → 𝑒, a 1𝑛 = 1; B) jedynka do dowolnej potęgi jest zerem; C) nieskończoność
+          jest liczbą ujemną.
+
+    Twoje odpowiedzi: 1                  2        3       4     5         6
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                             15
+CZĘŚĆ 1 ⋅ ROZDZIAŁ 4
+
+
+Mgła nad zerem – granica funkcji i pochodna
+
+
+
+
+Ostatni odcinek drogi prowadził przez wąski kamienny most nad strumieniem. Tuż przed bramą most wchodził w
+gęstą, białą mgłę. Na brzegu stała tablica z narysowaną kredą krzywą i dużym napisem: „Tu brakuje jednej deski. Co
+leży pod mgłą?”.
+    – Jednej deski brakuje, dokładnie w środku – powiedział Iwo, stawiając ostrożnie stopę. – Ale po lewej i po
+    prawej most jest normalny.
+                                                                                                    2
+    – Zbadajmy go liczbami – zaproponowała Maria. – Niech wysokość mostu opisuje wzór 𝑓(𝑥) = 𝑥𝑥−2  −4
+                                                                                                      . W punk-
+    cie 𝑥 = 2 mianownik jest zerem, więc tam wzór nie działa, dokładnie jakby brakowało deski. Spójrzmy po obu
+    stronach.
+Na ekranie notatnika pojawiła się tabela:
+
+𝑥                     1,9                    1,99         1,999     2,001            2,01               2,1
+𝑓(𝑥)                  3,9                    3,99         3,999     4,001            4,01               4,1
+
+
+    – Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki! – powiedział Iwo. – Wystarczy
+    włożyć brakującą deskę na wysokości cztery i most będzie gładki.
+
+    – Z tego wynika, że lim𝑥→2 𝑓(𝑥) = 4, mimo że 𝑓(2) w ogóle nie istnieje – powiedziała Maria. – Granica funkcji
+    w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w
+                                                                 2
+    samym punkcie. Tu zresztą widać dlaczego: dla 𝑥 ≠ 2 mamy 𝑥𝑥−2  −4
+                                                                      = (𝑥−2)(𝑥+2)
+                                                                            𝑥−2    = 𝑥 + 2.
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                             16
+    – A teraz coś trudniejszego, bez skracania – powiedział Euklides i dotknął tablicy. Na kamieniu pojawiły się
+                sin 𝑥      𝑒𝑥 − 1
+    dwa wzory:        oraz        . – W obu przypadkach, gdy 𝑥 zbliża się do zera, licznik i mianownik zmierzają do
+                  𝑥           𝑥
+                             0
+    zera. Mgła kryje symbol 0 .
+
+
+
+
+Maria wpisała do notatnika wartości i zaczęła czytać na głos:
+
+    – Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest
+                                        𝑥
+    0,99998. To zmierza do jedynki. A 𝑒 𝑥−1 : dla 𝑥 = 1 jest około 1,718, dla 𝑥 = 0,5 około 1,297, dla 𝑥 = 0,1 około
+    1,0517, dla 𝑥 = 0,01 około 1,00502 i dla 𝑥 = 0,001 około 1,0005. Też do jedynki!
+
+    – Tabelka to dowód poglądowy, nie dowód – powiedział Jan. – Zacznijmy od definicji. Funkcja 𝑓 ma w punkcie
+    𝑐 granicę 𝐿, jeśli dla każdego 𝜀 > 0 istnieje takie 𝛿 > 0, że dla wszystkich 𝑥 spełniających 0 < |𝑥 − 𝑐| < 𝛿
+    zachodzi |𝑓(𝑥) − 𝐿| < 𝜀. Wyrażenie 0 < |𝑥 − 𝑐| oznacza, że punktu 𝑐 nie bierzemy pod uwagę. Granica nie
+    zależy od wartości w samym punkcie. Podobnie jak w ciągach, brama podaje 𝜀, a my odpowiadamy 𝛿. Istnieją
+    też granice jednostronne, 𝑥 → 𝑐+ i 𝑥 → 𝑐− , oraz granice w nieskończoności, 𝑥 → ∞. Granica istnieje wtedy i
+    tylko wtedy, gdy obie jednostronne istnieją i są równe.
+
+    – A jak liczymy takie granice naprawdę? – spytała Maria.
+
+    – Dla sin𝑥 𝑥 używamy twierdzenia o trzech funkcjach. Dla 0 < 𝑥 < 𝜋2 w kole jednostkowym zachodzi sin 𝑥 <
+    𝑥 < tan 𝑥. Dzielimy przez sin 𝑥, odwracamy nierówności i dostajemy
+
+                                                            sin 𝑥
+                                                          cos 𝑥 < < 1.
+                                                              𝑥
+    Funkcja cos 𝑥 zmierza do 1, a funkcja stała 1 jest po prawej stronie, więc środek też zmierza do 1. Ponieważ
+    sin 𝑥                                                                      sin 𝑥
+      𝑥 jest funkcją parzystą, to samo dzieje się z lewej strony. Zatem lim𝑥→0 𝑥 = 1.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                17
+Jan zrobił krótką przerwę, jakby szukał właściwego słowa.
+    – Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 . Pochodna funkcji
+    𝑓 w punkcie 𝑎 to
+
+                                                                          𝑓(𝑎 + ℎ) − 𝑓(𝑎)
+                                                          𝑓 ′ (𝑎) = lim                   .
+                                                                   ℎ→0           ℎ
+    Licznik i mianownik dążą do zera, bo 𝑓(𝑎 + ℎ) − 𝑓(𝑎) → 0 i ℎ → 0. Weźmy 𝑓(𝑥) = 𝑥2 i 𝑎 = 3. Wtedy
+    (3+ℎ)2 −9       2
+        ℎ     = 6ℎ+ℎ
+                  ℎ   = 6 + ℎ → 6. Zatem (𝑥2 )′ w punkcie 3 wynosi 6, zgodnie ze wzorem 2𝑥.
+
+    – A teraz nasze granice! – zawołał Iwo.
+                                                                           ℎ
+    – Dla funkcji wykładniczej mamy 𝑓(𝑥) = 𝑒𝑥 , 𝑎 = 0: 𝑒 ℎ−1 . Jeśli pochodna 𝑒𝑥 w zerze jest równa 1, to ta gra-
+    nica jest równa 1. A tak jest, bo funkcja wykładnicza o podstawie 𝑒 ma pochodną równą sobie samej. Zatem
+             𝑥
+    lim𝑥→0 𝑒 𝑥−1 = 1. Podobnie dla sinusa, sin ℎ−sin
+                                                ℎ
+                                                     0
+                                                       = sinℎℎ → 1, więc (sin 𝑥)′ w zerze wynosi 1, tak jak cos 0.
+
+    – Czyli wiele granic typu 00 to właściwie pochodne – powiedziała Maria z zachwytem. – Tylko że nie zawsze
+    widzimy to od razu.
+
+    – Właśnie – potwierdził Euklides. – I o tym będzie ostatnia brama. Ale najpierw popatrzcie na mgłę.
+Mgła nad mostem zaczęła się rozstępować. Iwo spojrzał w dół, na swoje stopy, a potem na deskę, której brakowało
+w środku. Deska nie pojawiła się, ale most wydawał się jakby pełny.
+    – Brakowało deski – powiedział wolno – a most i tak prowadził do czwórki.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                              18
+                      Dziury w wykresach i sieczne zbliżające się do stycznej (wykresy z dokładnych wzorów).
+
+
+                                                                  2
+    Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2
+                                                          −4
+                                                             , gdy podchodzimy do dziury z lewej i z prawej strony?
+    A dla starszych: dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest
+    granicą typu 00 ?
+
+
+       Quiz
+                                         2
+       1. Dla 𝑥 ≠ 2 wyrażenie 𝑥𝑥−2
+                                −4
+                                   jest równe: A) 𝑥 + 2; B) 𝑥 − 2; C) 𝑥2 .
+                                  2
+       2. Granica lim𝑥→2 𝑥𝑥−2
+                           −4
+                              wynosi: A) 0; B) 4; C) nie istnieje, bo wzór nie działa w 𝑥 = 2.
+       3. Granica lim𝑥→0 sin𝑥 𝑥 jest równa: A) 0; B) 1; C) 𝜋2 .
+       4. Pochodna funkcji 𝑓 w punkcie 𝑎 jest granicą: A) 𝑓(𝑎+ℎ)−𝑓(𝑎)
+                                                               ℎ      przy ℎ → 0; B) 𝑓(𝑎) ⋅ ℎ przy ℎ → 0; C) 𝑓(𝑎 + ℎ)
+          przy ℎ → ∞.
+                                                                          2
+       5. Dla 𝑓(𝑥) = 𝑥2 iloraz różnicowy w punkcie 3 wynosi (3+ℎ)
+                                                               ℎ
+                                                                  −9
+                                                                     = 6 + ℎ, więc pochodna w tym punkcie to:
+          A) 3; B) 6; C) 9.
+       6. Z nierówności cos 𝑥 < sin𝑥 𝑥 < 1 dla małych 𝑥 > 0 wynika, że: A) sin𝑥 𝑥 → 1 przy 𝑥 → 0+ ; B) sin𝑥 𝑥 → 0; C)
+          sin 𝑥
+            𝑥 rośnie nieograniczenie.
+
+
+    Twoje odpowiedzi: 1                  2        3       4   5       6
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                 19
+CZĘŚĆ 1 ⋅ ROZDZIAŁ 5
+
+
+Klucz de l'Hospitala
+
+
+
+
+Na szczycie wzgórza, tuż przed złotą bramą, stał prosty kamienny postument. Na nim płonęły dwie świece, jedna
+wysoka i jedna niska, a obok leżała tabliczka: „Dwie znikające liczby pytają o swój stosunek. Odpowiedzią są ich pręd-
+kości”.
+    – Świece zapaliłem równocześnie – wyjaśnił Euklides. – Wysoka ma sześć centymetrów i spala się z prędko-
+    ścią trzech centymetrów na minutę. Niska ma dwa centymetry i spala się z prędkością jednego centymetra na
+    minutę. Obie zgasną dokładnie po dwóch minutach.
+Iwo przyglądał się płomieniom z uwagą.
+    – Po minucie wysoka ma trzy centymetry, a niska jeden. Trzy do jednego. A na początku sześć do dwóch, to
+    też trzy do jednego!
+
+    – I w każdej chwili aż do samego końca – powiedział Euklides. – Pod koniec obie wysokości dążą do zera, a
+    ich stosunek jest cały czas równy trzem. To samo, co stosunek prędkości spalania: 3 do 1. Prędkość zmiany
+    wysokości to właśnie pochodna.
+
+    – Mogę to zapisać ogólnie – powiedziała Maria i otworzyła notatnik. – Niech 𝑓(𝑐) = 0 i 𝑔(𝑐) = 0, a obie funkcje
+    mają pochodne w punkcie 𝑐 i 𝑔′ (𝑐) ≠ 0. Dla 𝑥 ≠ 𝑐 możemy napisać
+
+                                                                         𝑓(𝑥) − 𝑓(𝑐)
+                                                    𝑓(𝑥)   𝑓(𝑥) − 𝑓(𝑐)      𝑥−𝑐
+                                                         =             =             .
+                                                    𝑔(𝑥)   𝑔(𝑥) − 𝑔(𝑐)   𝑔(𝑥) − 𝑔(𝑐)
+                                                                            𝑥−𝑐
+                                                                                                       ′
+    Gdy 𝑥 → 𝑐, licznik zmierza do 𝑓 ′ (𝑐), a mianownik do 𝑔′ (𝑐). Zatem granica ilorazu jest równa 𝑓𝑔′ (𝑐)
+                                                                                                       (𝑐)
+                                                                                                           . Tak jakby
+    w pobliżu punktu 𝑐 funkcje zachowywały się jak swoje styczne, a stosunek wysokości był równy stosunkowi
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  20
+    nachyleń.
+
+    – To jest idea reguły de l'Hospitala – powiedział Jan i wystąpił do przodu. – Maria pokazała ją w najprostszym
+    przypadku. Reguła mówi więcej, bo nie wymaga, żeby pochodne były ciągłe czy nawet zdefiniowane w samym
+    punkcie 𝑐. Oto twierdzenie w pełnej postaci.
+
+
+
+
+Jan wypisał kredą na stopniu postumentu:
+
+          Jan: twierdzenie
+    Reguła de l'Hospitala. Niech 𝑐 będzie liczbą rzeczywistą albo +∞ albo −∞ (granice mogą być też jedno-
+    stronne). Niech 𝑓 i 𝑔 będą różniczkowalne w pewnym sąsiedztwie punktu 𝑐 i niech 𝑔′ (𝑥) ≠ 0 w tym sąsiedztwie.
+    Załóżmy, że
+
+       1. zachodzi jeden z dwóch przypadków: 𝑓(𝑥) → 0 i 𝑔(𝑥) → 0 (typ 00 ) albo |𝑔(𝑥)| → ∞ i |𝑓(𝑥)| → ∞ (typ ∞
+                                                                                                             ∞ );
+                                    𝑓 ′ (𝑥)
+       2. istnieje granica lim              , skończona albo nieskończona.
+                                𝑥→𝑐 𝑔 ′ (𝑥)
+
+    Wtedy
+
+                                                              𝑓(𝑥)       𝑓 ′ (𝑥)
+                                                          lim      = lim ′       .
+                                                          𝑥→𝑐 𝑔(𝑥)   𝑥→𝑐 𝑔 (𝑥)
+
+
+
+    – Zwróćcie uwagę – dodał Jan – że tu liczy się iloraz pochodnych, nie pochodna ilorazu. Ludzie bardzo często
+    mylą jedno z drugim. Dowód dla typu 00 (po dodefiniowaniu 𝑓(𝑐) = 𝑔(𝑐) = 0) opiera się na twierdzeniu Cau-
+                                                                                     ′
+    chy'ego o wartości średniej: istnieje takie 𝜉 leżące między 𝑐 a 𝑥, że 𝑓(𝑥)   𝑓 (𝜉)
+                                                                          𝑔(𝑥) = 𝑔′ (𝜉) . Gdy 𝑥 → 𝑐, to także 𝜉 → 𝑐, a
+                                                                  ′
+    więc iloraz z prawej strony zmierza do granicy lim 𝑓𝑔′ .
+
+    – Zróbmy próbę – powiedziała Maria, a notatnik zalśnił. – Weźmy znowu sin𝑥 𝑥 przy 𝑥 → 0. Typ 00 . Pochodne:
+    (sin 𝑥)′ = cos 𝑥 i (𝑥)′ = 1. Iloraz pochodnych cos1 𝑥 → 1. Zgadza się z tym, co mieliśmy z tabeli.
+
+    – Uwaga na pułapkę – zatrzymał ją Jan. – Tej granicy użyliśmy, żeby policzyć pochodną sinusa. Gdybyśmy
+    teraz użyli pochodnej sinusa, żeby tę samą granicę uzasadnić, zrobilibyśmy błędne koło. Tu reguła służy tylko
+                       𝑥
+    do sprawdzenia. A 𝑒 𝑥−1 ? Typ 00 , pochodne 𝑒𝑥 i 1, iloraz 𝑒𝑥 → 1. Dobrze.
+
+    – A teraz coś, co ma nieskończoności – wskazał Euklides na tabliczkę, na której pojawiło się nowe zadanie:
+    ln 𝑥
+         przy 𝑥 → ∞.
+     𝑥
+                                                                                    1/𝑥
+    – Tu mamy typ ∞                                          ′     1    ′
+                     ∞ – odpowiedział Jan. – Pochodne: (ln 𝑥) = 𝑥 i (𝑥) = 1. Iloraz 1   = 𝑥1 → 0. Zatem
+             ln 𝑥                                                            ln 𝑥
+    lim𝑥→∞ 𝑥 = 0. Logarytm rośnie wolniej niż 𝑥, i to bardzo. Dla 𝑥 = 10 mamy 𝑥 ≈ 0,23, dla 𝑥 = 100 około
+    0,046, dla 𝑥 = 106 tylko około 0,0000138.
+
+    – A jak z iloczynem? – spytała Maria. – Weźmy 𝑥 ln 𝑥 przy 𝑥 → 0+ . Tu 𝑥 → 0, a ln 𝑥 → −∞. To jest symbol 0 ⋅ ∞.
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  21
+                                                                           ln 𝑥
+    – Przekształcamy go w ułamek – powiedział Jan. – Ale rozsądnie: 𝑥 ln 𝑥 =    . Teraz mianownik zmierza do
+                                                                           1/𝑥
+                      ∞
+    +∞, więc mamy typ ∞ i możemy użyć reguły. Pochodna licznika to 𝑥1 , pochodna mianownika to − 𝑥12 . Iloraz
+    pochodnych to
+
+                                                               1/𝑥
+                                                                    = −𝑥 → 0.
+                                                              −1/𝑥2
+    Zatem lim𝑥→0+ 𝑥 ln 𝑥 = 0. Gdybyśmy napisali 𝑥 ln 𝑥 = 1/𝑥ln 𝑥 , też byłby to typ 00 , ale pochodne zrobiłyby się
+    bardziej skomplikowane. Wybór przekształcenia ma znaczenie.
+
+    – Jeszcze jeden przykład, który pokazuje, że czasem trzeba zastosować regułę dwa razy – dodała Maria. –
+    1−cos 𝑥
+      𝑥2    przy 𝑥 → 0. Najpierw sin 𝑥              0                  cos 𝑥 1
+                                  2𝑥 , to znowu typ 0 , więc drugi raz: 2 → 2 .
+
+
+    – A teraz najważniejsza część – powiedział poważnie Euklides. – To, kiedy reguły stosować nie wolno.
+
+
+
+
+Jan wyprostował się i spojrzał uważnie na dzieci.
+    – Po pierwsze: typ. Weźmy 𝑥+1                                                                            1
+                                  𝑥+2 przy 𝑥 → 0. Licznik zmierza do 1, mianownik do 2, więc granica wynosi 2 .
+    Gdybym bezmyślnie policzył iloraz pochodnych, dostałbym 11 = 1. To jest błąd, bo nie mamy typu 00 ani ∞
+                                                                                                          ∞.
+    – Po drugie: założenie o istnieniu granicy ilorazu pochodnych – ciągnął. – Weźmy
+
+                                                               𝑥 + sin 𝑥
+                                                                lim      .
+                                                           𝑥→∞     𝑥
+    Licznik i mianownik dążą do nieskończoności, 𝑔′ (𝑥) = 1 ≠ 0, więc typ się zgadza. Iloraz pochodnych to
+    1+cos 𝑥
+       1    = 1 + cos 𝑥. Ta funkcja ciągle oscyluje między 0 a 2 i nie ma granicy w nieskończoności. Warunek (2)
+    nie jest spełniony, więc reguła milczy. Nie wolno wnioskować, że granica wyjściowa nie istnieje! Policzmy ją
+    wprost: 𝑥+sin
+                𝑥
+                  𝑥
+                    = 1 + sin𝑥 𝑥 . Ponieważ ∣ sin𝑥 𝑥 ∣ ≤ 𝑥1 → 0, otrzymujemy granicę równą 1. Reguła de l'Hospitala to
+    implikacja w jedną stronę: jeśli granica ilorazu pochodnych istnieje, to granice są równe. Odwrotna implikacja
+    nie zachodzi.
+
+    – Czyli jeśli iloraz pochodnych nie ma granicy, trzeba poszukać innej metody – podsumowała Maria.
+
+    – Dokładnie. I jeszcze jedna perełka, która łączy nas z początkiem drogi – uśmiechnął się Jan. – Wróćmy do
+             𝑥
+    (1 + 𝑥1 ) przy 𝑥 → ∞. Typ 1∞ , nieoznaczony. Logarytmujemy:
+
+                                                          1 𝑥            1    ln (1 + 𝑥1 )
+                                                ln (1 +     ) = 𝑥 ln (1 + ) =      1       .
+                                                          𝑥              𝑥         𝑥
+                                                                        1
+    Teraz licznik i mianownik zmierzają do zera. Pochodna licznika to 1+1/𝑥 ⋅(− 𝑥12 ), pochodna mianownika to − 𝑥12 .
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  22
+    Iloraz wynosi 1+1 1 → 1. Zatem logarytm zmierza do 1, a cała granica jest równa 𝑒1 = 𝑒. Reguła potwierdziła
+                      𝑥
+    to, co wcześniej zobaczyliśmy w tabeli.
+Gdy Jan skończył, złota brama zaskrzypiała. Płomienie świec zadrżały i jednocześnie zgasły, bo właśnie upłynęły
+dwie minuty. Na bramie rozbłysły trzy napisy, jeden pod drugim: lim 21𝑛 = 0, lim sin𝑥 𝑥 = 1 i lim ln𝑥𝑥 = 0. Wrota roz-
+chyliły się powoli. Za nimi, jak się okazało, nie było nic innego niż ten sam ogród, tylko oświetlony złotym światłem
+południa.
+    – Brama była tylko progiem – powiedział Euklides. – To tak jak z granicą: nie chodzi o to, żeby gdzieś dotrzeć
+    i się zatrzymać, lecz o to, żeby wiedzieć, dokąd droga prowadzi.
+
+    – A skąd jest ta reguła? – zapytał Iwo. – Czy wymyślił ją ten pan, którego nazwisko ma w nazwie?
+
+    – Powiem tylko to, co da się sprawdzić – odparł czarodziej. – Regułę opublikował Guillaume de l'Hospital
+    w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour
+    l'intelligence des lignes courbes. Wywodzi się ona od Johanna Bernoulliego, który uczył de l'Hospitala nowego
+    rachunku. Resztę szczegółów zostawmy historykom matematyki.
+
+
+
+
+                              Dwie świece, granice ilorazów oraz kontrprzykład, w którym reguła milczy.
+
+
+    Pytanie do dzieci: Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala? A dla starszych: dlaczego
+    granica ilorazu 𝑥+sin
+                       𝑥
+                          𝑥
+                            istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w
+    regule?
+
+
+       Quiz
+       1. Dwie świece o wysokościach 6 i 2 spalają się z prędkościami 3 i 1 i gasną razem. Stosunek ich wysokości
+          w dowolnej chwili wynosi: A) 3; B) 1; C) 6.
+       2. Reguła de l'Hospitala dotyczy ilorazów typu: A) 00 i ∞
+                                                               ∞ ; B) tylko takich, w których mianownik jest stały;
+          C) dowolnych.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                               23
+                                                                                           ′
+       3. Reguła mówi, że granica ilorazu 𝑓𝑔 jest równa granicy: A) pochodnej ilorazu ( 𝑓𝑔 ) ; B) ilorazu pochodnych
+            𝑓′                ′   ′
+            𝑔′ ; C) iloczynu 𝑓 ⋅ 𝑔 .
+
+       4. Granica lim𝑥→∞ ln𝑥𝑥 wynosi: A) 1; B) 0; C) +∞.
+       5. Granica lim𝑥→0+ 𝑥 ln 𝑥 wynosi: A) −∞; B) 1; C) 0.
+       6. Dla 𝑥+sin
+                 𝑥
+                    𝑥
+                      przy 𝑥 → ∞ iloraz pochodnych 1 + cos 𝑥 nie ma granicy, więc: A) granica wyjściowego ilorazu
+          nie istnieje; B) reguła nie daje odpowiedzi, a granica wyjściowa jest równa 1; C) granica wynosi 0.
+
+    Twoje odpowiedzi: 1                  2        3       4   5   6
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                24
+ŹRÓDŁA
+
+
+Na koniec: fakty
+       Blok FAKTY (zweryfikowane źródła)
+       1. Definicja granicy ciągu: lim 𝑎𝑛 = 𝑔 wtedy i tylko wtedy, gdy dla każdego 𝜀 > 0 istnieje 𝑁 takie, że dla
+          wszystkich 𝑛 ≥ 𝑁 zachodzi |𝑎𝑛 − 𝑔| < 𝜀. Ciągi 𝑛1 i 21𝑛 mają granicę 0. Źródło: standardowy rachunek
+          analizy matematycznej.
+       2. Historia języka 𝜀–𝛿: Cauchy w Cours d'analyse (1821) podał słowną definicję granicy (wartości zbliżają się
+          do stałej tak, że różnią się od niej o tyle mało, jak ktoś sobie życzy). Pełna metoda 𝜀–𝛿 ukształtowała się w
+          wykładach Weierstrassa; najwcześniejsze znane notatki z jej użyciem pochodzą z wykładu z roku 1861.
+          Źródło: MacTutor, Cauchy's Calculus (https://mathshistory.st-andrews.ac.uk/Extras/Cauchy_Calculus/);
+          G. I. Sinkevich, On the history of epsilontics (https://arxiv.org/abs/1502.06942).
+                                                                                                                     𝑛
+       3. Ciągi arytmetyczne i geometryczne: 𝑎𝑛 = 𝑎1 + (𝑛 − 1)𝑟, 𝑆𝑛 = 𝑛(𝑎12+𝑎𝑛 ) ; 𝑏𝑛 = 𝑏1 𝑞 𝑛−1 , 𝑆𝑛 = 𝑏1 1−𝑞
+                                                                                                            1−𝑞
+                                                                               𝑏1
+           dla 𝑞 ≠ 1. Dla |𝑞| < 1 jest 𝑞 𝑛 → 0 i szereg geometryczny ma sumę 1−𝑞  ; stąd 12 + 41 + 81 + ⋯ = 1
+           oraz 0,999 ⋯ = 1. Źródło: standardowy rachunek szkolny i akademicki; dowód 𝑞 𝑛 → 0 z nierówności
+           Bernoulliego (1 + ℎ)𝑛 ≥ 1 + 𝑛ℎ dla ℎ ≥ 0.
+       4. Twierdzenie o ciągu monotonicznym: ciąg rosnący i ograniczony z góry (albo malejący i ograniczony z
+          dołu) jest zbieżny. Źródło: standardowe twierdzenie analizy (zupełność liczb rzeczywistych).
+                                                                                                                𝑛
+       5. Liczba 𝑒: Jakub Bernoulli w roku 1683, badając ciągły procent składany, szukał granicy (1 + 𝑛1 ) i po-
+          kazał, że leży między 2 a 3. Oznaczenie 𝑒 pojawiło się po raz pierwszy w liście Eulera do Goldbacha w
+                                                                                                            𝑛
+          roku 1731; w Introductio in analysin infinitorum (1748) Euler przedstawił 𝑒 jako granicę (1 + 𝑛1 ) oraz
+                                  1    1
+          jako sumę szeregu 1 + 1!  + 2! + …. Powód wyboru litery 𝑒 nie jest znany. Źródło: MacTutor, The number
+          e (https://mathshistory.st-andrews.ac.uk/HistTopics/e/).
+       6. Symbole nieoznaczone: 00 , ∞                    ∞   0 0
+                                       ∞ , 0 ⋅ ∞, ∞ − ∞, 1 , ∞ , 0 . Nieoznaczoność oznacza, że sama postać ciągów
+                                                                       𝑛             𝑛                 𝑛
+          albo funkcji nie rozstrzyga o granicy; na przykład (1 + 𝑛1 ) → 𝑒, (1 + 𝑛2 ) → 𝑒2 , (1 + 𝑛12 ) → 1. Granica
+          √
+            𝑛2 + 𝑛 − 𝑛 = 12 . Źródło: standardowy rachunek granic.
+       7. Granica funkcji i pochodna: lim𝑥→𝑐 𝑓(𝑥) = 𝐿 wtedy i tylko wtedy, gdy dla każdego 𝜀 > 0 istnieje 𝛿 >
+          0 takie, że 0 < |𝑥 − 𝑐| < 𝛿 pociąga |𝑓(𝑥) − 𝐿| < 𝜀. Pochodna: 𝑓 ′ (𝑎) = limℎ→0 𝑓(𝑎+ℎ)−𝑓(𝑎)
+                                                                                                  ℎ    . Granice
+                                                                                                        𝑥
+          podstawowe: lim𝑥→0 sin𝑥 𝑥 = 1 (z nierówności cos 𝑥 < sin𝑥 𝑥 < 1 dla 0 < 𝑥 < 𝜋2 ) oraz lim𝑥→0 𝑒 𝑥−1 = 1
+          (pochodna 𝑒𝑥 w zerze). Źródło: standardowy rachunek różniczkowy.
+       8. Reguła de l'Hospitala: opublikowana w podręczniku Guillaume'a de l'Hospitala Analyse des infiniment
+          petits pour l'intelligence des lignes courbes z roku 1696; wywodzi się od Johanna Bernoulliego, który uczył
+          de l'Hospitala rachunku różniczkowego Leibniza i otrzymywał za to wynagrodzenie. Nazwisko pisze się
+          też w formie l'Hôpital. Źródło: MacTutor, biogram Johann Bernoulli (https://mathshistory.st-andrews.ac.
+          uk/Biographies/Bernoulli_Johann/); Wikipedia, L'Hôpital's rule (https://en.wikipedia.org/wiki/L\%27H
+          \%C3\%B4pital\%27s_rule).
+       9. Założenia reguły: 𝑓 i 𝑔 różniczkowalne w sąsiedztwie 𝑐, 𝑔′ ≠ 0 w tym sąsiedztwie, typ 00 albo ∞       ∞
+                                                                                                         ∞ (dla ∞
+                                                           𝑓′
+          wystarcza |𝑔| → ∞) oraz istnienie granicy lim 𝑔′ . Brak granicy ilorazu pochodnych nie dowodzi braku
+          granicy ilorazu funkcji: dla 𝑥+sin
+                                         𝑥
+                                             𝑥
+                                               przy 𝑥 → ∞ iloraz pochodnych wynosi 1 + cos 𝑥 i nie ma granicy, a
+             𝑥+sin 𝑥
+          lim 𝑥      = 1. Źródło: Wikipedia, L'Hôpital's rule (sekcja o założeniach); klasyczne kontrprzykłady do
+          reguły omawia R. P. Boas Jr., Counterexamples to L'Hôpital's Rule, American Mathematical Monthly 93
+          (1986), 644–645.
+     10. Granica lim𝑥→∞ ln𝑥𝑥 = 0, granica lim𝑥→0+ 𝑥 ln 𝑥 = 0 (po przekształceniu 𝑥 ln 𝑥 =                ln 𝑥
+                                                                                                         1/𝑥 ), granica
+                                                                                 𝑥
+           lim𝑥→0 1−cos
+                      𝑥2
+                          𝑥
+                            = 12 (dwukrotne użycie reguły) oraz lim𝑥→∞ (1 + 𝑥1 ) = 𝑒 (przez logarytm i regułę typu
+           0
+           0 ). Źródło: standardowy rachunek granic; wszystkie wartości sprawdza skrypt ciagi_granice_weryfi
+           kacja.py (sympy i numerycznie).
+     11. Błędne koło: wyprowadzenie (sin 𝑥)′ = cos 𝑥 opiera się na granicy lim𝑥→0 sin𝑥 𝑥 = 1, więc tej granicy nie
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                   25
+           wolno uzasadniać regułą de l'Hospitala, która korzysta z pochodnej sinusa. Użycie reguły służy wówczas
+           jedynie kontroli. Źródło: standardowa uwaga dydaktyczna w podręcznikach analizy.
+     12. Bajka nie przypisuje de l'Hospitalowi ani Bernoulliemu żadnych słów, listów ani zdarzeń poza wymie-
+         nionymi wyżej faktami; Schody do Złotej Bramy, świece i kamienna tabliczka są metaforą. Wszystkie
+         obliczenia i granice z opowieści i ze sztafety sprawdza skrypt ciagi_granice_weryfikacja.py.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                             26
+           CZĘŚĆ A · NA KOŃCU KSIĄŻECZKI
+
+
+
+             Odpowiedzi
+              do quizów
+            T Y L KO D L A P RO WA DZ ĄC E G O
+
+
+ Klucz do quizów z pięciu rozdziałów wraz z krótkim uzasad-
+nieniem każdej odpowiedzi. Prowadzący odczytuje je po quizie.
+CZĘŚĆ A
+
+
+Odpowiedzi do quizów
+
+      Klucz (skrót)
+      Rozdz. 1       1B       2C     3A       4A      5B   6A
+      Rozdz. 2       1B       2A     3A       4B      5B   6A
+      Rozdz. 3       1B       2A     3B       4A      5B   6A
+      Rozdz. 4       1A       2B     3B       4A      5B   6A
+      Rozdz. 5       1A       2A     3B       4B      5C   6B
+
+
+    Rozdział 1. Schody, które dzielą drogę na pół
+
+      1. B – po dwóch krokach zamalowane jest 12 + 14 = 34 .
+      2. C – po 𝑛 krokach zamalowane jest 1 − 21𝑛 , więc zostaje 21𝑛 .
+      3. A – ciąg to lista liczb, w której każda ma swój numer.
+      4. A – wyrazy 𝑛1 zbliżają się do 0, ale żaden nie jest równy 0.
+      5. B – 𝑛1 < 100
+                   1
+                      zachodzi dla 𝑛 > 100, więc 𝑁 = 101 (dla 𝑛 = 100 mamy równość, nie nierówność ostrą).
+      6. A – definicja wymaga, aby od pewnego miejsca wyrazy leżały bliżej niż 𝜀 od 𝑔, dla każdego 𝜀 > 0.
+
+
+    Rozdział 2. Dwa rodzaje schodów – ciąg arytmetyczny i geometryczny
+
+      1. B – 7 − 3 = 4, 11 − 7 = 4, więc 𝑟 = 4.
+      2. A – 𝑎20 = 4 ⋅ 20 − 1 = 79.
+      3. A – 3 + 6 + 12 + 24 + 48 = 93.
+      4. B – iloraz 13 jest mniejszy od 1, a 𝑏1 > 0, więc wyrazy maleją.
+                                                            1/2
+      5. B – szereg geometryczny z 𝑏1 = 21 i 𝑞 = 12 ma sumę 1/2 = 1.
+      6. A – ciąg 8, −4, 2, −1, 12 , … zmienia znak (nie jest monotoniczny) i zmierza do 0.
+
+
+    Rozdział 3. Liczba e i twierdzenia o granicach
+                          2
+      1. B – (1 + 12 ) = 49 = 2,25.
+      2. A – 𝑒 ≈ 2,718.
+      3. B – dzielimy przez 𝑛: 3+1/𝑛
+                               1+2/𝑛 → 3.
+
+      4. A – ∣ 3𝑛+1         5
+                    − 3∣ = 𝑛+2     1
+                               < 100 daje 𝑛 > 498, więc 𝑁 = 499.
+             √𝑛+2
+      5. B – 𝑛2 + 𝑛 − 𝑛 = √1+1/𝑛+1 → 12 .
+                                 1
+
+                                                                  𝑛
+      6. A – ciągi kształtu 1∞ mają różne granice, np. (1 + 𝑛1 ) → 𝑒, a 1𝑛 = 1.
+
+
+    Rozdział 4. Mgła nad zerem – granica funkcji i pochodna
+
+      1. A – dla 𝑥 ≠ 2 jest (𝑥−2)(𝑥+2)
+                               𝑥−2     = 𝑥 + 2.
+      2. B – granica to 𝑥 + 2 dla 𝑥 → 2, czyli 4; wartość w samym punkcie nie ma znaczenia.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                      28
+      3. B – lim𝑥→0 sin𝑥 𝑥 = 1.
+      4. A – pochodna to granica ilorazu różnicowego 𝑓(𝑎+ℎ)−𝑓(𝑎)
+                                                          ℎ      przy ℎ → 0.
+      5. B – 6 + ℎ → 6 przy ℎ → 0.
+      6. A – ze ściskania cos 𝑥 < sin𝑥 𝑥 < 1 i cos 𝑥 → 1 wynika, że sin𝑥 𝑥 → 1.
+
+
+    Rozdział 5. Klucz de l'Hospitala
+
+      1. A – 6−3𝑡
+              2−𝑡 = 3 dla 𝑡 ≠ 2, w każdej chwili aż do zgaśnięcia.
+      2. A – reguła dotyczy typów 00 i ∞
+                                       ∞.
+                                                          ′
+      3. B – reguła mówi o ilorazie pochodnych 𝑓𝑔′ , nie o pochodnej ilorazu.
+      4. B – typ ∞                     1
+                 ∞ , iloraz pochodnych 𝑥 → 0.
+                      ln 𝑥
+      5. C – 𝑥 ln 𝑥 = 1/𝑥  , iloraz pochodnych −𝑥 → 0.
+      6. B – iloraz pochodnych 1 + cos 𝑥 nie ma granicy, więc reguła milczy, a granica wyjściowa wynosi 1.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                      29
+           CZĘŚĆ B · NA KOŃCU KSIĄŻECZKI
+
+
+
+                   Sztafety
+ Pięć rund, po jednej do każdego rozdziału. W każdej rundzie
+trzy karty: Iwo (poziom 5), Maria (poziom 10) i Jan (poziom 15).
+Karty są do wycięcia lub skopiowania, każda na osobnej stronie.
+CZĘŚĆ B · ZASADY GRY
+
+
+
+Instrukcja
+
+      • Zespół liczy 3 osoby: Iwo (poziom 5, ok. 5–8 lat), Maria (poziom 10, ok. 10–12 lat) i Jan (poziom 15, ok. 15
+        lat).
+      • Są 5 sztafet, po jednej do każdego rozdziału bajki: I. Połowienie drogi i granica ciągu; II. Ciąg arytmetyczny
+        i geometryczny; III. Liczba 𝑒 i granice ciągów; IV. Granica funkcji i pochodna; V. Reguła de l'Hospitala.
+        Każda sztafeta to jedna runda z trzema kartami.
+      • W każdej rundzie kolejność jest stała: Iwo → Maria → Jan. Jedna wspólna karta przechodzi z rąk do rąk;
+        na każdą kartę jest ok. 10 minut.
+      • Karta Marii używa wyniku Iwa (𝐾1 ), a karta Jana używa wyniku Marii (𝐾2 ). Błąd na początku zmienia cały
+        kod.
+      • Na końcu rundy drużyna zapisuje kod [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+      • Karty Iwa są pisane na poziomie 5 lat: wystarczą kamyki, klocki, kartka do składania, patyczki i liczenie
+        na palcach do 20.
+      • Potrzebne: kartka w kratkę, ołówek, nożyczki, kamyki, klocki albo guziki dla Iwa. Kalkulator naukowy (w
+        radianach) jest potrzebny tylko Marii w rundach III i IV, do tabel numerycznych. Wszystkie wyniki sztafet
+        są liczbami całkowitymi.
+
+
+
+
+Poziomy: kolor, znak i kształt ramki
+
+
+
+
+                   Iwo                                     Maria                                   Jan
+               poziom 5                                   poziom 10                          poziom 15
+                ok. 5–8 lat                               ok. 10–12 lat                     ok. 15 lat i więcej
+
+
+
+   ✂ Jak przygotować karty. Każda karta zajmuje całą stronę i jest otoczona linią przerywaną. Strony można sko-
+   piować (czarno-biało) albo wyciąć po linii. Pole „Miejsce na obliczenia” i pole wyniku są puste, więc kartę można
+   skopiować dla każdej drużyny. Karty są ułożone w kolejności rund: Iwo, Maria, Jan.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                  31
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                            POZIOM 5
+                    K A R TA 1 Z 1 5 ⋅ R U N D A I
+                                                                                             Iwo
+                    Połowienie drogi i granica ciągu
+                    (rozdział 1)
+                    Poziom 5 (ok. 5–8 lat), czas: ok. 10 minut
+
+
+
+
+  Iwo ma kwadratowy kafel i maluje kredą połowę, potem połowę tego, co
+  zostało. Ty zrobisz to samo, składając kartkę papieru.
+  Zadanie
+
+     1. Weź kartkę. Złóż ją na pół i rozłóż. Ile równych części widzisz?
+     2. Złóż kartkę na pół jeszcze raz, potem jeszcze raz. Za każdym razem
+         policz części i uzupełnij tabelę:
+
+                                 ile razy złożyłeś               1 2 3 4
+
+                                 ile równych części 2 4 8
+
+     3. Po ilu złożeniach kartka ma 16 równych części?
+
+ MIEJSCE NA RYSUNEK I LICZENIE
+
+
+
+
+  WYNIK
+
+  𝐾1 (liczba złożeń, po których jest 16 części) =
+
+  Wpisz wynik i przekaż kartę Marii. Maria sprawdzi, jak blisko bramy Iwo będzie po takich krokach.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                           POZIOM 10
+                    K A R TA 2 Z 1 5 ⋅ R U N D A I
+                                                                                            Maria
+                    Połowienie drogi i granica ciągu
+                    (rozdział 1)
+                    Poziom 10 (ok. 10–12 lat), czas: ok. 10 minut
+
+
+
+
+                                                                               1
+  Maria zapisuje odległość Iwa od bramy po 𝑛 połowieniach drogi jako ciąg 𝑎𝑛 = 𝑛 .
+                                                                              2
+                                1
+  Brama pyta o odległość 𝜀 =        .
+                             250 𝐾1
+    Wykorzystaj wynik poprzednika: 𝐾1 z karty Iwa. Od Iwa dostajesz: 𝐾1 =
+
+
+
+  Zadanie
+    1. Oblicz 𝑎𝐾1 oraz część drogi, którą Iwo już przeszedł po 𝐾1 krokach, czyli 1−𝑎𝐾1
+        (zapisz ułamkami).
+                               1
+    2. Oblicz odległość 𝜀 =         zadaną przez bramę.
+                             250 𝐾1
+                                                 1
+    3. Znajdź najmniejszy numer 𝑛, dla którego 𝑛 < 𝜀. Wskazówka: potęgi dwójki
+                                                2
+       29 = 512 i 210 = 1024.
+    4. Porównaj dwa ciągi: 𝑎𝑛 = 21𝑛 i 𝑏𝑛 = 𝑛1 dla 𝑛 = 10. Który jest mniejszy i który
+        szybciej zmierza do zera?
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾2 (najmniejszy numer 𝑛 z punktu 3) =
+
+  Wpisz wynik i przekaż kartę Janowi. Jan użyje Twojego numeru, żeby wyznaczyć odległość 𝜀 dla ciągu 𝑛1 .
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                           POZIOM 15
+                    K A R TA 3 Z 1 5 ⋅ R U N D A I
+                                                                                            Jan
+                    Połowienie drogi i granica ciągu
+                    (rozdział 1)
+                    Poziom 15 (ok. 15 lat), czas: ok. 10 minut
+
+
+
+
+  Jan sprawdza z definicji granicy, że lim 𝑛1 = 0, dla odległości podanej przez bramę po oblicze-
+                     1
+  niach Marii: 𝜀 =       .
+                   10 𝐾2
+
+
+    Wykorzystaj wynik poprzednika: 𝐾2 z karty Marii. Od Marii dostajesz: 𝐾2 =
+
+  Zadanie
+                                                                               1
+    1. Zapisz definicję granicy ciągu (𝜀–𝑁 ) i uzasadnij nią, że lim𝑛→∞          = 0.
+                                                                               𝑛
+                  1                          1
+    2. Oblicz 𝜀 =      i rozwiąż nierówność ∣ − 0∣ < 𝜀.
+                10 𝐾2                        𝑛
+    3. Wskaż najmniejszą liczbę naturalną 𝑁 taką, że dla każdego 𝑛 ≥ 𝑁 zachodzi ta nierów-
+       ność. Sprawdź 𝑛 = 𝑁 − 1 oraz 𝑛 = 𝑁 (nierówność jest ostra).
+                                                                1
+    4. (Nie wpływa na kod.) Dla tego samego 𝜀 wskaż 𝑁 dla ciągu 𝑛 i wyjaśnij, dlaczego wyrazy
+                                                               2
+       nigdy nie są równe granicy, a ciąg i tak ma granicę 0.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾3 (liczba 𝑁 dla ciągu 𝑛1 ) =
+
+  Wpisz wynik. Drużyna zapisuje kod rundy I: [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+
+  KOD RUNDY I [                                                       ]
+                             𝐾1              𝐾2                  𝐾3
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                         POZIOM 5
+                   K A R TA 4 Z 1 5 ⋅ R U N D A I I
+                                                                                          Iwo
+                   Ciąg arytmetyczny i geometryczny
+                   (rozdział 2)
+                   Poziom 5 (ok. 5–8 lat), czas: ok. 10 minut
+
+
+
+
+  Na lewej drabinie Schodów do Złotej Bramy leżą kamyki. Na pierwszym
+  stopniu jest 5 kamyków, a na każdym następnym o 3 więcej. Pomogą Ci
+  kamyki, guziki albo kropki.
+  Zadanie
+
+     1. Układaj kamyki albo rysuj kropki i uzupełnij tabelę:
+
+                                      stopień 1 2 3             4 5
+
+                                      kamyki 5 8 11
+
+     2. Sprawdź: o ile kamyków przybywa przy każdym przejściu na na-
+         stępny stopień? Czy zawsze tyle samo?
+     3. Ile kamyków leży na piątym stopniu?
+
+ MIEJSCE NA RYSUNEK I LICZENIE
+
+
+
+
+  WYNIK
+
+  𝐾1 (liczba kamyków na piątym stopniu) =
+
+  Wpisz wynik i przekaż kartę Marii. Maria zapisze wzór na liczbę kamyków na dowolnym stopniu.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                         POZIOM 10
+                   K A R TA 5 Z 1 5 ⋅ R U N D A I I
+                                                                                          Maria
+                   Ciąg arytmetyczny i geometryczny
+                   (rozdział 2)
+                   Poziom 10 (ok. 10–12 lat), czas: ok. 10 minut
+
+
+
+
+  Maria zapisuje kamyki z drabiny Iwa jako ciąg arytmetyczny. Pierwszy wyraz to 𝑎1 =
+  5, a piąty wyraz poda Iwo.
+    Wykorzystaj wynik poprzednika: 𝐾1 z karty Iwa. Od Iwa dostajesz: 𝐾1 =
+
+
+
+  Zadanie
+    1. Ciąg jest arytmetyczny, więc 𝑎5 = 𝑎1 + 4𝑟. Podstaw 𝑎1 = 5 i 𝑎5 = 𝐾1 i oblicz
+        różnicę 𝑟. (Różnica powinna wyjść liczbą całkowitą. Jeśli nie wychodzi, wróć z
+        Iwem do tabeli.)
+    2. Zapisz wzór na wyraz ogólny 𝑎𝑛 = 𝑎1 + (𝑛 − 1)𝑟 i uprość go do postaci 𝑎𝑛 =
+        …𝑛 + …
+                                                                               5 (𝑎1 + 𝑎5 )
+    3. Oblicz sumę pięciu pierwszych wyrazów ze wzoru 𝑆5 =                                  .
+                                                                                    2
+    4. Znajdź najmniejszy numer 𝑛, dla którego 𝑎𝑛 > 100.
+    5. Czy ciąg jest rosnący, czy malejący? Uzasadnij znakiem różnicy 𝑎𝑛+1 − 𝑎𝑛 .
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾2 (różnica 𝑟 ciągu) =
+
+  Wpisz wynik i przekaż kartę Janowi. Jan zbuduje z Twojej różnicy ciąg geometryczny z prawej strony scho-
+  dów.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                            POZIOM 15
+                    K A R TA 6 Z 1 5 ⋅ R U N D A I I
+                                                                                             Jan
+                    Ciąg arytmetyczny i geometryczny
+                    (rozdział 2)
+                    Poziom 15 (ok. 15 lat), czas: ok. 10 minut
+
+
+
+
+  Po prawej stronie schodów liczby się mnożą. Jan bada ciąg geometryczny, którego pierwszy
+  wyraz jest równy różnicy podanej przez Marię, a iloraz wynosi 𝑞 = 2.
+
+
+    Wykorzystaj wynik poprzednika: 𝐾2 z karty Marii. Od Marii dostajesz: 𝐾2 =
+
+  Zadanie
+    1. Zapisz 𝑏𝑛 = 𝐾2 ⋅ 2 𝑛−1 i wypisz pięć pierwszych wyrazów.
+                                     1 − 𝑞𝑛
+    2. Zapisz wzór na sumę 𝑆𝑛 = 𝑏1           i uprość go do postaci 𝑆𝑛 = 𝐾2 (2𝑛 − 1).
+                                      1−𝑞
+    3. Znajdź najmniejszą liczbę naturalną 𝑛, dla której 𝑆𝑛 > 1000. Wskazówka: 28 = 256, 29 =
+       512, 210 = 1024.
+    4. (Nie wpływa na kod.) Czy ciąg 𝑏𝑛 jest rosnący i czy ma granicę? Odpowiedz dla 𝑞 = 2 oraz
+       dla 𝑞 = 31 z 𝑏1 = 81 i w drugim przypadku podaj sumę szeregu.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾3 (najmniejsze 𝑛, dla którego 𝑆𝑛 > 1000) =
+
+  Wpisz wynik. Drużyna zapisuje kod rundy II: [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+
+  KOD RUNDY II [                                                      ]
+                              𝐾1               𝐾2                𝐾3
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                           POZIOM 5
+                    K A R TA 7 Z 1 5 ⋅ R U N D A I I I
+                                                                                            Iwo
+                    Liczba e i granice ciągów (rozdział
+                    3)
+                    Poziom 5 (ok. 5–8 lat), czas: ok. 10 minut
+
+
+
+
+  Iwo buduje wieżę z klocków. Najpierw dokłada 4 klocki, potem 3, potem
+  2, a na końcu 1. Wieża rośnie, ale coraz wolniej.
+  Zadanie
+
+     1. Ułóż wieżę z klocków (albo narysuj kratki). Dokładaj po kolei 4, 3, 2
+         i 1 klocek.
+     2. Policz klocki w wieży po każdym dołożeniu i uzupełnij tabelę:
+
+                                    dokładam                     4 3 2 1
+
+                                    razem w wieży 4 7
+
+     3. Ile klocków ma wieża na końcu?
+
+ MIEJSCE NA RYSUNEK I LICZENIE
+
+
+
+
+  WYNIK
+
+  𝐾1 (liczba klocków w całej wieży) =
+
+  Wpisz wynik i przekaż kartę Marii. Maria użyje Twojej liczby w ułamku i sprawdzi, do czego zbliża się ten
+  ułamek.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                         POZIOM 10
+                      K A R TA 8 Z 1 5 ⋅ R U N D A I I I
+                                                                                          Maria
+                      Liczba e i granice ciągów (rozdział
+                      3)
+                      Poziom 10 (ok. 10–12 lat), czas: ok. 10 minut
+
+
+
+
+                                                                                              𝐾1 𝑛 + 1
+  Maria bada ciąg ułamków, w którym pojawia się liczba klocków Iwa: 𝑑𝑛 =                               .
+                                                              𝑛
+                                                                                               2𝑛 + 3
+  Przy okazji sprawdzi, jak rośnie ciąg (1 + 𝑛1 ) z liczbą 𝑒.
+    Wykorzystaj wynik poprzednika: 𝐾1 z karty Iwa. Od Iwa dostajesz: 𝐾1 =
+
+
+
+  Zadanie
+                                                         𝐾1 + 𝑛1
+    1. Podziel licznik i mianownik przez 𝑛 i zapisz 𝑑𝑛 =         . Oblicz granicę 𝑑𝑛
+                                                          2 + 𝑛3
+        przy 𝑛 → ∞, powołując się na twierdzenia o granicach sumy i ilorazu.
+    2. Oblicz 𝑑1 , 𝑑10 i 𝑑100 (ułamkami albo kalkulatorem) i sprawdź, że wartości zbli-
+        żają się do granicy.
+    3. (Nie wpływa na kod.) Za pomocą kalkulatora uzupełnij tabelę dla ciągu
+                  𝑛
+        (1 + 𝑛1 ) z 𝑛 = 1, 2, 10, 100 i zapisz, czy wartości rosną i czy przekraczają 3.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾2 (granica lim 𝑑𝑛 ) =
+
+  Wpisz wynik i przekaż kartę Janowi. Jan użyje Twojej granicy jako współczynnika w swoim ciągu.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                             POZIOM 15
+                    K A R TA 9 Z 1 5 ⋅ R U N D A I I I
+                                                                                              Jan
+                    Liczba e i granice ciągów (rozdział
+                    3)
+                    Poziom 15 (ok. 15 lat), czas: ok. 10 minut
+
+
+
+
+  Jan bada ciąg ułamków, w którym pojawia się granica podana przez Marię. Ma obliczyć granicę
+                                                                        1
+  metodami rachunku granic, a potem wskazać numer 𝑁 dla odległości 𝜀 = 100 .
+
+
+    Wykorzystaj wynik poprzednika: 𝐾2 z karty Marii. Od Marii dostajesz: 𝐾2 =
+
+  Zadanie
+                          𝐾2 𝑛2 + 2𝑛 + 1
+    1. Rozważ ciąg 𝑐𝑛 =                  .
+                              𝑛2 + 5
+    2. Podziel licznik i mianownik przez 𝑛2 i oblicz granicę 𝑔 = lim𝑛→∞ 𝑐𝑛 , powołując się na
+       twierdzenia o granicach sumy i ilorazu.
+                                                                                      2𝑛 + 1 − 5𝑔
+    3. Uprość różnicę 𝑐𝑛 − 𝑔 do jednego ułamka (będzie to ułamek postaci                          ).
+                                                                                        𝑛2 + 5
+                 1
+    4. Dla 𝜀 =      znajdź najmniejszą liczbę naturalną 𝑁 taką, że dla każdego 𝑛 ≥ 𝑁 zachodzi
+                100
+       |𝑐𝑛 − 𝑔| < 𝜀. Wskazówka: dla dużych 𝑛 różnica jest dodatnia, a nierówność prowadzi do
+       trójmianu kwadratowego; sprawdź na koniec wartości w sąsiedztwie wyniku.
+                                        √
+    5. (Nie wpływa na kod.) Oblicz lim ( 𝑛2 + 𝑛 − 𝑛) i wyjaśnij, dlaczego symbol ∞ − ∞ jest
+       nieoznaczony.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾3 (liczba 𝑁 ) =
+
+  Wpisz wynik. Drużyna zapisuje kod rundy III: [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+
+  KOD RUNDY III [                                                      ]
+                                𝐾1               𝐾2              𝐾3
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                         POZIOM 5
+                   K A R TA 1 0 Z 1 5 ⋅ R U N D A I V
+                                                                                          Iwo
+                   Granica    funkcji                      i    pochodna
+                   (rozdział 4)
+                   Poziom 5 (ok. 5–8 lat), czas: ok. 10 minut
+
+
+
+
+  Przed Złotą Bramą most przechodzi przez mgłę. Deski mają numery, a
+  na każdej jest zapisana jej wysokość. W środku jednej deski brakuje: za-
+  słania ją mgła.
+  Zadanie
+
+     1. Przyjrzyj się tabeli deski i wysokości:
+
+                     numer deski 5                 6      7     8    9     10 11
+
+                     wysokość               13 14 15 mgła 17 18 19
+
+     2. Idź palcem po deskach z lewej strony do mgły. Czy wysokości rosną,
+         czy maleją? A gdy idziesz z prawej strony do mgły?
+     3. Jaką wysokość powinna mieć deska we mgle, żeby most był gładki,
+         bez dziury i bez schodka?
+
+ MIEJSCE NA RYSUNEK I LICZENIE
+
+
+
+
+  WYNIK
+
+  𝐾1 (wysokość brakującej deski) =
+
+  Wpisz wynik i przekaż kartę Marii. Maria sprawdzi Twoją wysokość wzorem i policzy pokrewną granicę.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                          POZIOM 10
+                    K A R TA 1 1 Z 1 5 ⋅ R U N D A I V
+                                                                                           Maria
+                    Granica    funkcji                     i        pochodna
+                    (rozdział 4)
+                    Poziom 10 (ok. 10–12 lat), czas: ok. 10 minut
+
+
+
+
+                                    𝑥2 − 64
+  Maria zna wzór mostu Iwa: 𝑓(𝑥) =          . Sprawdzi, czy wysokość deski z tabeli
+                                     𝑥−8
+  zgadza się ze wzorem, a potem zbada pokrewną granicę z sinusem.
+    Wykorzystaj wynik poprzednika: 𝐾1 z karty Iwa. Od Iwa dostajesz: 𝐾1 =
+
+
+
+  Zadanie
+                                          𝑥2 − 64
+    1. Dla 𝑥 ≠ 8 skróć 𝑓(𝑥) =                     i oblicz granicę przy 𝑥 → 8. Sprawdź, że wy-
+                                           𝑥−8
+        chodzi 𝐾1 .
+                        sin(𝐾1 𝑥)
+    2. Rozważ ℎ(𝑥) =               . Wpisz do kalkulatora (w radianach) wartości ℎ(0,1),
+                             4𝑥
+       ℎ(0,01) i ℎ(0,001) i zapisz, do jakiej liczby się zbliżają.
+                                   𝐾 sin(𝐾1 𝑥)                        sin 𝑡
+    3. Uzasadnij wynik: ℎ(𝑥) = 1 ⋅                 , a granica lim𝑡→0       = 1.
+                                     4     𝐾1 𝑥                         𝑡
+                                                                            𝐾 cos(𝐾1 𝑥)
+    4. Sprawdź wynik regułą de l'Hospitala: typ 00 , iloraz pochodnych 1                .
+                                                                                 4
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾2 (granica lim𝑥→0 ℎ(𝑥)) =
+
+  Wpisz wynik i przekaż kartę Janowi. Jan użyje Twojej liczby jako punktu, w którym policzy pochodną.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                            POZIOM 15
+                    K A R TA 1 2 Z 1 5 ⋅ R U N D A I V
+                                                                                             Jan
+                    Granica    funkcji                      i     pochodna
+                    (rozdział 4)
+                    Poziom 15 (ok. 15 lat), czas: ok. 10 minut
+
+
+
+
+  Jan wie, że pochodna jest granicą ilorazu różnicowego, czyli granicą typu 00 . Policzy pochodną
+  funkcji 𝑓(𝑥) = 𝑥2 w punkcie 𝑎 = 𝐾2 i wróci do mostu.
+
+
+    Wykorzystaj wynik poprzednika: 𝐾2 z karty Marii. Od Marii dostajesz: 𝐾2 =
+
+  Zadanie
+                                    𝑓(𝑎 + ℎ) − 𝑓(𝑎)
+    1. Zapisz iloraz różnicowy                      dla 𝑓(𝑥) = 𝑥2 i 𝑎 = 𝐾2 i uprość go dla ℎ ≠ 0 do
+                                           ℎ
+       postaci 2𝑎 + ℎ.
+    2. Oblicz granicę tego ilorazu przy ℎ → 0, czyli pochodną 𝑓 ′ (𝑎), i sprawdź wynik wzorem
+       (𝑥2 )′ = 2𝑥.
+                                                                               1
+    3. (Nie wpływa na kod.) Dla mostu 𝑔(𝑥) = 𝑥 + 8 z dziurą w 𝑥 = 8 i dla 𝜀 = 100 znajdź 𝛿 > 0
+       takie, że z 0 < |𝑥 − 8| < 𝛿 wynika |𝑔(𝑥) − 16| < 𝜀.
+                                                𝑒𝐾2 ℎ − 1
+    4. (Nie wpływa na kod.) Pokaż, że limℎ→0               = 𝐾2 , korzystając z pochodnej funkcji
+                                                    ℎ
+        𝐾2 𝑥
+       𝑒     w zerze.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾3 (pochodna 𝑓 ′ (𝐾2 )) =
+
+  Wpisz wynik. Drużyna zapisuje kod rundy IV: [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+
+  KOD RUNDY IV [                                                      ]
+                               𝐾1               𝐾2               𝐾3
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                              POZIOM 5
+
+                    K A R TA 1 3 Z 1 5 ⋅ R U N D A V                                            Iwo
+
+                    Reguła de l'Hospitala (rozdział 5)
+                    Poziom 5 (ok. 5–8 lat), czas: ok. 10 minut
+
+
+
+
+  Na postumencie stoją dwie świece. Wysoka ma 6 cm, niska ma 2 cm. Za-
+  palono je razem i gasną w tej samej chwili. Pomogą Ci paski papieru albo
+  patyczki.
+  Zadanie
+
+     1. Wytnij pasek długości 6 kratek i pasek długości 2 kratek. To są
+         świece na początku.
+     2. Ile niskich pasków zmieści się obok jednego wysokiego? Układaj je
+         jeden za drugim.
+     3. Po minucie wysoka świeca ma 3 cm, a niska 1 cm. Ile razy 1 cm mieści
+         się w 3 cm?
+
+ MIEJSCE NA RYSUNEK I LICZENIE
+
+
+
+
+  WYNIK
+
+  𝐾1 (ile razy niska świeca mieści się w wysokiej) =
+
+  Wpisz wynik i przekaż kartę Marii. Maria sprawdzi, czy tak jest przez cały czas, aż świece zgasną.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                             POZIOM 10
+
+                    K A R TA 1 4 Z 1 5 ⋅ R U N D A V                                         Maria
+
+                    Reguła de l'Hospitala (rozdział 5)
+                    Poziom 10 (ok. 10–12 lat), czas: ok. 10 minut
+
+
+
+
+  Maria zapisuje wysokości świec w centymetrach po 𝑡 minutach: wysoka ma 6 − 3𝑡,
+  niska ma 2 − 𝑡 (dla 0 ≤ 𝑡 < 2). Sprawdzi, że ich stosunek jest równy liczbie Iwa, a
+  potem zastosuje regułę de l'Hospitala do ilorazu z tą liczbą.
+    Wykorzystaj wynik poprzednika: 𝐾1 z karty Iwa. Od Iwa dostajesz: 𝐾1 =
+
+
+
+  Zadanie
+                         6 − 3𝑡
+    1. Dla 𝑡 ≠ 2 uprość         i sprawdź, że wynik to 𝐾1 .
+                          2−𝑡
+    2. Gdy 𝑡 → 2, licznik i mianownik zmierzają do zera (typ 00 ). Zapisz iloraz pochod-
+       nych i sprawdź, że też wychodzi 𝐾1 .
+                      𝑥2 − 𝐾12
+    3. Rozważ iloraz           przy 𝑥 → 𝐾1 . Skróć go dla 𝑥 ≠ 𝐾1 i oblicz granicę.
+                       𝑥 − 𝐾1
+                                                                          (𝑥2 − 𝐾12 )′
+    4. Sprawdź wynik regułą de l'Hospitala: zapisz iloraz pochodnych                   i
+                                                                           (𝑥 − 𝐾1 )′
+       oblicz jego granicę.
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾2 (granica ilorazu z punktu 3) =
+
+  Wpisz wynik i przekaż kartę Janowi. Jan użyje Twojej liczby jako parametru w wykładniku.
+✂WYTNIJ LUB SKOPIUJ
+
+
+
+
+                                                                                           POZIOM 15
+
+                    K A R TA 1 5 Z 1 5 ⋅ R U N D A V                                        Jan
+
+                    Reguła de l'Hospitala (rozdział 5)
+                    Poziom 15 (ok. 15 lat), czas: ok. 10 minut
+
+
+
+
+  Jan bada granicę, która wymaga dwukrotnego użycia reguły de l'Hospitala, i sprawdza założe-
+  nia za każdym razem. Na koniec zmierzy się z kontrprzykładem.
+
+
+    Wykorzystaj wynik poprzednika: 𝐾2 z karty Marii. Od Marii dostajesz: 𝐾2 =
+
+  Zadanie
+                            𝑒𝐾2 𝑥 − 1 − 𝐾2 𝑥
+    1. Rozważ 𝐹 (𝑥) =                        przy 𝑥 → 0. Sprawdź, że licznik i mianownik dążą do
+                                   𝑥2
+                 0
+       zera (typ 0 ) i że 𝑔(𝑥) = 𝑥2 ma pochodną 𝑔′ (𝑥) = 2𝑥 ≠ 0 dla 𝑥 ≠ 0.
+                                                                                   𝐾2 𝑒𝐾2 𝑥 − 𝐾2
+    2. Użyj reguły de l'Hospitala po raz pierwszy: zapisz iloraz pochodnych                        .
+                                                                                         2𝑥
+    3. Sprawdź, czy ten iloraz znowu jest typu 00 . Jeśli tak, użyj reguły po raz drugi i oblicz granicę
+                                   𝐾 2 𝑒𝐾2 𝑥
+       ilorazu drugich pochodnych 2          .
+                                       2
+    4. Zapisz wartość granicy lim𝑥→0 𝐹 (𝑥). Pamiętaj, że regułę wolno stosować tylko wtedy, gdy
+       granica ilorazu pochodnych istnieje.
+                                                   𝑥 + sin 𝑥
+    5. (Kontrprzykład, nie wpływa na kod.) Rozważ            przy 𝑥 → ∞. Sprawdź typ i 𝑔′ (𝑥),
+                                                       𝑥
+       zapisz iloraz pochodnych i powiedz, czy ma granicę. Co wynika z tego dla reguły? Policz
+       granicę wyjściowego ilorazu inną metodą.
+
+
+ MIEJSCE NA OBLICZENIA
+
+
+
+
+  WYNIK
+
+  𝐾3 (wartość granicy lim𝑥→0 𝐹 (𝑥)) =
+
+  Wpisz wynik. Drużyna zapisuje kod rundy V: [𝐾1 , 𝐾2 , 𝐾3 ] i pokazuje go prowadzącemu.
+
+  KOD RUNDY V [                                                       ]
+                              𝐾1              𝐾2                 𝐾3
+         CZĘŚĆ C · NA KOŃCU KSIĄŻECZKI
+
+
+
+           Rozwiązania
+             sztafet
+          T Y L KO D L A P RO WA DZ ĄC E G O
+
+
+Pełne rozwiązania wszystkich piętnastu kart oraz kody pię-
+ciu rund, z wykresami i kontrolą łańcucha 𝐾1 → 𝐾2 → 𝐾3 .
+C Z Ę Ś Ć C · D L A P RO WA DZ ĄC E G O
+
+
+Kody rund i kontrola
+
+Kolejność w każdej rundzie: Iwo → Maria → Jan. Każda karta wprost używa wyniku poprzedniej osoby. Pełne omó-
+wienie dydaktyczne, typowe błędy i ściągawka wzorów znajdują się w poradniku nauczyciela (poradnik_nauczyc
+iela_ciagi_granice.md).
+
+      Kody pięciu rund
+
+    Runda I         Połowienie drogi i granica ciągu                   [4, 10, 101]
+
+    Runda II        Ciąg arytmetyczny i geometryczny                   [17, 3, 9]
+
+    Runda III       Liczba e i granice ciągów                          [10, 5, 188]
+
+    Runda IV        Granica funkcji i pochodna                         [16, 4, 8]
+
+    Runda V         Reguła de l'Hospitala                              [3, 6, 18]
+
+
+Dla każdej rundy 𝐾2 i 𝐾3 wynikają z poprzedniego wyniku: błąd na początku zmienia cały kod. Typowe błędne kody
+i ich diagnoza są w części D.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                    48
+ROZWIĄZANIA · RUNDA I
+
+Połowienie drogi i granica ciągu
+Kod: [4, 10, 101]
+
+
+    Iwo: po kolejnych złożeniach kartka ma 2, 4, 8, 16 części; 16 części po 4 złożeniach; 𝐾1 = 4.
+
+                               1                  1
+    Maria (używa 𝐾1 = 4): 𝑎4 = 16 , przeszedł 1 − 16 = 15         1       1     9
+                                                       16 ; 𝜀 = 250⋅4 = 1000 ; 2 = 512 jeszcze za mało,
+                                                 1                1
+    210 = 1024 > 1000, więc 𝑛 = 10; porównanie: 1024 ≈ 0,00098, a 10 = 0,1, ciąg 21𝑛 zmierza do zera
+    szybciej; 𝐾2 = 10.
+
+                               1      1
+    Jan (używa 𝐾2 = 10): 𝜀 = 10⋅10 = 100 ; 𝑛1 < 100
+                                                 1
+                                                    ⟺ 𝑛 > 100; dla 𝑛 = 100 mamy równość, nie nierówność
+    ostrą, więc 𝑁 = 101; 𝐾3 = 101. Dla 21𝑛 : 26 = 64 < 100 < 128 = 27 , więc 𝑁 = 7. Wyrazy nigdy nie są
+    równe 0, ale od 𝑁 są bliżej niż 𝜀.
+
+
+
+
+                                                                       1
+                  Iwo: 16 części po czterech złożeniach. Maria: 21𝑛 < 1000 od 𝑛 = 10. Jan: 𝑛1 < 100
+                                                                                                 1
+                                                                                                    od 𝑛 = 101.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                           49
+ROZWIĄZANIA · RUNDA II
+
+Ciąg arytmetyczny i geometryczny
+Kod: [17, 3, 9]
+
+
+    Iwo: kamyki 5, 8, 11, 14, 17; przybywa za każdym razem 3; 𝐾1 = 17.
+
+    Maria (używa 𝐾1 = 17): 17 = 5 + 4𝑟, więc 𝑟 = 3; 𝑎𝑛 = 5 + 3(𝑛 − 1) = 3𝑛 + 2; 𝑆5 = 5 (5+17)
+                                                                                         2    = 55; 𝑎𝑛 > 100
+    dla 𝑛 ≥ 33 (𝑎32 = 98, 𝑎33 = 101); ciąg jest rosnący, bo 𝑎𝑛+1 − 𝑎𝑛 = 3 > 0; 𝐾2 = 3.
+
+                                                                        𝑛
+    Jan (używa 𝐾2 = 3): 𝑏𝑛 = 3 ⋅ 2𝑛−1 : 3, 6, 12, 24, 48; 𝑆𝑛 = 3 1−2       𝑛
+                                                                  1−2 = 3(2 − 1); 𝑆8 = 765 ≤ 1000 < 1533 = 𝑆9 ,
+    a 𝑆𝑛 rośnie, więc 𝑛 = 9; 𝐾3 = 9. Dla 𝑞 = 2 ciąg rośnie bez granicy (+∞); dla 𝑏1 = 81, 𝑞 = 31 ciąg maleje do
+                          81
+    0, a suma szeregu to 1−1/3 = 243
+                                  2 = 121,5.
+
+
+
+
+                    Iwo i Maria: 𝑎𝑛 = 3𝑛 + 2, 𝑎5 = 17. Jan: 𝑏𝑛 = 3 ⋅ 2𝑛−1 i sumy 𝑆𝑛 = 3(2𝑛 − 1), próg 𝑛 = 9.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                           50
+ROZWIĄZANIA · RUNDA III
+
+Liczba e i granice ciągów
+Kod: [10, 5, 188]
+
+
+    Iwo: po dołożeniach wieża ma 4, 7, 9, 10 klocków; 𝐾1 = 10.
+
+    Maria (używa 𝐾1 = 10): 𝑑𝑛 = 10+1/𝑛  10          11        101               1001
+                                2+3/𝑛 → 2 = 5; 𝑑1 = 5 , 𝑑10 = 23 ≈ 4,39, 𝑑100 = 203 ≈ 4,93, bo
+              14                                                                   𝑛
+    5 − 𝑑𝑛 = 2𝑛+3 > 0 maleje do zera; 𝐾2 = 5. Rozgrzewka: (1 + 𝑛1 ) wynosi 2; 2,25; ≈ 2,594; ≈ 2,705 –
+    rośnie i nie przekracza 3.
+
+                                              2
+    Jan (używa 𝐾2 = 5): 𝑐𝑛 = 5𝑛𝑛+2𝑛+1
+                                  2 +5  → 5; 𝑐𝑛 − 5 = 2𝑛−24
+                                                        𝑛2 +5 ; dla 𝑛 ≥ 13 różnica jest dodatnia, a warunek
+    2𝑛−24     1       2
+                                                             √
+      2
+     𝑛 +5  < 100 to 𝑛   − 200𝑛 + 2405  > 0, czyli 𝑛 > 100 +     7595 ≈ 187,15; 𝑛 = 187 jeszcze nie spełnia
+    warunku, a 𝑛 = 188 już tak (dla 𝑛 = 12 różnica jest zerem, ale 𝑛 = 13, … , 187 warunku nie spełniają);
+                         √
+    𝐾3 = 188. Dodatkowo 𝑛2 + 𝑛 − 𝑛 → 21 (a nie 0), więc ∞ − ∞ jest nieoznaczone.
+
+
+
+
+                                                                              1
+                       Iwo: wieża z 10 klocków. Maria: granica 5. Jan: pas ± 100 wokół granicy 5 od 𝑁 = 188.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                        51
+ROZWIĄZANIA · RUNDA IV
+
+Granica funkcji i pochodna
+Kod: [16, 4, 8]
+
+
+    Iwo: wysokości po lewej 13, 14, 15 rosną ku mgle, po prawej 19, 18, 17 maleją ku mgle; obie strony zmie-
+    rzają do 16; 𝐾1 = 16.
+
+                                        2
+    Maria (używa 𝐾1 = 16): 𝑥𝑥−8
+                             −64
+                                 = 𝑥 + 8 → 16 = 𝐾1 ; ℎ(0,1) ≈ 2,4989, ℎ(0,01) ≈ 3,9830, ℎ(0,001) ≈ 3,9998;
+                   16𝑥
+    ℎ(𝑥) = 4 ⋅ sin16𝑥  → 4; regułą: 16 cos4 16𝑥 → 4; 𝐾2 = 4.
+
+                                         2                2
+    Jan (używa 𝐾2 = 4): (4+ℎ)ℎ −16 = 8ℎ+ℎ
+                                       ℎ  = 8 + ℎ → 8, więc 𝑓 ′ (4) = 8, zgodnie z 2𝑥 dla 𝑥 = 4; 𝐾3 = 8.
+                                                                                                   4ℎ
+                                               1
+    Dodatkowo: dla 𝑔(𝑥) = 𝑥 + 8 wystarczy 𝛿 = 100 , bo |𝑔(𝑥) − 16| = |𝑥 − 8|; oraz 𝑒 ℎ−1 → 4, bo pochodna
+    𝑒4𝑥 w zerze wynosi 4.
+
+
+
+
+                                                      16𝑥
+                Iwo: most bez dziury w 16. Maria: sin4𝑥   → 4. Jan: sieczne zbliżają się do stycznej o nachyleniu 8.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                52
+ROZWIĄZANIA · RUNDA V
+
+Reguła de l'Hospitala
+Kod: [3, 6, 18]
+
+
+    Iwo: 6 = 3 ⋅ 2, czyli niska świeca mieści się w wysokiej 3 razy; po minucie 3 = 3 ⋅ 1, znowu 3 razy; 𝐾1 = 3.
+
+                                                                                                        2
+    Maria (używa 𝐾1 = 3): 6−3𝑡                         0                               𝑥 −9
+                           2−𝑡 = 3 = 𝐾1 dla 𝑡 ≠ 2; typ 0 , pochodne −3 i −1, iloraz 3; 𝑥−3 = 𝑥 + 3 → 6;
+    regułą: 2𝑥
+             1 → 6; 𝐾2 = 6.
+
+                                                   6𝑥                        6𝑥                                6𝑥
+    Jan (używa 𝐾2 = 6): 𝐹 (𝑥) = 𝑒      −1−6𝑥
+                                        𝑥2    jest typu 00 ; pierwszy raz: 6𝑒 2𝑥−6 , znowu 00 ; drugi raz: 36𝑒2 =
+    18𝑒6𝑥 → 18; granica ilorazu drugich pochodnych istnieje, więc lim 𝐹 = 18; 𝐾3 = 18. Kontrprzykład: 𝑥+sin      𝑥
+                                                                                                                   𝑥
+                                ′
+                              𝑓
+    ma typ ∞    ′
+           ∞ i 𝑔 = 1 ≠ 0, ale 𝑔′ = 1 + cos 𝑥 nie ma granicy; reguła nic nie rozstrzyga;
+                                                                                          𝑥+sin 𝑥
+                                                                                              𝑥    = 1 + sin𝑥 𝑥 → 1.
+
+
+
+
+                                                                  2                  6𝑥
+                                          Iwo: stosunek 3. Maria: 𝑥𝑥−3
+                                                                    −9
+                                                                       → 6. Jan: 𝑒        −1−6𝑥
+                                                                                          𝑥2    → 18.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                53
+                    CZĘŚĆ D · NA KOŃCU KSIĄŻECZKI
+
+
+
+                    Wskazówki
+                  dla nauczyciela
+                      T Y L KO D L A P RO WA DZ ĄC E G O
+
+
+Przebieg warsztatu (bajka, quiz, sztafeta), mapa pojęć, typowe błędy i błędne kody
+z diagnozą, ściągawka wzorów oraz podział na prawdę matematyczną i metaforę.
+CZĘŚĆ D
+
+
+Wskazówki dla nauczyciela
+
+Ten poradnik jest ostatnią częścią książeczki. Towarzyszą mu: opowieść bajka_ciagi_granice.md (pięć roz-
+działów, każdy kończy się pytaniem do dzieci i quizem bez odpowiedzi), odpowiedzi do quizów odpowiedzi
+_quizow_ciagi_granice.md oraz sztafety sztafeta_ciagi_granice.md (po jednej rundzie do każ-
+dego rozdziału). Wszystkie rachunki: z bajki, z quizów, z kart sztafet i typowe błędne kody sprawdza skrypt
+ciagi_granice_weryfikacja.py.
+
+
+Cele dydaktyczne
+
+Po zajęciach uczeń, na poziomie odpowiednim do wieku, potrafi:
+
+ • zauważyć, że ciąg to ponumerowana lista liczb, i opisać, co znaczy „coraz bliżej” na przykładzie połowienia
+     drogi ( 12 , 41 , 18 , …) oraz ciągu 𝑛1 (rozdział 1);
+ • rozpoznać ciąg arytmetyczny i geometryczny, zapisać wyraz ogólny (𝑎𝑛 = 𝑎1 + (𝑛 − 1)𝑟, 𝑏𝑛 = 𝑏1 𝑞 𝑛−1 ),
+     policzyć sumę początkowych wyrazów i ocenić monotoniczność (rozdział 2);
+                                                                                                   𝑛
+ • obliczyć granicę ciągu przy pomocy twierdzeń o granicach, opisać liczbę 𝑒 jako granicę (1 + 𝑛1 ) i wskazać
+     𝑁 dla zadanego 𝜀 (rozdział 3);
+ • rozumieć granicę funkcji w punkcie, w którym funkcja nie jest określona, i zdefiniować pochodną jako gra-
+     nicę ilorazu różnicowego (rozdział 4);
+ • sformułować regułę de l'Hospitala z założeniami (typy 00 i ∞    ′
+                                                              ∞ , 𝑔 ≠ 0, istnienie granicy ilorazu pochodnych),
+     zastosować ją poprawnie i rozpoznać sytuację, w której nie wolno jej stosować (rozdział 5).
+
+
+
+Przebieg warsztatu: bajka → quiz → sztafeta
+
+Układ książeczki: bajka (pięć rozdziałów, na końcu każdego pytanie do dzieci i quiz z samymi pytaniami), potem
+trzy części dla prowadzącego i uczestników: odpowiedzi do quizów, sztafety (po jednej rundzie na rozdział,
+karty do wycięcia lub skopiowania), rozwiązania sztafet oraz niniejsze wskazówki. Dzieci i uczniowie dostają
+tylko rozdziały z pytaniami i karty bieżącej rundy; odpowiedzi i rozwiązania zostają u prowadzącego.
+
+Zalecany przebieg jednego rozdziału (około 60 minut):
+
+  1. Bajka (ok. 10 minut). Prowadzący czyta rozdział na głos, dzieci oglądają ilustracje i wykresy. Nie omawia
+       się jeszcze wzorów; wystarczy, że dzieci usłyszą historię.
+  2. Pytanie do dzieci (ok. 5 minut). Rozmowa w kręgu. Nie ma jednej poprawnej odpowiedzi; liczy się uzasad-
+       nienie. Podpowiedzi do rozmowy podają odpowiedzi do quizu.
+  3. Quiz (ok. 10 minut). Sześć pytań A/B/C, każdy zespół odpowiada wspólnie. Po quizie prowadzący odczy-
+       tuje odpowiedzi z części „Odpowiedzi do quizów” i omawia te pytania, na które odpowiedziano źle.
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                     55
+  4. Sztafeta (ok. 30 minut). Drużyna z trzech osób (Iwo, Maria, Jan) rozwiązuje jedną rundę: 10 minut na kartę,
+       wspólna karta przechodzi od Iwa przez Marię do Jana. Kod rundy [𝐾1 , 𝐾2 , 𝐾3 ] drużyna pokazuje prowa-
+       dzącemu.
+  5. Omówienie (ok. 5 minut). Prowadzący porównuje kod z rozwiązaniem. Przy złym kodzie szuka pierwszej
+       karty, na której się rozjechał (tabela „Typowe błędy i błędne kody” poniżej).
+
+Warianty: (a) jedno spotkanie na jeden rozdział, pięć spotkań w cyklu; (b) warsztat całodniowy z dwoma roz-
+działami przed południem i trzema po przerwie; (c) krótkie warsztaty 90 minut: bajka i quiz dla wszystkich, a
+sztafeta tylko dla rozdziałów 1, 4 i 5 (z kodami [4, 10, 101], [16, 4, 8] i [3, 6, 18]).
+
+Zasady prowadzenia sztafety:
+
+ • Drużyny mieszane wiekowo mają zwykle po jednym zawodniku na poziom. Gdy jest ich mniej, można dać
+     Iwa i Marię tej samej osobie, a kartę Jana wspólnie rozwiązać z prowadzącym.
+ • Każda osoba wypełnia swoją kartę sama; pozostałe osoby mogą tylko sprawdzić jej wynik (nie liczyć za nią).
+ • Po każdej karcie prowadzący może zapytać: „Skąd wiesz, że to dobry wynik?”. Karty Marii i Jana mają wbu-
+     dowane kontrole (wynik z poprzedniej karty musi dać liczbę całkowitą albo zgodną z tabelą).
+ • Karta Iwa jest dla dzieci około 5 lat: wystarczają kamyki, klocki, kartka do składania, paski papieru i liczenie
+     na palcach do 20. Dziecku nie czytamy wzorów; pozwalamy mu układać, składać i liczyć.
+
+
+
+Mapa pojęć w modelu 5–10–15
+
+
+                                                                     Poziom 10 (Maria, ok.
+Rozdział                               Poziom 5 (Iwo, ok. 5–8 lat)   10–12 lat)                     Poziom 15 (Jan, ok. 15 lat)
+1. Schody, które dzielą                składanie kartki na pół:      𝑎𝑛 = 21𝑛 , najmniejszy         definicja 𝜀–𝑁 dla 𝑛1 ,
+drogę na pół                           2, 4, 8, 16 części            numer 𝑛 dla zadanego 𝜀         najmniejsze 𝑁
+2. Dwa rodzaje schodów                 kamyki: 5, 8, 11, 14, 17      ciąg arytmetyczny: 𝑟,          ciąg geometryczny 𝑞 = 2,
+                                       (zawsze o 3 więcej)           wyraz ogólny, suma,            suma 𝑆𝑛 , szereg dla 𝑞 = 13
+                                                                     monotoniczność
+                                                                                                              2
+3. Liczba e i granice                  wieża z klocków:              granica ilorazu 10𝑛+1
+                                                                                      2𝑛+3 , ciąg   granica 5𝑛𝑛+2𝑛+1
+                                                                                                               2 +5  i
+                                       4+3+2+1                             1 𝑛                      najmniejsze 𝑁
+                                                                     (1 + 𝑛 )
+                                                                     𝑥2 −64 sin 16𝑥
+4. Mgła nad zerem                      brakująca deska w moście:      𝑥−8 i 4𝑥                      pochodna 𝑥2 jako granica
+                                       lewa i prawa strona                                          ilorazu różnicowego
+                                       zmierzają do 16
+5. Klucz de l'Hospitala                dwie świece: ile razy niska   typ 00 w dwóch                 dwukrotna reguła,
+                                       mieści się w wysokiej         przykładach i kontrola         założenia, kontrprzykład
+                                                                     regułą
+
+
+
+Ogólne zasady: Iwo nie musi pisać lim; wystarczy, że mówi „zbliża się do” i odczyta liczbę z tabeli. Maria liczy na
+wzorach i kalkulatorze naukowym (radiany). Jan pisze pełne uzasadnienia, w tym sprawdzanie założeń.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                      56
+Pytania do dzieci: wskazówki do rozmowy
+
+Pytanie na końcu każdego rozdziału ma część dla młodszych dzieci i część „dla starszych”.
+
+                                                                    1
+  1. Rozdział 1. Co zostaje z kafla po pięciu połowieniach (zostaje 32 ) i dlaczego zawsze coś zostaje (połowa
+       dodatniej liczby jest dodatnia)? Dla starszych: definicja granicy żąda tylko, aby od pewnego miejsca wyrazy
+       były bliżej niż 𝜀 od 𝑔; nie żąda, żeby któryś był równy 𝑔.
+  2. Rozdział 2. Dodawanie tej samej liczby daje równe przyrosty (ciąg arytmetyczny), mnożenie przez tę samą
+                                                                                                                𝑛
+       liczbę daje równe ilorazy (ciąg geometryczny). Dla starszych: 𝑞 𝑛 → 0 dla |𝑞| < 1, a więc 𝑆𝑛 = 𝑏1 1−𝑞
+                                                                                                          1−𝑞 →
+        𝑏1
+       1−𝑞 .
+
+  3. Rozdział 3. Tabela 2; 2,25; 2,37; … rośnie, ale zostaje poniżej 3: ciąg rosnący i ograniczony z góry ma granicę.
+                    ∞
+                                                   √
+     Dla starszych: ∞  i 1∞ są nieoznaczone, a 𝑛2 + 𝑛 − 𝑛 → 21 pokazuje, że ∞ − ∞ nie musi być zerem.
+                                                                                           2
+  4. Rozdział 4. Gdy podchodzimy do dziury z obu stron, wysokość mostu 𝑥𝑥−2
+                                                                         −4
+                                                                            = 𝑥 + 2 zbliża się do 4. Dla
+       starszych: granica nie zależy od wartości w punkcie, a pochodna jest granicą typu 00 .
+  5. Rozdział 5. Dwie świece gasną razem, a stosunek ich wysokości jest stosunkiem prędkości spalania: stąd
+       iloraz pochodnych. Dla starszych: w 𝑥+sin
+                                             𝑥
+                                                 𝑥
+                                                   iloraz pochodnych 1 + cos 𝑥 nie ma granicy, a iloraz wyjściowy
+       ma granicę 1; reguła działa tylko w jedną stronę (jeśli granica ilorazu pochodnych istnieje, to równa się
+       granicy ilorazu).
+
+
+
+Wskazówki do kart sztafet
+
+
+ • Iwo (poziom 5). Pozwól dziecku pracować na przedmiotach (kamyki, klocki, kartka). Gdy się pomyli, nie
+     poprawiaj, tylko zapytaj: „Policzmy jeszcze raz razem?”. Wynik wpisuje dziecko.
+ • Maria (poziom 10). Sprawdza wynik Iwa wzorem. Jeśli wychodzi liczba niecałkowita (rundy II, IV, V), wraca
+     do karty Iwa i razem szukają błędu.
+ • Jan (poziom 15). Wymaga pełnego uzasadnienia: definicja, założenia reguły, sprawdzenie sąsiednich war-
+     tości przy 𝑁 . Punkty „nie wpływa na kod” rozwijają matematykę, ale można je pominąć, gdy brakuje czasu.
+
+
+
+Pełne rozwiązania sztafet
+
+Rozwiązania i kody wszystkich pięciu rund znajdują się w części „Rozwiązania sztafet dla prowadzącego” (oraz na
+końcu pliku sztafeta_ciagi_granice.md):
+
+                                Runda        Rozdział, temat                       Kod [𝐾1 , 𝐾2 , 𝐾3 ]
+                                I            1. Połowienie drogi i granica ciągu   [4, 10, 101]
+                                II           2. Ciąg arytmetyczny i geometryczny   [17, 3, 9]
+                                III          3. Liczba 𝑒 i granice ciągów          [10, 5, 188]
+                                IV           4. Granica funkcji i pochodna         [16, 4, 8]
+                                V            5. Reguła de l'Hospitala              [3, 6, 18]
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                             57
+Typowe błędy i błędne kody
+
+Każda pozycja podaje, kto i co pomylił, oraz kod, który wtedy powstaje (liczony przez skrypt). Zapis „kod nie
+powstaje” oznacza, że wynik następnej osoby nie jest liczbą całkowitą i kontrola karty zatrzymuje drużynę.
+
+Runda I – poprawny kod [4, 10, 101] (rozdział 1)
+
+                                                                                  1
+  1. Iwo podał liczbę części 16 zamiast liczby złożeń. Maria dla 𝐾1 = 16 ma 𝜀 = 4000 i 212 = 4096, więc 𝑛 = 12;
+                        1
+       Jan dostaje 𝜀 = 120 i 𝑁 = 121. Kod [16, 12, 121].
+                                                                     1
+  2. Iwo zatrzymał się na 8 częściach (trzy złożenia). Maria ma 𝜀 = 750 ; 29 = 512 jeszcze za mało, więc 𝑛 = 10
+       i dalej wszystko wychodzi tak jak trzeba: błąd „chowa się”. Kod [3, 10, 101]. To dobra okazja, aby zapytać
+       Iwa, czy to jego wynik, i sprawdzić tabelę.
+                                                      1                                                1      1
+  3. Maria obcięła log2 1000 ≈ 9,97 do 9. Jan ma 𝜀 = 90 , więc 𝑁 = 91. Kod [4, 9, 91]. Dla 𝑛 = 9 mamy 512 > 1000 ,
+       więc 𝑛 = 9 nie spełnia nierówności.
+                                                                1
+  4. Maria podała mianownik 1000 zamiast numeru 𝑛. Jan ma 𝜀 = 10000 i 𝑁 = 10001. Kod [4, 1000, 10001].
+                                          1
+  5. Jan podał 𝑁 = 100. Dla 𝑛 = 100 jest 100 = 𝜀, a nierówność jest ostra, więc 𝑁 = 101. Kod [4, 10, 100].
+                          1
+  6. Jan przyjął 𝜀 = 𝐾1 = 10           1
+                             zamiast 10𝐾 . Wychodzi 𝑁 = 11. Kod [4, 10, 11].
+                               2                          2
+
+  7. Jan policzył 𝑁 dla ciągu 21𝑛 zamiast dla 𝑛1 i dostał 7. Kod [4, 10, 7].
+  8. Jan wpisał jako wynik 𝐾2 = 10 (numer z karty Marii). Kod [4, 10, 10].
+
+
+Runda II – poprawny kod [17, 3, 9] (rozdział 2)
+
+  1. Iwo zatrzymał się na czwartym stopniu (14). Maria dostaje 𝑟 = 14−5
+                                                                     4  = 94 (niecałkowite); kod nie powstaje.
+  2. Iwo podał sumę kamyków 55. Maria dostaje 𝑟 = 50  25
+                                                  4 = 2 ; kod nie powstaje.
+
+  3. Iwo doliczył szósty stopień (20). Maria dostaje 𝑟 = 15
+                                                         4 ; kod nie powstaje.
+
+  4. Maria nie podzieliła przez 4 i podała 𝑟 = 12 (𝑎5 −𝑎1 ). Jan ma 𝑏1 = 12, 𝑆𝑛 = 12(2𝑛 −1), 𝑆6 = 756, 𝑆7 = 1524,
+       więc 𝑛 = 7. Kod [17, 12, 7].
+  5. Maria podała sumę 𝑆5 = 55 zamiast różnicy. Jan ma 𝑆𝑛 = 55(2𝑛 − 1), 𝑆4 = 825, 𝑆5 = 1705, więc 𝑛 = 5.
+       Kod [17, 55, 5].
+  6. Jan szukał wyrazu 𝑏𝑛 > 1000 zamiast sumy 𝑆𝑛 > 1000. Wychodzi 𝑏10 = 1536 (𝑏9 = 768), czyli 𝑛 = 10. Kod
+       [17, 3, 10].
+                                                                         𝑛
+  7. Jan wziął iloraz 𝑞 = 𝐾2 = 3 zamiast 𝑞 = 2. Wychodzi 𝑆𝑛 = 3(3 2−1) , 𝑆5 = 363, 𝑆6 = 1092, więc 𝑛 = 6. Kod
+       [17, 3, 6].
+  8. Jan podał 𝑛 = 8. Dla 𝑛 = 8 suma wynosi tylko 765 ≤ 1000. Kod [17, 3, 8].
+
+
+Runda III – poprawny kod [10, 5, 188] (rozdział 3)
+
+  1. Iwo zapomniał o ostatnim klocku i podał 9. Maria ma granicę 92 ; kod nie powstaje.
+  2. Iwo dołożył o jeden klocek za dużo i podał 11. Maria ma granicę 11
+                                                                      2 ; kod nie powstaje.
+                                                                                                 2
+  3. Maria zapomniała o dwójce w mianowniku i podała 𝐾2 = 10 (zamiast 5). Jan ma 𝑐𝑛 = 10𝑛𝑛2+2𝑛+1
+                                                                                            +5   , 𝑔 = 10, a
+       różnica 2𝑛−49
+                𝑛2 +5 jest mała dopiero od 𝑁 = 172. Kod [10, 10, 172].
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                        58
+                     1           1
+  4. Jan przyjął 𝜀 = 10 zamiast 100 i podał 𝑁 = 9. Kod [10, 5, 9].
+  5. Jan znalazł numer, dla którego różnica jest zerem (𝑐12 = 5). Ale 𝑛 = 13, … , 187 nie spełniają warunku, a
+       definicja wymaga go dla wszystkich 𝑛 ≥ 𝑁 . Kod [10, 5, 12].
+  6. Jan podał granicę 5 zamiast liczby 𝑁 . Kod [10, 5, 5].
+
+
+Runda IV – poprawny kod [16, 4, 8] (rozdział 4)
+                                                                               2
+  1. Iwo podał numer deski (8) zamiast jej wysokości. Kontrola Marii (lim 𝑥𝑥−8
+                                                                            −64
+                                                                                = 16 ≠ 8) nie przechodzi; jeśli
+       mimo to policzy sin4𝑥8𝑥 → 2, Jan liczy 𝑓 ′ (2) = 4. Kod [8, 2, 4].
+  2. Iwo podał wysokość sąsiada z prawej (17). Maria liczy 17
+                                                            4 (niecałkowite); kod nie powstaje.
+
+  3. Maria nie podzieliła przez 4 i podała 𝐾2 = 16. Jan liczy 𝑓 ′ (16) = 32. Kod [16, 16, 32].
+  4. Maria odwróciła ułamek i dostała 14 ; kod nie powstaje.
+  5. Jan zapomniał o czynniku 2 i podał 𝐾2 = 4 zamiast 𝑓 ′ (4) = 8. Kod [16, 4, 4].
+  6. Jan podał wartość funkcji 𝑓(4) = 16 zamiast pochodnej. Kod [16, 4, 16].
+  7. Jan podał iloraz różnicowy 8 + ℎ dla ℎ = 1 (czyli 9) zamiast granicy przy ℎ → 0. Kod [16, 4, 9].
+
+
+Runda V – poprawny kod [3, 6, 18] (rozdział 5)
+                                                                    2                        8𝑥
+  1. Iwo odjął 6 − 2 = 4 zamiast podzielić. Maria liczy 𝑥𝑥−4
+                                                          −16
+                                                              → 8, a Jan dostaje 𝐹 = 𝑒            −1−8𝑥
+                                                                                                  𝑥2    → 64
+                                                                                                          2 = 32. Kod
+       [4, 8, 32]. Kontrola Marii ( 6−3𝑡
+                                    2−𝑡 = 3 ≠ 4) powinna to wychwycić.
+
+  2. Iwo podał wysokość 6 zamiast stosunku. Maria liczy 12, Jan 72. Kod [6, 12, 72] (kontrola Marii też to wy-
+       krywa).
+                                                                              3𝑥
+  3. Maria podała 𝐾1 = 3 zamiast granicy 6. Jan dostaje 𝐾2 = 3 i liczy 𝑒           −1−3𝑥
+                                                                                   𝑥2    → 92 (niecałkowite); kod nie
+       powstaje.
+                                                                                              2
+  4. Maria obliczyła 4𝐾1 = 12 zamiast 2𝐾1 = 6 (pochodna 𝑥2 to 2𝑥, nie 4𝑥). Jan liczy 122 = 72. Kod [3, 12, 72].
+                                                                2
+  5. Jan pominął czynnik 12 i podał 𝐾22 = 36 zamiast 𝐾22 = 18. Kod [3, 6, 36].
+  6. Jan po pierwszym kroku wstawił 𝑥 = 0 do licznika 6𝑒6𝑥 −6 = 0 i uznał, że granica wynosi 0, nie zauważając,
+       że mianownik 2𝑥 też jest zerem i trzeba zastosować regułę drugi raz. Kod [3, 6, 0].
+                                                     6𝑥
+  7. Jan zatrzymał się na granicy lim 𝑒 𝑥−1 = 6 (podobna, ale inna funkcja). Kod [3, 6, 6].
+
+
+Błędy pojęciowe (bez kodu)
+                                                                                     ′             ′              ′
+ • Iloraz pochodnych a pochodna ilorazu. W regule de l'Hospitala liczymy 𝑓𝑔′ , a nie ( 𝑓𝑔 ) . Przykład: ( sin𝑥 𝑥 ) w
+                                                            ′
+     punkcie 𝑥 = 1 wynosi 𝑥 cos 𝑥𝑥−sin
+                                  2
+                                       𝑥
+                                         ≈ −0,30, a (sin 𝑥)
+                                                      (𝑥)′ = cos 1 ≈ 0,54.
+                                   𝑥+1
+ • Reguła dla każdego ilorazu. Dla 𝑥+2 przy 𝑥 → 0 granica to 12 , a iloraz pochodnych daje 1. Reguła obowiązuje
+     tylko w typach 00 i ∞
+                         ∞.
+
+ • Brak granicy ilorazu pochodnych a brak granicy ilorazu. Dla 𝑥+sin
+                                                                 𝑥
+                                                                     𝑥
+                                                                       iloraz pochodnych nie ma granicy, a
+     iloraz funkcji ma granicę 1.
+ • Pominięcie założenia 𝑔′ ≠ 0 i różniczkowalności. Reguła wymaga ich w sąsiedztwie punktu.
+ • Błędne koło przy sin𝑥 𝑥 . Granicy lim sin𝑥 𝑥 = 1 używamy, żeby wyprowadzić (sin 𝑥)′ = cos 𝑥. Dlatego nie wolno
+     jej „dowodzić” regułą de l'Hospitala; służy ona tylko do kontroli.
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                               59
+                            √
+ • ∞ − ∞ = 0. Dla               𝑛2 + 𝑛 − 𝑛 granica to 21 , nie 0.
+ • ∞
+   ∞ = 1i1
+           ∞
+             = 1. Pierwszy symbol ma wyniki 1, ∞, 0, 3 (zależnie od ciągów), a drugi daje 𝑒, 𝑒2 , 1𝑒 albo 1. Ciąg
+                𝑛
+     (1 + 𝑛1 ) zmierza do 𝑒 ≈ 2,718, nie do 1.
+                                                          2
+ • Granica to wartość w punkcie. Dla 𝑥𝑥−2
+                                       −4
+                                          funkcja nie jest określona w 𝑥 = 2, a granica wynosi 4. Z kolei w
+     ciągu 𝑛1 wyrazy nigdy nie są równe granicy 0.
+ • Ciąg z granicą musi być monotoniczny. Ciąg 8, −4, 2, −1, 12 , … ma granicę 0 i nie jest monotoniczny.
+                                       9     9               9/10
+ • 0,999 ⋯ < 1. To szereg geometryczny 10 + 100 + … o sumie 1−1/10 = 1.
+                                       ln 𝑥                                                                              2
+ • Zamiana 0⋅∞ na zły ułamek. 𝑥 ln 𝑥 = 1/𝑥  prowadzi do prostego ilorazu −𝑥, a 1/𝑥ln 𝑥 daje −𝑥 ln 𝑥 i komplikuje
+     rachunek.
+
+
+
+Ściągawka wzorów
+
+Ciąg arytmetyczny i geometryczny:
+
+                                                          𝑛(𝑎1 + 𝑎𝑛 )                                         1 − 𝑞𝑛
+               𝑎𝑛 = 𝑎1 + (𝑛 − 1)𝑟,               𝑆𝑛 =                 ,         𝑏𝑛 = 𝑏1 𝑞 𝑛−1 ,     𝑆𝑛 = 𝑏1          (𝑞 ≠ 1).
+                                                               2                                               1−𝑞
+
+Szereg geometryczny i podstawowe granice ciągów:
+
+                                       ∞
+                                                           𝑏1          1                      1 𝑛                     𝑎 𝑛
+           |𝑞| < 1 ∶ 𝑞 𝑛 → 0,         ∑ 𝑏1 𝑞 𝑘−1 =            ,          → 0,          (1 +     ) → 𝑒,         (1 +     ) → 𝑒𝑎 .
+                                      𝑘=1
+                                                          1−𝑞          𝑛                      𝑛                       𝑛
+
+Definicja granicy ciągu i funkcji:
+
+
+              ∀𝜀 > 0 ∃𝑁 ∀𝑛 ≥ 𝑁 ∶ |𝑎𝑛 − 𝑔| < 𝜀,                      ∀𝜀 > 0 ∃𝛿 > 0 ∶ 0 < |𝑥 − 𝑐| < 𝛿 ⇒ |𝑓(𝑥) − 𝐿| < 𝜀.
+
+Pochodna i granice podstawowe:
+
+                                            𝑓(𝑎 + ℎ) − 𝑓(𝑎)                  sin 𝑥                    𝑒𝑥 − 1
+                            𝑓 ′ (𝑎) = lim                   ,             lim      = 1,           lim        = 1.
+                                        ℎ→0        ℎ                      𝑥→0 𝑥                   𝑥→0    𝑥
+                                                                                                                                   ′
+Reguła de l'Hospitala (założenia: 𝑓, 𝑔 różniczkowalne w sąsiedztwie 𝑐; 𝑔′ ≠ 0 tam; typ 00 albo ∞
+                                                                                               ∞
+                                                                                                 ; istnieje lim 𝑓𝑔′ ):
+
+                                                                  𝑓(𝑥)       𝑓 ′ (𝑥)
+                                                              lim      = lim ′       .
+                                                              𝑥→𝑐 𝑔(𝑥)   𝑥→𝑐 𝑔 (𝑥)
+
+
+                                        ln 𝑥                               𝑥
+Typowe przekształcenia: 0 ⋅ ∞: 𝑥 ln 𝑥 = 1/𝑥  ; 1∞ : (1 + 𝑥1 ) = 𝑒𝑥 ln(1+1/𝑥) .
+
+Symbole nieoznaczone: 00 , ∞
+                           ∞
+                             , 0 ⋅ ∞, ∞ − ∞, 1∞ , ∞0 , 00 .
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                                            60
+Co w bajce jest prawdą matematyczną, a co metaforą?
+
+
+ • Schody do Złotej Bramy, kafel i połowienie drogi: prawdą jest ciąg 21𝑛 , suma 1 − 21𝑛 i granica 0. Metaforą są
+     marmurowe schody, napis na bramie i to, że brama „pyta o odległość”, żeby zilustrować definicję 𝜀–𝑁 .
+ • Drabina z kamykami, podwajanie monet i stopnie dzielone przez trzy: prawdą są ciągi arytmetyczne i geo-
+     metryczne oraz ich wzory. Metaforą są kamyki i stopnie.
+                                                              𝑛
+ • Taras z monetą i liczba 𝑒: prawdą jest, że (1 + 𝑛1 ) rośnie i jest ograniczony przez 3 oraz że jego granicą
+     jest 𝑒; Jakub Bernoulli w roku 1683 badał ten ciąg w kontekście ciągłego procentu składanego; Euler użył
+     oznaczenia 𝑒 w liście do Goldbacha w roku 1731. Metaforą jest kupiec i moneta w opowieści.
+                                                          2
+ • Most we mgle: prawdą jest granica lim𝑥→2 𝑥𝑥−2
+                                              −4
+                                                 = 4 i brak wartości funkcji w punkcie 2. Metaforą są mgła,
+     brakująca deska i tablica z napisem.
+ • Dwie świece: prawdą jest, że stosunek wysokości funkcji liniowych zerujących się w tym samym punkcie
+     jest stałym stosunkiem ich prędkości zmian. Metaforą są świece i postument.
+ • Reguła de l'Hospitala: prawdą jest twierdzenie z założeniami i przykłady oraz kontrprzykład. Fakty
+     historyczne podane w bloku FAKTY (podręcznik de l'Hospitala z 1696 r. Analyse des infiniment petits pour
+     l'intelligence des lignes courbes, pochodzenie reguły od Johanna Bernoulliego, który uczył de l'Hospitala ra-
+     chunku różniczkowego) są sprawdzone w źródłach. Bajka nie przypisuje Bernoulliemu ani de l'Hospitalowi
+     żadnych słów i zdarzeń poza tymi faktami. Metaforą jest złota brama, która otwiera się, gdy trzy granice
+     zostaną policzone.
+ • Historia definicji granicy: Cauchy w 1821 podał słowną definicję, a pełny język 𝜀–𝛿 ukształtował się w wy-
+     kładach Weierstrassa. Bajka nie pisze, że 𝜀 i 𝛿 wymyślił ktoś konkretny.
+
+
+
+Weryfikacja
+
+Skrypt ciagi_granice_weryfikacja.py sprawdza każdy wynik liczbowy i każdą granicę z bajki, z quizów, ze
+sztafet i z poradnika trzema drogami: dokładnie na liczbach wymiernych (fractions.Fraction), symbolicznie
+(sympy: limit, diff, summation) i numerycznie (mpmath, 60 cyfr, wartości bardzo blisko punktu granicznego).
+Asercje potwierdzają, że karta Marii używa 𝐾1 , a karta Jana używa 𝐾2 , że najmniejsze 𝑁 jest naprawdę naj-
+mniejsze (przeszukanie dokładne), że odpowiedzi quizów zgadzają się z obliczeniami oraz że wszystkie kody
+(poprawne i błędne) zapisane w plikach .md zgadzają się z policzonymi. Uruchomienie:
+
+
+python3 ciagi_granice_weryfikacja.py
+
+
+Oczekiwany wynik: KODY = [[4, 10, 101], [17, 3, 9], [10, 5, 188], [16, 4, 8], [3, 6, 18]] oraz „Testów FAIL: 0”.
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska                                                            61
+N OTAT K I
+
+
+Notatki i obliczenia
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska   62
+N OTAT K I
+
+
+Notatki i obliczenia
+
+
+
+
+T E R R A M A T H E M A T I C A ⋅ dr inż. Anna Sibilska   63
+     Tajemnica Schodów
+       do Złotej Bramy
+     Autor koncepcji i narracji: dr inż. Anna Sibilska
+
+        Seria Terra Mathematica · warsztaty ScienceQuest
+
+
+Wszystkie rachunki, granice, quizy i kody sztafet sprawdzono skryptem
+ciagi_granice_weryfikacja.py (dokładnie, symbolicznie i numerycznie).
+
