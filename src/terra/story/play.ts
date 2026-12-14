@@ -5,6 +5,7 @@ import { chamberCode, type ChamberId } from '../math/chambers'
 import { chapterBook, quizFor, type Choice } from './book'
 import { CAST_LABEL, castLine, type CastId, type SolverId } from './cast'
 import { interactById, interactHitsTarget, type InteractId } from './interact'
+import { START_PLACES, applyStep, nearStation, stationById, type Pose } from './stations'
 import { chapterScript, type NarrBeat } from './narracja'
 import { relayStepValue, type RoundId } from './relayBook'
 
@@ -35,7 +36,10 @@ export type StoryState = {
   /** Przy quizie kwestii: właściwe zdanie jest już odkryte i można je przeczytać. */
   lineShown: boolean
   scores: Record<CastId, number>
+  /** Punkty ze stanowisk, osobno od punktów opowieści. */
+  bonus: Record<CastId, number>
   earned: { id: string; cast: CastId }[]
+  places: Record<CastId, Pose>
   interact: Partial<Record<InteractId, number>>
   note: string
   guide: GuideNote[]
@@ -48,6 +52,8 @@ export type StoryAction =
   | { type: 'goto-chapter'; chapter: RoundId }
   | { type: 'set-interact'; id: InteractId; value: number }
   | { type: 'solve-interact'; id: InteractId }
+  | { type: 'move'; yaw: number; forward: -1 | 0 | 1 }
+  | { type: 'station'; id: string; answer: string }
   | { type: 'quiz'; picks: readonly [Choice, Choice] }
   | { type: 'relay'; value: number }
   | { type: 'drum'; id: string }
@@ -71,7 +77,14 @@ export function initialStory(solo = false): StoryState {
     chamberOpen: false,
     lineShown: false,
     scores: { iwo: 0, maria: 0, jan: 0, euklides: 0 },
+    bonus: { iwo: 0, maria: 0, jan: 0, euklides: 0 },
     earned: [],
+    places: {
+      iwo: { ...START_PLACES.iwo },
+      maria: { ...START_PLACES.maria },
+      jan: { ...START_PLACES.jan },
+      euklides: { ...START_PLACES.euklides },
+    },
     interact: {},
     note: 'Euklides czyta pierwszą scenę.',
     guide: [],
@@ -166,7 +179,17 @@ export function lineChoices(state: StoryState): readonly string[] {
 }
 
 export function teamScore(state: StoryState): number {
-  return state.scores.iwo + state.scores.maria + state.scores.jan + state.scores.euklides
+  const roles = ['iwo', 'maria', 'jan', 'euklides'] as const
+  return roles.reduce((sum, role) => sum + state.scores[role] + state.bonus[role], 0)
+}
+
+function awardBonus(state: StoryState, id: string, cast: CastId): StoryState {
+  if (state.earned.some((item) => item.id === id)) return state
+  return {
+    ...state,
+    earned: [...state.earned, { id, cast }],
+    bonus: { ...state.bonus, [cast]: state.bonus[cast] + 1 },
+  }
 }
 
 export function linePointId(chapter: RoundId, lane: StoryState['lane'], scene: number): string {
@@ -407,6 +430,22 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     if (!interactHitsTarget(action.id, value)) return note(state, spec.hint)
     const solved = award(state, `interact:${action.id}`, spec.role)
     return note(solved, 'Zgadza się. Punkt dla tej roli.')
+  }
+  if (action.type === 'move') {
+    const from = state.places[cast]
+    const next = applyStep(from, action.yaw, action.forward)
+    return { ...state, places: { ...state.places, [cast]: next } }
+  }
+  if (action.type === 'station') {
+    const station = stationById(action.id)
+    const pose = state.places[cast]
+    if (!station || !pose) return state
+    if (!nearStation(pose, station)) return note(state, 'Podejdź bliżej stanowiska.')
+    if (state.earned.some((item) => item.id === `station:${station.id}`)) {
+      return note(state, 'To zadanie dodatkowe jest już zaliczone.')
+    }
+    if (action.answer !== station.answer) return note(state, 'Spróbuj jeszcze raz.')
+    return note(awardBonus(state, `station:${station.id}`, cast), 'Zadanie dodatkowe zaliczone.')
   }
   if (action.type === 'quiz') {
     if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')

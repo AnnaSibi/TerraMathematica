@@ -11,7 +11,9 @@ import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { levelCaption } from '../story/narracja'
+import { PhoneMove } from './PhoneMove'
 import { interactReadout, interactsFor, type InteractId } from '../story/interact'
+import { STATIONS, nearStation, stationOptions } from '../story/stations'
 import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, teamScore, waitingLabel, type StoryState } from '../story/play'
 import type { RoundId } from '../story/relayBook'
 import { FormulaText } from './FormulaText'
@@ -388,6 +390,8 @@ function TablePanel() {
   const openTable = useTerra((state) => state.openTable)
   const joinTable = useTerra((state) => state.joinTable)
   const storyAct = useTerra((state) => state.storyAct)
+  const eyes = useTerra((state) => state.eyes)
+  const setEyes = useTerra((state) => state.setEyes)
   const roomCode = useTerra((state) => state.roomCode)
   const joinDraft = useTerra((state) => state.joinDraft)
   const setDraft = useTerra((state) => state.setDraft)
@@ -413,6 +417,30 @@ function TablePanel() {
           {table.notice}
         </p>
         <ScoreLine story={story} />
+        <p className="text-xs text-amber-100/70">Przed plusem punkty opowieści, po plusie zadania dodatkowe.</p>
+        <PhoneMove active />
+        <Button size="sm" variant="outline" className="mt-2" data-testid="terra-eyes" onClick={() => setEyes(!eyes)}>
+          {eyes ? 'Widok zza ramienia' : 'Widok z oczu'}
+        </Button>
+        {mine &&
+          STATIONS.filter((station) => nearStation(story.places[mine], station)).map((station) => (
+            <div key={station.id} className="mt-3 rounded-2xl border border-amber-200/50 p-3" data-testid={`terra-station-${station.id}`}>
+              <p className="text-sm text-white">{station.title}</p>
+              <p className="mt-1 text-sm">{station.prompt}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {stationOptions(station).map((option) => (
+                  <Button
+                    key={option}
+                    size="sm"
+                    variant="outline"
+                    onClick={() => storyAct({ type: 'station', id: station.id, answer: option })}
+                  >
+                    {option}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ))}
         <div className="mt-2 flex flex-wrap gap-1" data-testid="terra-chapters">
           {([1, 2, 3, 4, 5] as const).map((id) => (
             <Button
@@ -554,7 +582,7 @@ const SPEAKER_COLOR: Record<string, string> = {
 function ScoreLine({ story }: { story: StoryState }) {
   return (
     <p className="mt-2 text-sm" data-testid="terra-score">
-      Iwo {story.scores.iwo} · Maria {story.scores.maria} · Jan {story.scores.jan} · Euklides {story.scores.euklides} · razem {teamScore(story)}
+      Iwo {story.scores.iwo}+{story.bonus.iwo} · Maria {story.scores.maria}+{story.bonus.maria} · Jan {story.scores.jan}+{story.bonus.jan} · Euklides {story.scores.euklides}+{story.bonus.euklides} · razem {teamScore(story)}
     </p>
   )
 }

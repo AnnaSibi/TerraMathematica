@@ -163,7 +163,7 @@ function StoryPlates() {
   return (
     <group>
       <Text position={[0, 1.18, 0.04]} font={FONT} fontSize={0.032} color="#1c140c" anchorX="center">
-        {`Punkty ${teamScore(story)} · Iwo ${story.scores.iwo} Maria ${story.scores.maria} Jan ${story.scores.jan}`}
+        {`Razem ${teamScore(story)} · dodatkowo ${story.bonus.iwo + story.bonus.maria + story.bonus.jan + story.bonus.euklides}`}
       </Text>
       <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.04} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
         {text.slice(0, 520)}

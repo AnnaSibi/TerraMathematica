@@ -16,6 +16,9 @@ import {
 import type { GameState } from '../game'
 import type { StoryState } from '../story/play'
 import { formatRat, toNumber } from '../math/rational'
+import { CAST_ORDER, type CastId } from '../story/cast'
+import { STATIONS, nearStation } from '../story/stations'
+import { StoryFigure } from './Figures'
 import { TaskTablet } from './TaskTablet'
 
 function Label({ position, children }: { position: [number, number, number]; children: string }) {
@@ -198,10 +201,12 @@ function ChapterFive({ scene, t }: { scene: number; t: number }) {
 export function StoryStage({
   story,
   game,
+  self,
   onInteract,
 }: {
   story: StoryState
   game: GameState
+  self: CastId | null
   onInteract: (id: InteractId, value: number) => void
 }) {
   const n = story.interact['ch1-n'] ?? 5
@@ -215,6 +220,31 @@ export function StoryStage({
       <hemisphereLight args={['#fff6df', '#6ea15a', 0.8]} />
       <directionalLight position={[8, 14, 6]} intensity={1.2} />
       <Ground />
+      {CAST_ORDER.map((cast) => {
+        const pose = story.places[cast]
+        return (
+          <group key={cast} position={[pose.x, 0, pose.z]} rotation={[0, pose.yaw, 0]}>
+            <StoryFigure who={cast} remote={cast === self} />
+          </group>
+        )
+      })}
+      {STATIONS.map((station) => {
+        const pose = self ? story.places[self] : null
+        const near = pose ? nearStation(pose, station) : false
+        return (
+          <group key={station.id} position={[station.x, 0, station.z]}>
+            <mesh>
+              <cylinderGeometry args={[0.42, 0.48, 0.28, 16]} />
+              <meshStandardMaterial
+                color={near ? '#f0d78c' : '#cbb89a'}
+                emissive={near ? '#e2b657' : '#000000'}
+                emissiveIntensity={near ? 0.55 : 0}
+              />
+            </mesh>
+            <Label position={[0, 0.55, 0]}>{station.title}</Label>
+          </group>
+        )
+      })}
       {story.chapter === 1 && <ChapterOne scene={story.scene} n={n} />}
       {story.chapter === 2 && <ChapterTwo scene={story.scene} arithN={arithN} geomN={geomN} />}
       {story.chapter === 3 && <ChapterThree scene={story.scene} n={compoundN} />}
