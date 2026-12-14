@@ -44,6 +44,7 @@ type TerraState = {
   openTable: () => void
   joinTable: () => void
   openSolo: () => void
+  beginReading: (cast?: CastId) => void
   storyAct: (action: StoryAction) => void
   reset: () => void
   leave: () => void
@@ -154,17 +155,7 @@ export const useTerra = create<TerraState>((set, get) => ({
   backspaceDraft: () => set({ joinDraft: get().joinDraft.slice(0, -1) }),
 
   startSolo: () => {
-    room?.close()
-    room = null
-    set({
-      roomCode: null,
-      link: IDLE_LINK,
-      game: reduce(get().game.phase === 'lobby' ? get().game : INITIAL_GAME, { type: 'start-solo' }),
-      viewLock: null,
-      chamber: INITIAL_CHAMBER,
-      table: null,
-      chosen: null,
-    })
+    get().beginReading(get().chosen ?? 'euklides')
   },
 
   pickCast: (cast) => {
@@ -236,6 +227,12 @@ export const useTerra = create<TerraState>((set, get) => ({
     room.send({ kind: 'seat', client: CLIENT_ID, cast: picked })
   },
 
+  beginReading: (cast) => {
+    const picked = cast ?? get().chosen ?? 'euklides'
+    set({ chosen: picked })
+    get().openSolo()
+  },
+
   openSolo: () => {
     const picked = get().chosen ?? 'euklides'
     room?.close()
@@ -261,7 +258,9 @@ export const useTerra = create<TerraState>((set, get) => ({
   storyAct: (action) => {
     const table = get().table
     if (!table?.self) return
-    const ready = table.story.solo || CAST_ORDER.every((cast) => table.seats[cast])
+    const full = CAST_ORDER.every((cast) => table.seats[cast])
+    const reading = action.type === 'next' && table.story.phase === 'scene'
+    const ready = table.story.solo || full || reading
     if (!ready) {
       set({ table: { ...table, notice: 'Czekamy na cztery postacie: Iwo, Maria, Jan i Euklides.' } })
       return

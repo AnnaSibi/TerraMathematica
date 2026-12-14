@@ -10,6 +10,8 @@ import {
   TERRA_TALE,
 } from '../terra/chapters'
 import { publicUrl } from '../lib/publicUrl'
+import { CAST_LABEL, CAST_ORDER, type CastId } from '../terra/story/cast'
+import { useTerra } from '../terra/store'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 
@@ -18,6 +20,11 @@ const LEVELS = [
   { name: 'Maria', text: 'Kładzie na osi a_n = 1/2^n oraz b_n = 1/n i szuka najmniejszego n.' },
   { name: 'Jan', text: 'Wyznacza najmniejsze N dla ostrej nierówności 1/n < ε.' },
 ] as const
+
+function startChapter(cast: CastId) {
+  useTerra.getState().beginReading(cast)
+  useSession.getState().enterTerra()
+}
 
 export function TerraLanding() {
   const enterTerra = useSession((s) => s.enterTerra)
@@ -52,7 +59,7 @@ export function TerraLanding() {
             <p className="text-[11px] uppercase tracking-[0.22em] text-amber-200/80">Edukacyjna gra VR</p>
             <h1 className="mt-1 font-serif text-4xl tracking-tight text-white sm:text-6xl">{TERRA_SERIES}</h1>
             <p className="mt-2 text-sm text-amber-100/90 sm:text-base">Autor: {TERRA_AUTHOR}</p>
-            <p className="mt-1 max-w-xl text-sm text-amber-100/70">{TERRA_TALE}. Pięć rozdziałów. Grywalny jest pierwszy.</p>
+            <p className="mt-1 max-w-xl text-sm text-amber-100/70">{TERRA_TALE}. Pięć rozdziałów, czytanych po kolei od pierwszej kwestii.</p>
           </div>
           <img
             src={publicUrl('wydzial-mechatroniki.png')}
@@ -66,9 +73,7 @@ export function TerraLanding() {
           <h2 className="mt-2 font-serif text-3xl text-white sm:text-5xl">{TERRA_CHAPTER1}</h2>
           <p className="mt-2 text-base text-amber-50/90">{chapter1?.title}</p>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-amber-50/85">
-            Poranny ogród, marmurowe schody i Złota Brama. Kod sztafety liczy się z kart rundy, nie z gotowej
-            tabeli. Dla tych kart trzy bębny przyjmują <strong className="text-white">4, 10 i 101</strong>.
-            Samemu, albo we dwoje: kod pokoju łączy dwa gogle przez PeerJS. Gdy sieci brak, zostaje gra solo.
+            Wybierz rolę. Od razu widzisz pierwszą kwestię rozdziału 1 i czytasz ją na głos, zanim będzie quiz i sztafeta.
           </p>
           <ol className="mt-5 grid gap-3 sm:grid-cols-3">
             {LEVELS.map((level) => (
@@ -78,8 +83,20 @@ export function TerraLanding() {
               </li>
             ))}
           </ol>
-          <Button className="mt-6" variant="gold" data-testid="terra-open-garden" onClick={() => enterTerra()}>
-            Wejdź do ogrodu
+          <div className="mt-6 flex flex-wrap gap-2">
+            {CAST_ORDER.map((cast) => (
+              <Button
+                key={cast}
+                variant="gold"
+                data-testid={`terra-start-${cast}`}
+                onClick={() => startChapter(cast)}
+              >
+                {CAST_LABEL[cast].name} · {CAST_LABEL[cast].level}
+              </Button>
+            ))}
+          </div>
+          <Button className="mt-3" variant="outline" data-testid="terra-open-garden" onClick={() => enterTerra()}>
+            Pokój czwórki
           </Button>
         </article>
 
@@ -93,7 +110,7 @@ export function TerraLanding() {
                 className="rounded-2xl border border-white/10 bg-black/20 p-4"
               >
                 <p className="text-[11px] uppercase tracking-[0.16em] text-amber-200/60">
-                  Rozdział {chapter.id} · w przygotowaniu
+                  Rozdział {chapter.id} · w opowieści, po kolei
                 </p>
                 <h3 className="mt-1 font-serif text-xl text-white/90">{chapter.title}</h3>
               </article>

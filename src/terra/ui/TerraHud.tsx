@@ -49,13 +49,12 @@ export function TerraHud() {
   const link = useTerra((s) => s.link)
   const joinDraft = useTerra((s) => s.joinDraft)
   const setDraft = useTerra((s) => s.setDraft)
-  const startSolo = useTerra((s) => s.startSolo)
   const chosen = useTerra((s) => s.chosen)
+  const beginReading = useTerra((s) => s.beginReading)
   const pickCast = useTerra((s) => s.pickCast)
   const openTable = useTerra((s) => s.openTable)
   const joinTable = useTerra((s) => s.joinTable)
   const openSolo = useTerra((s) => s.openSolo)
-  const host = useTerra((s) => s.host)
   const join = useTerra((s) => s.join)
   const pick = useTerra((s) => s.pick)
   const table = useTerra((s) => s.table)
@@ -231,8 +230,7 @@ export function TerraHud() {
           <section className="pointer-events-auto w-full max-w-xl rounded-3xl border border-amber-200/30 bg-[#1a1408]/88 p-5 text-amber-50 shadow-2xl">
             <h2 className="font-serif text-3xl text-white">Rozdział 1</h2>
             <p className="mt-2 text-sm leading-relaxed text-amber-50/90">
-              Solo: jedna osoba przechodzi Iwa, Marię i Jana. We dwoje, także z dwóch miejsc w sieci: dziecko
-              gra Iwa, rodzic Marię, a Jana potwierdzacie oboje. Kod pokoju łączy gogle przez PeerJS.
+              Wybierz rolę. Od razu czytasz pierwszą kwestię rozdziału 1, zanim będzie quiz i sztafeta.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {TERRA_CHAPTERS.map((chapter) => (
@@ -250,7 +248,7 @@ export function TerraHud() {
               ))}
             </div>
             <p className="mt-4 text-sm text-amber-100">
-              Czwórka czyta opowieść na głos: każdy swoją kwestię, potem swój quiz i swoją kartę sztafety. Euklides prowadzi narrację i może pominąć kwestię, gdy kogoś nie ma. „Czytam sam” pozwala jednej osobie przejść wszystkie kwestie.
+              Każda rola zaczyna od pierwszej kwestii. W czwórce ta sama kwestia jest u wszystkich. Euklides może czytać dalej, gdy kogoś nie ma.
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {CAST_ORDER.map((cast) => (
@@ -277,13 +275,13 @@ export function TerraHud() {
               </Button>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button data-testid="terra-solo" onClick={() => startSolo()}>
-                Gram sam
+              <Button data-testid="terra-solo" onClick={() => beginReading()}>
+                Zacznij opowieść
               </Button>
-              <Button variant="outline" data-testid="terra-host-child" onClick={() => host('child')}>
+              <Button variant="outline" data-testid="terra-host-child" onClick={() => beginReading('iwo')}>
                 Jestem dzieckiem
               </Button>
-              <Button variant="outline" data-testid="terra-host-parent" onClick={() => host('parent')}>
+              <Button variant="outline" data-testid="terra-host-parent" onClick={() => beginReading('maria')}>
                 Jestem rodzicem
               </Button>
             </div>
@@ -467,9 +465,9 @@ function TablePanel() {
             </Button>
           </form>
         )}
-        {!story.solo && !full && <p className="mt-3 text-sm">Czekamy, aż Iwo, Maria, Jan i Euklides zajmą miejsca. Jest {seatedCount(table.seats)} z 4.</p>}
-        {(full || story.solo) && story.phase === 'scene' && <NarrationLine story={story} mine={mine} onSay={() => storyAct({ type: 'next' })} />}
-        {(full || story.solo) && story.phase === 'scene' && (
+        {!story.solo && !full && <p className="mt-3 text-sm">W pokoju jest {seatedCount(table.seats)} z 4. Kwestia jest na ekranie. Euklides może czytać dalej, gdy kogoś nie ma.</p>}
+        {story.phase === 'scene' && <NarrationLine story={story} mine={mine} onSay={() => storyAct({ type: 'next' })} />}
+        {story.phase === 'scene' && (
           <p className="mt-3 text-sm text-amber-100/80">
             Kwestię czyta na głos osoba przy swoim imieniu. Pozostali widzą tekst na szaro. Euklides może pominąć kwestię, gdy kogoś nie ma.
           </p>
