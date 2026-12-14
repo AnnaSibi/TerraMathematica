@@ -138,6 +138,11 @@ export function geomTerm(n: number): Rat {
   return mul(rat(3), pow2(n - 1))
 }
 
+/** Suma n pierwszych wyrazów 3, 6, 12, … to 3(2^n − 1). */
+export function geomSum(n: number): Rat {
+  return mul(rat(3), sub(pow2(n), rat(1)))
+}
+
 /** (1 + 1/n)^n = (n+1)^n / n^n. */
 export function compound(n: number): Rat {
   return powRat(rat(n + 1, n), n)
@@ -162,6 +167,17 @@ export function candleAt(t: number): { high: Rat; low: Rat; ratio: Rat | null } 
   const low = rat(2 - t)
   if (low.n === 0n) return { high, low, ratio: null }
   return { high, low, ratio: div(high, low) }
+}
+
+/** t = 1/2: wysoka 9/2, niska 3/2. */
+export function candleHalf(): { high: Rat; low: Rat } {
+  const t = rat(1, 2)
+  return { high: sub(rat(6), mul(rat(3), t)), low: sub(rat(2), t) }
+}
+
+/** Granica (x^2 − 4)/(x − 2) przy x → 2 jest wartością x + 2 w x = 2. */
+export function bridgeLimit(): Rat {
+  return add(rat(2), rat(2))
 }
 
 function factorial(k: number): Rat {

@@ -426,19 +426,23 @@ function TablePanel() {
           STATIONS.filter((station) => nearStation(story.places[mine], station)).map((station) => (
             <div key={station.id} className="mt-3 rounded-2xl border border-amber-200/50 p-3" data-testid={`terra-station-${station.id}`}>
               <p className="text-sm text-white">{station.title}</p>
-              <p className="mt-1 text-sm">{station.prompt}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {stationOptions(station).map((option) => (
-                  <Button
-                    key={option}
-                    size="sm"
-                    variant="outline"
-                    onClick={() => storyAct({ type: 'station', id: station.id, answer: option })}
-                  >
-                    {option}
-                  </Button>
-                ))}
-              </div>
+              {station.tasks.map((task) => (
+                <div key={task.id} className="mt-2">
+                  <p className="text-sm">{task.prompt}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {stationOptions(task).map((option) => (
+                      <Button
+                        key={option}
+                        size="sm"
+                        variant="outline"
+                        onClick={() => storyAct({ type: 'station', id: task.id, answer: option })}
+                      >
+                        {option}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           ))}
         <div className="mt-2 flex flex-wrap gap-1" data-testid="terra-chapters">

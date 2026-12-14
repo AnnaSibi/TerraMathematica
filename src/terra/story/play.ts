@@ -5,7 +5,7 @@ import { chamberCode, type ChamberId } from '../math/chambers'
 import { chapterBook, quizFor, type Choice } from './book'
 import { CAST_LABEL, castLine, type CastId, type SolverId } from './cast'
 import { interactById, interactHitsTarget, type InteractId } from './interact'
-import { START_PLACES, applyStep, nearStation, stationById, type Pose } from './stations'
+import { START_PLACES, applyStep, nearStation, taskById, type Pose } from './stations'
 import { chapterScript, type NarrBeat } from './narracja'
 import { relayStepValue, type RoundId } from './relayBook'
 
@@ -437,15 +437,15 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     return { ...state, places: { ...state.places, [cast]: next } }
   }
   if (action.type === 'station') {
-    const station = stationById(action.id)
+    const found = taskById(action.id)
     const pose = state.places[cast]
-    if (!station || !pose) return state
-    if (!nearStation(pose, station)) return note(state, 'Podejdź bliżej stanowiska.')
-    if (state.earned.some((item) => item.id === `station:${station.id}`)) {
+    if (!found || !pose) return state
+    if (!nearStation(pose, found.station)) return note(state, 'Podejdź bliżej stanowiska.')
+    if (state.earned.some((item) => item.id === `station:${found.task.id}`)) {
       return note(state, 'To zadanie dodatkowe jest już zaliczone.')
     }
-    if (action.answer !== station.answer) return note(state, 'Spróbuj jeszcze raz.')
-    return note(awardBonus(state, `station:${station.id}`, cast), 'Zadanie dodatkowe zaliczone.')
+    if (action.answer !== found.task.answer) return note(state, 'Spróbuj jeszcze raz.')
+    return note(awardBonus(state, `station:${found.task.id}`, cast), 'Zadanie dodatkowe zaliczone.')
   }
   if (action.type === 'quiz') {
     if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')
