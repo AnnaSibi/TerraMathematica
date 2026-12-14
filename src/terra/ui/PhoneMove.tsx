@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../ui/Button'
 import { useTerra } from '../store'
+import { blocksCharacterKeys } from './panelFrame'
 
 const STEP_GAP = 300
 const LINEAR_PEAK = 2.4
@@ -69,9 +70,8 @@ export function PhoneMove({ active }: { active: boolean }) {
 
   useEffect(() => {
     if (!active || !self || !places) return
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return
+      const onKey = (event: KeyboardEvent) => {
+      if (blocksCharacterKeys(event.target, event.altKey, event.ctrlKey, event.metaKey)) return
       const pose = places[self]
       if (!pose) return
       if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
