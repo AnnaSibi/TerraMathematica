@@ -11,7 +11,9 @@ import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { levelCaption } from '../story/narracja'
-import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, waitingLabel, type StoryState } from '../story/play'
+import { interactReadout, interactsFor, type InteractId } from '../story/interact'
+import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, teamScore, waitingLabel, type StoryState } from '../story/play'
+import type { RoundId } from '../story/relayBook'
 import { FormulaText } from './FormulaText'
 import { relayCode } from '../story/relayBook'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
@@ -56,8 +58,11 @@ export function TerraHud() {
   const joinTable = useTerra((s) => s.joinTable)
   const openSolo = useTerra((s) => s.openSolo)
   const join = useTerra((s) => s.join)
-  const pick = useTerra((s) => s.pick)
   const table = useTerra((s) => s.table)
+  const openStoryChapter = (chapter: RoundId) => {
+    beginReading(chosen ?? 'euklides')
+    useTerra.getState().storyAct({ type: 'goto-chapter', chapter })
+  }
   const line = lineAt(game.beat, game.lineIndex)
   const [vrError, setVrError] = useState<string | null>(null)
   const [panel, setPanel] = useState(true)
@@ -241,9 +246,9 @@ export function TerraHud() {
                   className={`rounded-full border px-3 py-1 text-xs ${
                     chapter.available ? 'border-amber-200/70 text-white' : 'border-white/15 text-amber-100/60'
                   }`}
-                  onClick={() => pick(chapter.id)}
+                  onClick={() => openStoryChapter(chapter.id as RoundId)}
                 >
-                  {chapter.id}. {chapter.available ? 'otwarty' : 'wkrótce'}
+                  {chapter.id}. {chapter.title}
                 </button>
               ))}
             </div>
@@ -277,12 +282,6 @@ export function TerraHud() {
             <div className="mt-4 flex flex-wrap gap-2">
               <Button data-testid="terra-solo" onClick={() => beginReading()}>
                 Zacznij opowieść
-              </Button>
-              <Button variant="outline" data-testid="terra-host-child" onClick={() => beginReading('iwo')}>
-                Jestem dzieckiem
-              </Button>
-              <Button variant="outline" data-testid="terra-host-parent" onClick={() => beginReading('maria')}>
-                Jestem rodzicem
               </Button>
             </div>
             <form
@@ -413,6 +412,21 @@ function TablePanel() {
           {roomCode ? `Kod pokoju ${roomCode}. ` : ''}
           {table.notice}
         </p>
+        <ScoreLine story={story} />
+        <div className="mt-2 flex flex-wrap gap-1" data-testid="terra-chapters">
+          {([1, 2, 3, 4, 5] as const).map((id) => (
+            <Button
+              key={id}
+              size="sm"
+              variant={story.chapter === id ? 'gold' : 'outline'}
+              data-testid={`terra-goto-${id}`}
+              onClick={() => storyAct({ type: 'goto-chapter', chapter: id })}
+            >
+              {id}
+            </Button>
+          ))}
+        </div>
+        {story.phase === 'scene' && <FormulaBench story={story} onSet={(id, value) => storyAct({ type: 'set-interact', id, value })} onSolve={(id) => storyAct({ type: 'solve-interact', id })} />}
         {story.solo ? (
           <p className="mt-2 text-sm" data-testid="terra-roster">
             Czytasz sam{mine ? ` jako ${CAST_LABEL[mine].name}` : ''}. Przechodzisz wszystkie kwestie.
@@ -535,6 +549,52 @@ const SPEAKER_COLOR: Record<string, string> = {
   Iwo: '#f0a0c0',
   Maria: '#8fd4ff',
   Jan: '#e7b84a',
+}
+
+function ScoreLine({ story }: { story: StoryState }) {
+  return (
+    <p className="mt-2 text-sm" data-testid="terra-score">
+      Iwo {story.scores.iwo} · Maria {story.scores.maria} · Jan {story.scores.jan} · Euklides {story.scores.euklides} · razem {teamScore(story)}
+    </p>
+  )
+}
+
+function FormulaBench({
+  story,
+  onSet,
+  onSolve,
+}: {
+  story: StoryState
+  onSet: (id: InteractId, value: number) => void
+  onSolve: (id: InteractId) => void
+}) {
+  const specs = interactsFor(story.chapter, story.scene)
+  if (specs.length === 0) return null
+  return (
+    <div className="mt-3 space-y-3" data-testid="terra-interact">
+      {specs.map((spec) => {
+        const value = story.interact[spec.id] ?? spec.min
+        return (
+          <div key={spec.id} className="rounded-2xl border border-white/10 p-3">
+            <p className="text-sm text-white">{spec.title}</p>
+            <p className="mt-1 font-mono text-sm text-amber-100">{interactReadout(spec.id, value)}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Button size="sm" variant="outline" onClick={() => onSet(spec.id, value - 1)} aria-label={`${spec.id} mniej`}>
+                −
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => onSet(spec.id, value + 1)} aria-label={`${spec.id} więcej`}>
+                +
+              </Button>
+              <Button size="sm" variant="gold" data-testid={`terra-solve-${spec.id}`} onClick={() => onSolve(spec.id)}>
+                Sprawdź
+              </Button>
+            </div>
+            <p className="mt-1 text-xs text-amber-100/70">{spec.hint}</p>
+          </div>
+        )
+      })}
+    </div>
+  )
 }
 
 function NarrationLine({

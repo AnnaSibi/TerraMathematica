@@ -7,7 +7,7 @@ import bookletRaw from './ksiazeczka.txt?raw'
 import { quizKey } from './book'
 import { allNarrationBeats, beatShown, chapterScript } from './narracja'
 import { FORMULA_FIXES } from './wzory'
-import { actingCast, canAdvanceBeat, canGoBack, initialStory, lineChoices, reduceStory, waitingLabel } from './play'
+import { actingCast, canAdvanceBeat, canGoBack, initialStory, lineChoices, reduceStory, teamScore, waitingLabel } from './play'
 import { relayCode, round3Gap, round3Gate } from './relayBook'
 import { cmp, rat } from '../math/rational'
 
@@ -202,5 +202,33 @@ describe('książeczka', () => {
     expect(undone.lane).toBe('opening')
     expect(undone.scene).toBe(opening - 1)
     expect(undone.quizDone.iwo).toBeUndefined()
+    expect(undone.scores.iwo).toBe(0)
+  })
+
+  it('punkt za dobrą odpowiedź znika po wstecz i zostaje przy zmianie rozdziału', () => {
+    const quizBeat = chapterScript(1).opening.findIndex((beat) => beat.distractors && beat.owner === 'euklides')
+    const line = chapterScript(1).opening[quizBeat]
+    if (!line) throw new Error('brak kwestii')
+    const asking = { ...initialStory(), scene: quizBeat }
+    const right = reduceStory(asking, 'euklides', { type: 'pick-line', text: line.display })
+    expect(right.scores.euklides).toBe(1)
+    expect(teamScore(right)).toBe(1)
+    const again = reduceStory(right, 'euklides', { type: 'pick-line', text: line.display })
+    expect(again.scores.euklides).toBe(1)
+    const forward = reduceStory(right, 'euklides', { type: 'next' })
+    const back = reduceStory(forward, 'euklides', { type: 'back' })
+    expect(back.scores.euklides).toBe(0)
+    const jumped = reduceStory(right, 'iwo', { type: 'goto-chapter', chapter: 2 })
+    expect(jumped.chapter).toBe(2)
+    expect(jumped.scene).toBe(0)
+    expect(jumped.scores.euklides).toBe(1)
+    const solved = reduceStory(
+      { ...jumped, scene: 2, interact: { 'ch2-n': 5 } },
+      'maria',
+      { type: 'solve-interact', id: 'ch2-n' },
+    )
+    expect(solved.scores.maria).toBe(1)
+    const miss = reduceStory({ ...jumped, scene: 2, interact: { 'ch2-n': 3 } }, 'maria', { type: 'solve-interact', id: 'ch2-n' })
+    expect(miss.scores.maria).toBe(0)
   })
 })

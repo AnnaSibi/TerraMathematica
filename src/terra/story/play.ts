@@ -4,6 +4,7 @@
 import { chamberCode, type ChamberId } from '../math/chambers'
 import { chapterBook, quizFor, type Choice } from './book'
 import { CAST_LABEL, castLine, type CastId, type SolverId } from './cast'
+import { interactById, interactHitsTarget, type InteractId } from './interact'
 import { chapterScript, type NarrBeat } from './narracja'
 import { relayStepValue, type RoundId } from './relayBook'
 
@@ -33,6 +34,9 @@ export type StoryState = {
   chamberOpen: boolean
   /** Przy quizie kwestii: właściwe zdanie jest już odkryte i można je przeczytać. */
   lineShown: boolean
+  scores: Record<CastId, number>
+  earned: { id: string; cast: CastId }[]
+  interact: Partial<Record<InteractId, number>>
   note: string
   guide: GuideNote[]
 }
@@ -41,6 +45,9 @@ export type StoryAction =
   | { type: 'next' }
   | { type: 'back' }
   | { type: 'pick-line'; text: string }
+  | { type: 'goto-chapter'; chapter: RoundId }
+  | { type: 'set-interact'; id: InteractId; value: number }
+  | { type: 'solve-interact'; id: InteractId }
   | { type: 'quiz'; picks: readonly [Choice, Choice] }
   | { type: 'relay'; value: number }
   | { type: 'drum'; id: string }
@@ -63,6 +70,9 @@ export function initialStory(solo = false): StoryState {
     drumFocus: 0,
     chamberOpen: false,
     lineShown: false,
+    scores: { iwo: 0, maria: 0, jan: 0, euklides: 0 },
+    earned: [],
+    interact: {},
     note: 'Euklides czyta pierwszą scenę.',
     guide: [],
   }
@@ -155,41 +165,83 @@ export function lineChoices(state: StoryState): readonly string[] {
   return order.map((index) => items[index] ?? '')
 }
 
+export function teamScore(state: StoryState): number {
+  return state.scores.iwo + state.scores.maria + state.scores.jan + state.scores.euklides
+}
+
+export function linePointId(chapter: RoundId, lane: StoryState['lane'], scene: number): string {
+  return `line:${chapter}:${lane}:${scene}`
+}
+
+function award(state: StoryState, id: string, cast: CastId): StoryState {
+  if (state.earned.some((item) => item.id === id)) return state
+  return {
+    ...state,
+    earned: [...state.earned, { id, cast }],
+    scores: { ...state.scores, [cast]: state.scores[cast] + 1 },
+  }
+}
+
+function revokeIds(state: StoryState, ids: readonly string[]): StoryState {
+  const drop = new Set(ids)
+  const scores = { ...state.scores }
+  const earned = state.earned.filter((item) => {
+    if (!drop.has(item.id)) return true
+    scores[item.cast] -= 1
+    return false
+  })
+  return { ...state, earned, scores }
+}
+
+function revokePrefix(state: StoryState, prefix: string): StoryState {
+  return revokeIds(
+    state,
+    state.earned.filter((item) => item.id.startsWith(prefix)).map((item) => item.id),
+  )
+}
+
 function rewind(state: StoryState): StoryState | null {
   const script = chapterScript(state.chapter)
   if (state.phase === 'scene' && state.lane === 'opening') {
     if (state.scene === 0) return null
-    return { ...state, scene: state.scene - 1, lineShown: false }
+    const scene = state.scene - 1
+    return revokeIds({ ...state, scene, lineShown: false }, [linePointId(state.chapter, 'opening', scene)])
   }
   if (state.phase === 'scene' && state.lane === 'bridge') {
-    if (state.scene > 0) return { ...state, scene: state.scene - 1, lineShown: false }
-    return {
+    if (state.scene > 0) {
+      const scene = state.scene - 1
+      return revokeIds({ ...state, scene, lineShown: false }, [linePointId(state.chapter, 'bridge', scene)])
+    }
+    const scene = script.opening.length - 1
+    return revokeIds(revokePrefix({
       ...state,
       phase: 'scene',
       lane: 'opening',
-      scene: script.opening.length - 1,
+      scene,
       quizDone: {},
       lineShown: false,
-    }
+    }, `quiz:${state.chapter}:`), [linePointId(state.chapter, 'opening', scene)])
   }
   if (state.phase === 'quiz') {
-    return {
+    const scene = script.opening.length - 1
+    return revokeIds(revokePrefix({
       ...state,
       phase: 'scene',
       lane: 'opening',
-      scene: script.opening.length - 1,
+      scene,
       quizDone: {},
       lineShown: false,
-    }
+    }, `quiz:${state.chapter}:`), [linePointId(state.chapter, 'opening', scene)])
   }
   if (state.phase === 'relay' && state.relayTurn === 0 && state.relayGot.every((value) => value == null)) {
-    return {
+    const scene = script.bridge.length - 1
+    return revokeIds({
       ...state,
       phase: 'scene',
       lane: 'bridge',
-      scene: script.bridge.length - 1,
+      scene,
       lineShown: false,
-    }
+    }, [linePointId(state.chapter, 'bridge', scene)])
   }
   return null
 }
@@ -313,9 +365,48 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     const beat = currentBeat(state)
     if (!beat?.distractors || !canAnswerLine(state, cast)) return note(state, waitingLabel(state))
     if (action.text === beat.display) {
-      return note({ ...state, lineShown: true }, 'To jest ta kwestia. Przeczytaj ją na głos.')
+      const shown = award(
+        { ...state, lineShown: true },
+        linePointId(state.chapter, state.lane, state.scene),
+        beat.owner,
+      )
+      return note(shown, 'To jest ta kwestia. Przeczytaj ją na głos.')
     }
     return note(state, 'Spróbuj jeszcze raz. Wybierz zdanie, które pada w tej chwili opowieści.')
+  }
+  if (action.type === 'goto-chapter') {
+    return note(
+      {
+        ...state,
+        chapter: action.chapter,
+        phase: 'scene',
+        lane: 'opening',
+        scene: 0,
+        lineShown: false,
+        quizDone: {},
+        relayTurn: 0,
+        relayGot: [null, null, null],
+        chamberStep: 0,
+        drums: [0, 0, 0],
+        drumFocus: 0,
+        chamberOpen: false,
+      },
+      `Rozdział ${action.chapter}. ${chapterBook(action.chapter).title}`,
+    )
+  }
+  if (action.type === 'set-interact') {
+    const spec = interactById(action.id)
+    if (!spec) return state
+    const value = Math.min(spec.max, Math.max(spec.min, Math.round(action.value)))
+    return { ...state, interact: { ...state.interact, [action.id]: value }, note: '' }
+  }
+  if (action.type === 'solve-interact') {
+    const spec = interactById(action.id)
+    if (!spec || state.chapter !== spec.chapter) return note(state, 'Ta interakcja jest w innym rozdziale.')
+    const value = state.interact[action.id] ?? spec.min
+    if (!interactHitsTarget(action.id, value)) return note(state, spec.hint)
+    const solved = award(state, `interact:${action.id}`, spec.role)
+    return note(solved, 'Zgadza się. Punkt dla tej roli.')
   }
   if (action.type === 'quiz') {
     if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')
@@ -334,10 +425,14 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     ]
     if (!ok) return note(state, 'Któraś odpowiedź nie zgadza się z kluczem. Sprawdź i złóż jeszcze raz.', guide)
     const quizDone = { ...state.quizDone, [cast]: true as const }
+    let scored = state
+    items.forEach((_, index) => {
+      scored = award(scored, `quiz:${state.chapter}:${cast}:${index}`, cast)
+    })
     const all = SOLVERS.every((solver) => quizDone[solver])
-    if (!all) return note({ ...state, quizDone }, 'Odpowiedzi złożone. Czekamy na resztę zespołu.', guide)
+    if (!all) return note({ ...scored, quizDone }, 'Odpowiedzi złożone. Czekamy na resztę zespołu.', guide)
     return note(
-      { ...state, quizDone, phase: 'scene', lane: 'bridge', scene: 0 },
+      { ...scored, quizDone, phase: 'scene', lane: 'bridge', scene: 0 },
       'Quiz zamknięty. Most do sztafety.',
       guide,
     )
@@ -358,13 +453,14 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
       },
     ]
     if (action.value !== expected) return note(state, 'To nie jest wynik z karty sztafety.', guide)
+    const scored = award(state, `relay:${state.chapter}:${state.relayTurn}`, cast)
     const relayGot: [number | null, number | null, number | null] = [state.relayGot[0], state.relayGot[1], state.relayGot[2]]
     relayGot[state.relayTurn] = action.value
     if (state.relayTurn < 2) {
       const relayTurn = (state.relayTurn + 1) as 1 | 2
-      return note({ ...state, relayGot, relayTurn }, `K${state.relayTurn + 1} przyjęte. Teraz ${CAST_LABEL[SOLVERS[relayTurn]].name}.`, guide)
+      return note({ ...scored, relayGot, relayTurn }, `K${state.relayTurn + 1} przyjęte. Teraz ${CAST_LABEL[SOLVERS[relayTurn]].name}.`, guide)
     }
-    return afterRelay(note({ ...state, relayGot }, 'Kod sztafety się zgadza.', guide))
+    return afterRelay(note({ ...scored, relayGot }, 'Kod sztafety się zgadza.', guide))
   }
   if (action.type === 'drum' || action.type === 'open-chamber') {
     if (state.phase !== 'chamber') return note(state, waitingLabel(state))

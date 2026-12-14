@@ -262,6 +262,9 @@ export const useTerra = create<TerraState>((set, get) => ({
     const reading =
       action.type === 'back' ||
       action.type === 'pick-line' ||
+      action.type === 'goto-chapter' ||
+      action.type === 'set-interact' ||
+      action.type === 'solve-interact' ||
       (action.type === 'next' && table.story.phase === 'scene')
     const ready = table.story.solo || full || reading
     if (!ready) {
