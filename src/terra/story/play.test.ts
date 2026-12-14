@@ -7,7 +7,7 @@ import bookletRaw from './ksiazeczka.txt?raw'
 import { quizKey } from './book'
 import { allNarrationBeats, beatShown, chapterScript } from './narracja'
 import { FORMULA_FIXES } from './wzory'
-import { actingCast, canAdvanceBeat, initialStory, reduceStory, waitingLabel } from './play'
+import { actingCast, canAdvanceBeat, canGoBack, initialStory, lineChoices, reduceStory, waitingLabel } from './play'
 import { relayCode, round3Gap, round3Gate } from './relayBook'
 import { cmp, rat } from '../math/rational'
 
@@ -133,5 +133,74 @@ describe('książeczka', () => {
     for (const beat of younger) {
       expect(beat.levels).toEqual(['iwo'])
     }
+  })
+
+  it('quiz kwestii ma trzy zdania, a właściwe jest kwestią z książeczki', () => {
+    const booklet = bookletRaw.replace(/\f/g, '\n').replace(/-\n\s*/g, '').replace(/\s+/g, ' ')
+    const maths = /[\u{1D400}-\u{1D7FF}]/u
+    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
+    for (const chapter of [1, 2, 3, 4, 5] as const) {
+      for (const beat of [...chapterScript(chapter).opening, ...chapterScript(chapter).bridge]) {
+        if (!beat.distractors) continue
+        counts[chapter] += 1
+        expect(beat.distractors).toHaveLength(2)
+        expect(new Set([beat.display, ...beat.distractors]).size).toBe(3)
+        expect(booklet.includes(beat.text), beat.text.slice(0, 60)).toBe(true)
+        for (const option of [beatShown(beat), beat.distractors[0], beat.distractors[1]]) {
+          expect(option, option.slice(0, 40)).not.toMatch(maths)
+        }
+        const state = { ...initialStory(), chapter, scene: chapterScript(chapter).opening.indexOf(beat) }
+        if (state.scene < 0) continue
+        const choices = lineChoices(state)
+        expect(choices).toHaveLength(3)
+        expect(choices).toContain(beat.display)
+        expect(lineChoices(state)).toEqual(choices)
+      }
+    }
+    for (const count of Object.values(counts)) {
+      expect(count).toBeGreaterThanOrEqual(2)
+      expect(count).toBeLessThanOrEqual(4)
+    }
+  })
+
+  it('wstecz cofa jedną kwestię i czyści quiz oraz odkrytą kwestię', () => {
+    const start = initialStory()
+    expect(canGoBack(start, 'euklides')).toBe(false)
+    expect(reduceStory(start, 'euklides', { type: 'back' }).scene).toBe(0)
+
+    const later = { ...initialStory(), scene: 8 }
+    expect(canGoBack(later, 'iwo')).toBe(true)
+    expect(canGoBack(later, 'maria')).toBe(false)
+    expect(reduceStory(later, 'iwo', { type: 'back' }).scene).toBe(7)
+
+    const quizBeat = chapterScript(1).opening.findIndex((beat) => beat.distractors && beat.owner === 'euklides')
+    expect(quizBeat).toBeGreaterThan(0)
+    const asking = { ...initialStory(), scene: quizBeat }
+    const line = chapterScript(1).opening[quizBeat]
+    if (!line?.distractors) throw new Error('brak quizu')
+    const wrong = reduceStory(asking, 'euklides', { type: 'pick-line', text: line.distractors[0] })
+    expect(wrong.lineShown).toBe(false)
+    expect(wrong.scene).toBe(quizBeat)
+    expect(wrong.note).toContain('Spróbuj jeszcze raz')
+    const right = reduceStory(asking, 'euklides', { type: 'pick-line', text: line.display })
+    expect(right.lineShown).toBe(true)
+    const forward = reduceStory(right, 'euklides', { type: 'next' })
+    expect(forward.scene).toBe(quizBeat + 1)
+    expect(forward.lineShown).toBe(false)
+    const back = reduceStory(forward, 'euklides', { type: 'back' })
+    expect(back.scene).toBe(quizBeat)
+    expect(back.lineShown).toBe(false)
+
+    let chapterQuiz = initialStory()
+    const opening = chapterScript(1).opening.length
+    for (let index = 0; index < opening; index += 1) chapterQuiz = reduceStory(chapterQuiz, 'euklides', { type: 'next' })
+    expect(chapterQuiz.phase).toBe('quiz')
+    chapterQuiz = reduceStory(chapterQuiz, 'iwo', { type: 'quiz', picks: ['B', 'A'] })
+    expect(chapterQuiz.quizDone.iwo).toBe(true)
+    const undone = reduceStory(chapterQuiz, 'euklides', { type: 'back' })
+    expect(undone.phase).toBe('scene')
+    expect(undone.lane).toBe('opening')
+    expect(undone.scene).toBe(opening - 1)
+    expect(undone.quizDone.iwo).toBeUndefined()
   })
 })

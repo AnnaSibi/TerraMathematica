@@ -19,9 +19,17 @@ export type NarrBeat = {
   owner: CastId
   /** Poziom pytania zamiast nagłówka „Pytanie do dzieci” albo „A dla starszych”. */
   levels: readonly CastId[]
+  /** Dwa fałszywe zdania. Właściwa kwestia to pole display. */
+  distractors: readonly [string, string] | null
 }
 
-type RawBeat = { speaker: SpeakerName; text: string; display?: string; levels?: CastId[] }
+type RawBeat = {
+  speaker: SpeakerName
+  text: string
+  display?: string
+  levels?: CastId[]
+  distractors?: [string, string]
+}
 
 const OWNER: Record<SpeakerName, CastId> = {
   Narrator: 'euklides',
@@ -38,6 +46,7 @@ function beats(rows: readonly RawBeat[]): NarrBeat[] {
     display: row.display ?? row.text,
     owner: OWNER[row.speaker],
     levels: row.levels ?? [],
+    distractors: row.distractors ?? null,
   }))
 }
 

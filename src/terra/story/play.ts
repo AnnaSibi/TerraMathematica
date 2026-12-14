@@ -31,12 +31,16 @@ export type StoryState = {
   drums: [number, number, number]
   drumFocus: 0 | 1 | 2
   chamberOpen: boolean
+  /** Przy quizie kwestii: właściwe zdanie jest już odkryte i można je przeczytać. */
+  lineShown: boolean
   note: string
   guide: GuideNote[]
 }
 
 export type StoryAction =
   | { type: 'next' }
+  | { type: 'back' }
+  | { type: 'pick-line'; text: string }
   | { type: 'quiz'; picks: readonly [Choice, Choice] }
   | { type: 'relay'; value: number }
   | { type: 'drum'; id: string }
@@ -58,6 +62,7 @@ export function initialStory(solo = false): StoryState {
     drums: [0, 0, 0],
     drumFocus: 0,
     chamberOpen: false,
+    lineShown: false,
     note: 'Euklides czyta pierwszą scenę.',
     guide: [],
   }
@@ -75,18 +80,128 @@ export function currentBeat(state: StoryState): NarrBeat | null {
   return list[state.scene] ?? null
 }
 
+export function lineQuizPending(state: StoryState): boolean {
+  const beat = currentBeat(state)
+  return beat?.distractors != null && !state.lineShown
+}
+
 export function canAdvanceBeat(state: StoryState, cast: CastId): boolean {
   const beat = currentBeat(state)
+  if (!beat) return false
+  if (lineQuizPending(state)) {
+    if (state.solo) return false
+    return cast === 'euklides'
+  }
+  if (state.solo) return true
+  if (cast === 'euklides') return true
+  return cast === beat.owner
+}
+
+export function canAnswerLine(state: StoryState, cast: CastId): boolean {
+  if (!lineQuizPending(state)) return false
+  if (state.solo) return true
+  return cast === currentBeat(state)?.owner
+}
+
+function previousBeat(state: StoryState): NarrBeat | null {
+  if (state.phase === 'scene' && state.lane === 'opening' && state.scene === 0) return null
+  if (state.phase === 'scene' && state.lane === 'opening') return chapterScript(state.chapter).opening[state.scene - 1] ?? null
+  if (state.phase === 'scene' && state.lane === 'bridge' && state.scene > 0) {
+    return chapterScript(state.chapter).bridge[state.scene - 1] ?? null
+  }
+  if (state.phase === 'scene' && state.lane === 'bridge') {
+    const opening = chapterScript(state.chapter).opening
+    return opening[opening.length - 1] ?? null
+  }
+  if (state.phase === 'quiz') {
+    const opening = chapterScript(state.chapter).opening
+    return opening[opening.length - 1] ?? null
+  }
+  if (state.phase === 'relay' && state.relayTurn === 0 && state.relayGot.every((value) => value == null)) {
+    const bridge = chapterScript(state.chapter).bridge
+    return bridge[bridge.length - 1] ?? null
+  }
+  return null
+}
+
+/** Właściciel kwestii, do której wracamy, albo Euklides. W solo każdy. */
+export function canGoBack(state: StoryState, cast: CastId): boolean {
+  const beat = previousBeat(state)
   if (!beat) return false
   if (state.solo) return true
   if (cast === 'euklides') return true
   return cast === beat.owner
 }
 
+function mix(seed: number): number {
+  const next = Math.imul(seed, 1103515245) + 12345
+  return next >>> 0
+}
+
+/** Ta sama kolejność u wszystkich w pokoju: wynika z rozdziału i numeru kwestii. */
+export function lineChoices(state: StoryState): readonly string[] {
+  const beat = currentBeat(state)
+  if (!beat?.distractors) return []
+  const items = [beat.display, beat.distractors[0], beat.distractors[1]]
+  const order = [0, 1, 2]
+  let seed = state.chapter * 97 + state.scene * 13 + (state.lane === 'bridge' ? 1 : 0) + 1
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    seed = mix(seed)
+    const swap = seed % (index + 1)
+    const kept = order[index] ?? 0
+    order[index] = order[swap] ?? 0
+    order[swap] = kept
+  }
+  return order.map((index) => items[index] ?? '')
+}
+
+function rewind(state: StoryState): StoryState | null {
+  const script = chapterScript(state.chapter)
+  if (state.phase === 'scene' && state.lane === 'opening') {
+    if (state.scene === 0) return null
+    return { ...state, scene: state.scene - 1, lineShown: false }
+  }
+  if (state.phase === 'scene' && state.lane === 'bridge') {
+    if (state.scene > 0) return { ...state, scene: state.scene - 1, lineShown: false }
+    return {
+      ...state,
+      phase: 'scene',
+      lane: 'opening',
+      scene: script.opening.length - 1,
+      quizDone: {},
+      lineShown: false,
+    }
+  }
+  if (state.phase === 'quiz') {
+    return {
+      ...state,
+      phase: 'scene',
+      lane: 'opening',
+      scene: script.opening.length - 1,
+      quizDone: {},
+      lineShown: false,
+    }
+  }
+  if (state.phase === 'relay' && state.relayTurn === 0 && state.relayGot.every((value) => value == null)) {
+    return {
+      ...state,
+      phase: 'scene',
+      lane: 'bridge',
+      scene: script.bridge.length - 1,
+      lineShown: false,
+    }
+  }
+  return null
+}
+
 export function waitingLabel(state: StoryState): string {
   if (state.phase === 'scene') {
     const beat = currentBeat(state)
     if (!beat) return 'Czekamy na kolejną kwestię.'
+    if (lineQuizPending(state)) {
+      const who = beat.speaker === 'Narrator' ? 'Euklides' : castLine(beat.owner)
+      return `Czekamy, aż ${who} wybierze swoją kwestię.`
+    }
     if (beat.speaker === 'Narrator') return 'Czekamy, aż Euklides przeczyta narrację.'
     return `Czekamy, aż ${castLine(beat.owner)} przeczyta swoją kwestię.`
   }
@@ -117,6 +232,7 @@ function freshQuiz(state: StoryState, chapter: RoundId, scene: number, phase: St
     chamberStep: 0,
     drums: [0, 0, 0],
     chamberOpen: false,
+    lineShown: false,
   }
 }
 
@@ -180,12 +296,26 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     const script = chapterScript(state.chapter)
     const list = state.lane === 'bridge' ? script.bridge : script.opening
     if (state.scene + 1 < list.length) {
-      return note({ ...state, scene: state.scene + 1 }, 'Następna kwestia.')
+      return note({ ...state, scene: state.scene + 1, lineShown: false }, 'Następna kwestia.')
     }
     if (state.lane === 'opening') {
-      return note({ ...state, phase: 'quiz', quizDone: {}, scene: 0 }, 'Quiz. Każdy rozwiązuje swoje pytania.')
+      return note({ ...state, phase: 'quiz', quizDone: {}, scene: 0, lineShown: false }, 'Quiz. Każdy rozwiązuje swoje pytania.')
     }
-    return note({ ...state, phase: 'relay', relayTurn: 0, relayGot: [null, null, null], scene: 0 }, 'Sztafeta: najpierw Iwo.')
+    return note({ ...state, phase: 'relay', relayTurn: 0, relayGot: [null, null, null], scene: 0, lineShown: false }, 'Sztafeta: najpierw Iwo.')
+  }
+  if (action.type === 'back') {
+    if (!canGoBack(state, cast)) return note(state, 'Tej kwestii nie cofa ta osoba.')
+    const undone = rewind(state)
+    if (!undone) return note(state, 'To pierwsza kwestia rozdziału.')
+    return note(undone, 'Wracamy o jedną kwestię.')
+  }
+  if (action.type === 'pick-line') {
+    const beat = currentBeat(state)
+    if (!beat?.distractors || !canAnswerLine(state, cast)) return note(state, waitingLabel(state))
+    if (action.text === beat.display) {
+      return note({ ...state, lineShown: true }, 'To jest ta kwestia. Przeczytaj ją na głos.')
+    }
+    return note(state, 'Spróbuj jeszcze raz. Wybierz zdanie, które pada w tej chwili opowieści.')
   }
   if (action.type === 'quiz') {
     if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')

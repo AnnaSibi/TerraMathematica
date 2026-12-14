@@ -11,7 +11,7 @@ import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { levelCaption } from '../story/narracja'
-import { canAdvanceBeat, currentBeat, waitingLabel, type StoryState } from '../story/play'
+import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, waitingLabel, type StoryState } from '../story/play'
 import { FormulaText } from './FormulaText'
 import { relayCode } from '../story/relayBook'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
@@ -466,10 +466,23 @@ function TablePanel() {
           </form>
         )}
         {!story.solo && !full && <p className="mt-3 text-sm">W pokoju jest {seatedCount(table.seats)} z 4. Kwestia jest na ekranie. Euklides może czytać dalej, gdy kogoś nie ma.</p>}
-        {story.phase === 'scene' && <NarrationLine story={story} mine={mine} onSay={() => storyAct({ type: 'next' })} />}
+        {story.phase === 'scene' && (
+          <NarrationLine
+            story={story}
+            mine={mine}
+            onSay={() => storyAct({ type: 'next' })}
+            onBack={() => storyAct({ type: 'back' })}
+            onPick={(text) => storyAct({ type: 'pick-line', text })}
+          />
+        )}
+        {(story.phase === 'quiz' || story.phase === 'relay') && mine && (
+          <Button className="mt-3" variant="outline" data-testid="terra-back" disabled={!canGoBack(story, mine)} onClick={() => storyAct({ type: 'back' })}>
+            Wstecz
+          </Button>
+        )}
         {story.phase === 'scene' && (
           <p className="mt-3 text-sm text-amber-100/80">
-            Kwestię czyta na głos osoba przy swoim imieniu. Pozostali widzą tekst na szaro. Euklides może pominąć kwestię, gdy kogoś nie ma.
+            Kwestię czyta na głos osoba przy swoim imieniu. Czasem najpierw wybiera ją spośród trzech zdań. Wstecz cofa jedną kwestię: naciska je właściciel tamtej kwestii albo Euklides. Na pierwszej kwestii rozdziału wstecz jest wyłączone.
           </p>
         )}
         {(full || story.solo) && story.phase === 'quiz' && quizCast && (
@@ -528,17 +541,24 @@ function NarrationLine({
   story,
   mine,
   onSay,
+  onBack,
+  onPick,
 }: {
   story: StoryState
   mine: CastId | null
   onSay: () => void
+  onBack: () => void
+  onPick: (text: string) => void
 }) {
   const beat = currentBeat(story)
   const book = chapterBook(story.chapter)
   if (!beat || !mine) return null
+  const pending = lineQuizPending(story)
   const owns = canAdvanceBeat(story, mine) && (story.solo || mine === beat.owner)
   const skip = canAdvanceBeat(story, mine) && mine === 'euklides' && mine !== beat.owner && !story.solo
-  const dim = !canAdvanceBeat(story, mine)
+  const choosing = pending && canAnswerLine(story, mine)
+  const dim = !canAdvanceBeat(story, mine) && !choosing
+  const back = canGoBack(story, mine)
   return (
     <div className={`mt-3 rounded-2xl border p-3 ${dim ? 'border-white/10 opacity-70' : 'border-amber-200/60'}`} data-testid="terra-beat">
       <p className="text-xs uppercase tracking-wide" style={{ color: SPEAKER_COLOR[beat.speaker] ?? '#f6edd8' }}>
@@ -550,21 +570,44 @@ function NarrationLine({
           {levelCaption(beat)}
         </p>
       )}
-      <FormulaText
-        display={beat.display}
-        className={`mt-2 max-h-[28vh] overflow-y-auto text-lg leading-relaxed ${dim ? 'text-amber-100/70' : 'text-white'}`}
-      />
-      {owns && (
-        <Button className="mt-3 h-12 px-5" data-testid="terra-next-scene" onClick={onSay}>
-          Powiedziane
-        </Button>
+      {choosing ? (
+        <div className="mt-2 space-y-2" data-testid="terra-line-quiz">
+          <p className="text-sm text-amber-100">Wybierz zdanie, które pada w tej chwili.</p>
+          {lineChoices(story).map((option, index) => (
+            <button
+              key={option}
+              type="button"
+              data-testid={`terra-line-option-${index}`}
+              className="block w-full rounded-xl border border-amber-200/40 px-3 py-2 text-left text-sm leading-snug text-white"
+              onClick={() => onPick(option)}
+            >
+              <FormulaText as="span" display={option} />
+            </button>
+          ))}
+        </div>
+      ) : pending ? (
+        <p className="mt-2 text-sm text-amber-100/80">{waitingLabel(story)}</p>
+      ) : (
+        <FormulaText
+          display={beat.display}
+          className={`mt-2 max-h-[28vh] overflow-y-auto text-lg leading-relaxed ${dim ? 'text-amber-100/70' : 'text-white'}`}
+        />
       )}
-      {skip && (
-        <Button className="mt-3" size="sm" variant="outline" data-testid="terra-skip-beat" onClick={onSay}>
-          Pomiń
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button variant="outline" data-testid="terra-back" disabled={!back} onClick={onBack}>
+          Wstecz
         </Button>
-      )}
-      {dim && <p className="mt-3 text-sm">{waitingLabel(story)}</p>}
+        {owns && (
+          <Button className="h-12 px-5" data-testid="terra-next-scene" onClick={onSay}>
+            Powiedziane
+          </Button>
+        )}
+        {skip && (
+          <Button size="sm" variant="outline" data-testid="terra-skip-beat" onClick={onSay}>
+            Pomiń
+          </Button>
+        )}
+      </div>
     </div>
   )
 }
