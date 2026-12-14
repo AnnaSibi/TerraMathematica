@@ -259,7 +259,10 @@ export const useTerra = create<TerraState>((set, get) => ({
     const table = get().table
     if (!table?.self) return
     const full = CAST_ORDER.every((cast) => table.seats[cast])
-    const reading = action.type === 'next' && table.story.phase === 'scene'
+    const reading =
+      action.type === 'back' ||
+      action.type === 'pick-line' ||
+      (action.type === 'next' && table.story.phase === 'scene')
     const ready = table.story.solo || full || reading
     if (!ready) {
       set({ table: { ...table, notice: 'Czekamy na cztery postacie: Iwo, Maria, Jan i Euklides.' } })

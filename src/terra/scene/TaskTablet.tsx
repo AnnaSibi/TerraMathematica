@@ -9,7 +9,8 @@ import type { GameState } from '../game'
 import { ROOM_ALPHABET } from '../roomCode'
 import { chapterBook, quizFor, type Choice } from '../story/book'
 import { beatShown, levelCaption } from '../story/narracja'
-import { canAdvanceBeat, currentBeat } from '../story/play'
+import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending } from '../story/play'
+import { shownLine } from '../story/wzory'
 import { CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { waitingLabel } from '../story/play'
 import { useTerra } from '../store'
@@ -143,8 +144,12 @@ function StoryPlates() {
       ? mine
       : null
   const beat = currentBeat(story)
+  const pending = lineQuizPending(story)
+  const options = beat && pending ? lineChoices(story) : []
   const text =
-    beat
+    beat && pending
+      ? `${beat.speaker} wybiera kwestię. ${options.map((option, index) => `${index + 1}. ${shownLine(option)}`).join(' ')}`
+      : beat
       ? `${levelCaption(beat) ? `${levelCaption(beat)}. ` : ''}${beat.speaker}. ${beatShown(beat)}`
       : story.phase === 'quiz' && quizCast && !story.quizDone[quizCast]
         ? `${quizCast}. ${quizFor(story.chapter, quizCast).map((item) => item.prompt).join(' ')}`
@@ -152,16 +157,30 @@ function StoryPlates() {
           ? book.relay[story.relayTurn]
           : waitingLabel(story)
   const say = beat != null && canAdvanceBeat(story, mine)
+  const back = canGoBack(story, mine)
   return (
     <group>
-      <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.045} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
-        {text.slice(0, 420)}
+      <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.04} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
+        {text.slice(0, 520)}
       </Text>
-      {say && (
+      {pending && canAnswerLine(story, mine) &&
+        options.map((option, index) => (
+          <PlateButton
+            key={option}
+            label={String(index + 1)}
+            width={0.4}
+            position={[-0.5 + index * 0.5, -0.35, 0]}
+            onPress={() => storyAct({ type: 'pick-line', text: option })}
+          />
+        ))}
+      {back && (
+        <PlateButton label="Wstecz" position={[-0.55, -0.7, 0]} width={0.9} onPress={() => storyAct({ type: 'back' })} />
+      )}
+      {say && beat && (
         <PlateButton
           label={mine === beat.owner || story.solo ? 'Powiedziane' : 'Pomiń'}
-          position={[0, -0.7, 0]}
-          width={1.4}
+          position={[0.55, -0.7, 0]}
+          width={1.05}
           onPress={() => storyAct({ type: 'next' })}
         />
       )}

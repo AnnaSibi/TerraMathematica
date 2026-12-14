@@ -32,7 +32,11 @@
         },
         {
           "speaker": "Euklides",
-          "text": "Nie są zwykłe. Cała droga od podnóża do bramy ma długość jednego odcinka. Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca."
+          "text": "Nie są zwykłe. Cała droga od podnóża do bramy ma długość jednego odcinka. Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca.",
+          "distractors": [
+            "To zwykła ścieżka przez malwy, bez schodów i bez żadnej bramy.",
+            "Schody stoją przy płocie z drewna i prowadzą w dół, do piwnicy."
+          ]
         },
         {
           "speaker": "Iwo",
@@ -44,7 +48,11 @@
         },
         {
           "speaker": "Iwo",
-          "text": "Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna trzydziesta druga!"
+          "text": "Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna trzydziesta druga!",
+          "distractors": [
+            "Drugi krok: odkładam kredę i zostawiam kafel cały, bez zamalowania.",
+            "Zamiast kafla biorę garść kamyków z grządki i liczę je na palcach."
+          ]
         },
         {
           "speaker": "Iwo",
@@ -72,7 +80,11 @@
         },
         {
           "speaker": "Maria",
-          "text": "Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz."
+          "text": "Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz.",
+          "distractors": [
+            "Ciąg to jedno imię wpisane raz, bez numerów i bez dalszych wyrazów.",
+            "Ciąg to rysunek bramy, a liczby zostawiamy na ścieżce."
+          ]
         },
         {
           "speaker": "Iwo",
@@ -90,7 +102,11 @@
         },
         {
           "speaker": "Jan",
-          "text": "Brama pyta o odległość, a potem o stopień. To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści."
+          "text": "Brama pyta o odległość, a potem o stopień. To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści.",
+          "distractors": [
+            "Brama pyta o imię, a potem o kolor szaty. Z granicą nie ma to związku.",
+            "Brama milczy. Stoimy przy płocie i czekamy, aż ktoś otworzy furtkę."
+          ]
         },
         {
           "speaker": "Maria",
@@ -162,7 +178,11 @@
         },
         {
           "speaker": "Iwo",
-          "text": "Trzy, siedem, jedenaście, piętnaście, dziewiętnaście. Za każdym razem dodaję cztery!"
+          "text": "Trzy, siedem, jedenaście, piętnaście, dziewiętnaście. Za każdym razem dodaję cztery!",
+          "distractors": [
+            "Trzy, sześć, dwanaście. To kamienie z prawej ścieżki, nie z lewej drabiny.",
+            "Na stopniach leżą świece, nie kamyki, i gasną jedna po drugiej."
+          ]
         },
         {
           "speaker": "Maria",
@@ -196,7 +216,11 @@
         {
           "speaker": "Maria",
           "text": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem.",
-          "display": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem."
+          "display": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem.",
+          "distractors": [
+            "Każdy wyraz powstaje przez dorysowanie kamyka innego koloru. Nie ma tu jednej liczby, która je łączy.",
+            "Wyrazy bierzemy z kapelusza. Następny stopień nie zależy od poprzedniego."
+          ]
         },
         {
           "speaker": "Maria",
@@ -235,7 +259,11 @@
         },
         {
           "speaker": "Jan",
-          "text": "Ciąg rosnący i ograniczony z góry ma granicę. Podobnie ciąg malejący i ograniczony z dołu."
+          "text": "Ciąg rosnący i ograniczony z góry ma granicę. Podobnie ciąg malejący i ograniczony z dołu.",
+          "distractors": [
+            "Granicę ma tylko lewa drabina. Prawa ścieżka milczy i nie mówi nic o końcu.",
+            "Ciąg, który skacze w górę i w dół, zostaje na zawsze na pierwszym kamyku."
+          ]
         },
         {
           "speaker": "Narrator",
@@ -271,7 +299,11 @@
         },
         {
           "speaker": "Euklides",
-          "text": "Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku."
+          "text": "Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku.",
+          "distractors": [
+            "Kupiec zabiera monetę ze stolika i oddaje ją dopiero po stu latach, bez dokładania.",
+            "Zamiast monety na stoliku leży kafel z ogrodu i kawałek kredy."
+          ]
         },
         {
           "speaker": "Maria",
@@ -293,11 +325,19 @@
         },
         {
           "speaker": "Maria",
-          "text": "I wygląda na to, że nigdy nie przekroczy trzech"
+          "text": "I wygląda na to, że nigdy nie przekroczy trzech",
+          "distractors": [
+            "Tabela od razu spada do zera i złota moneta znika ze stolika.",
+            "Liczby na tabliczce są imionami kupców, a nie wynikami rachunku."
+          ]
         },
         {
           "speaker": "Jan",
-          "text": "Można pokazać, że jest rosnący i ograniczony z góry przez 3."
+          "text": "Można pokazać, że jest rosnący i ograniczony z góry przez 3.",
+          "distractors": [
+            "Ciąg na tablicy maleje, a moneta robi się coraz lżejsza i znika.",
+            "Kupiec dopisuje imiona gości, a nie liczby, więc o końcu drogi nie ma mowy."
+          ]
         },
         {
           "speaker": "Euklides",
@@ -321,7 +361,11 @@
         {
           "speaker": "Iwo",
           "text": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞ ∞ = 1? Nie wolno?",
-          "display": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞ = 1}}? Nie wolno?"
+          "display": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞ = 1}}? Nie wolno?",
+          "distractors": [
+            "Euklidesie, czy mogę zamienić monetę na kamyki i przestać liczyć?",
+            "Napiszmy na tablicy tylko imię bramy. Reszta sama się ułoży."
+          ]
         },
         {
           "speaker": "Euklides",
@@ -410,7 +454,11 @@
         },
         {
           "speaker": "Iwo",
-          "text": "Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!"
+          "text": "Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!",
+          "distractors": [
+            "Mgła zasłania cały most i nie widać ani jednej deski.",
+            "Idę tylko od brzegu i zawracam, zanim dojdę do środka."
+          ]
         },
         {
           "speaker": "Iwo",
@@ -419,7 +467,11 @@
         {
           "speaker": "Maria",
           "text": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
-          "display": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w samym punkcie."
+          "display": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w samym punkcie.",
+          "distractors": [
+            "Granica funkcji to kolor mgły nad strumieniem, a deski nie mają tu znaczenia.",
+            "Patrzymy tylko na deskę na brzegu i nie obchodzimy mostu z żadnej strony."
+          ]
         },
         {
           "speaker": "Euklides",
@@ -441,7 +493,11 @@
         {
           "speaker": "Jan",
           "text": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 .",
-          "display": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu {{0/0}}."
+          "display": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu {{0/0}}.",
+          "distractors": [
+            "Do drugiej granicy potrzebujemy kolejnej deski. Pochodna to po prostu dłuższy most.",
+            "Pochodna to liczba desek, które Iwo już przeszedł, liczona od brzegu strumienia."
+          ]
         },
         {
           "speaker": "Iwo",
@@ -502,11 +558,19 @@
         },
         {
           "speaker": "Euklides",
-          "text": "Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę."
+          "text": "Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę.",
+          "distractors": [
+            "Wysoka świeca stoi w ogrodzie przy malwach i wcale się nie pali.",
+            "Na postumencie jest tylko jedna świeca, a druga została na dole schodów."
+          ]
         },
         {
           "speaker": "Iwo",
-          "text": "Po minucie wysoka ma trzy centymetry, a niska jeden. Trzy do jednego. A na początku sześć do dwóch, to też trzy do jednego!"
+          "text": "Po minucie wysoka ma trzy centymetry, a niska jeden. Trzy do jednego. A na początku sześć do dwóch, to też trzy do jednego!",
+          "distractors": [
+            "Po minucie obie świece są już zgaszone i nie mam czego porównywać.",
+            "Płomienie gasną od razu, zanim zdążę spojrzeć na świece."
+          ]
         },
         {
           "speaker": "Euklides",
@@ -530,7 +594,11 @@
         },
         {
           "speaker": "Jan",
-          "text": "że tu liczy się iloraz pochodnych, nie pochodna ilorazu."
+          "text": "że tu liczy się iloraz pochodnych, nie pochodna ilorazu.",
+          "distractors": [
+            "Liczy się kolor kredy, a nie to, co Jan napisał na stopniu.",
+            "Reguła każe dodać obie funkcje do siebie i odłożyć kredę."
+          ]
         },
         {
           "speaker": "Maria",
@@ -602,7 +670,11 @@
         },
         {
           "speaker": "Euklides",
-          "text": "Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes."
+          "text": "Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes.",
+          "distractors": [
+            "Regułę wymyślił Iwo wczoraj, na kamiennym mostku przed bramą.",
+            "Nazwisko na okładce to Euklides, a książka leży w trawie od rana."
+          ]
         },
         {
           "speaker": "Narrator",

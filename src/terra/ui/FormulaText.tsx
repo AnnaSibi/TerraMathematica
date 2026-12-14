@@ -77,13 +77,16 @@ function Formula({ src }: { src: string }) {
 export function FormulaText({
   display,
   className,
+  as = 'p',
 }: {
   display: string
   className?: string
+  as?: 'p' | 'span'
 }) {
   const parts = display.split(/(\{\{[\s\S]*?\}\})/g)
+  const Tag = as
   return (
-    <p className={className}>
+    <Tag className={className}>
       {parts.map((part, index) =>
         part.startsWith('{{') && part.endsWith('}}') ? (
           <Formula key={index} src={part.slice(2, -2)} />
@@ -91,6 +94,6 @@ export function FormulaText({
           <span key={index}>{part}</span>
         ),
       )}
-    </p>
+    </Tag>
   )
 }
