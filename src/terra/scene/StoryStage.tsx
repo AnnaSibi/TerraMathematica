@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Text } from '@react-three/drei'
+import { Billboard, Sky, Text } from '@react-three/drei'
 import { FONT } from '../../lab/font'
 import {
   arithTerm,
@@ -23,9 +23,11 @@ import { TaskTablet } from './TaskTablet'
 
 function Label({ position, children }: { position: [number, number, number]; children: string }) {
   return (
-    <Text position={position} font={FONT} fontSize={0.08} color="#1c140c" anchorX="center" maxWidth={2.2}>
-      {children}
-    </Text>
+    <Billboard position={position}>
+      <Text font={FONT} fontSize={0.08} color="#1c140c" anchorX="center" maxWidth={2.2}>
+        {children}
+      </Text>
+    </Billboard>
   )
 }
 
@@ -217,6 +219,7 @@ export function StoryStage({
   const minute = story.interact['ch5-t'] ?? 0
   return (
     <group>
+      <Sky sunPosition={[28, 16, 12]} turbidity={4.5} rayleigh={1.15} />
       <hemisphereLight args={['#fff6df', '#6ea15a', 0.8]} />
       <directionalLight position={[8, 14, 6]} intensity={1.2} />
       <Ground />

@@ -13,13 +13,15 @@ export function FollowCam({ pose, eyes }: { pose: Pose; eyes: boolean }) {
   const last = useRef(0)
   const session = useXR((state) => state.session)
   useFrame(({ camera }) => {
-    const lookY = eyes ? 1.45 : 1.25
+    const aheadX = pose.x + Math.sin(pose.yaw)
+    const aheadZ = pose.z + Math.cos(pose.yaw)
     if (eyes) {
-      camera.position.set(pose.x, 1.55, pose.z)
+      camera.position.set(pose.x + Math.sin(pose.yaw) * 0.35, 1.45, pose.z + Math.cos(pose.yaw) * 0.35)
+      camera.lookAt(aheadX, 1.4, aheadZ)
     } else {
       camera.position.set(pose.x - Math.sin(pose.yaw) * 2.4, 1.7, pose.z - Math.cos(pose.yaw) * 2.4)
+      camera.lookAt(aheadX, 1.2, aheadZ)
     }
-    camera.lookAt(pose.x, lookY, pose.z)
     if (!session) return
     const now = performance.now()
     if (now - last.current < STEP_GAP) return
