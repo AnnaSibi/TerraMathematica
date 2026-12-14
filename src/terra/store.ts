@@ -36,6 +36,7 @@ type TerraState = {
   joinDraft: string
   link: LinkStatus
   sound: boolean
+  eyes: boolean
   chamber: ChamberState
   drumFocus: DrumIndex
   table: TableState | null
@@ -51,6 +52,7 @@ type TerraState = {
   act: (id: string) => void
   setView: (view: ViewId | null) => void
   setSound: (sound: boolean) => void
+  setEyes: (eyes: boolean) => void
   setDraft: (value: string) => void
   appendDraft: (char: string) => void
   backspaceDraft: () => void
@@ -85,6 +87,7 @@ export const useTerra = create<TerraState>((set, get) => ({
   joinDraft: '',
   link: IDLE_LINK,
   sound: true,
+  eyes: false,
   chamber: INITIAL_CHAMBER,
   drumFocus: 0,
   table: null,
@@ -150,6 +153,7 @@ export const useTerra = create<TerraState>((set, get) => ({
 
   setView: (viewLock) => set({ viewLock }),
   setSound: (sound) => set({ sound }),
+  setEyes: (eyes) => set({ eyes }),
   setDraft: (value) => set({ joinDraft: normalizeRoomCode(value) }),
   appendDraft: (char) => set({ joinDraft: normalizeRoomCode(get().joinDraft + char) }),
   backspaceDraft: () => set({ joinDraft: get().joinDraft.slice(0, -1) }),
@@ -262,6 +266,11 @@ export const useTerra = create<TerraState>((set, get) => ({
     const reading =
       action.type === 'back' ||
       action.type === 'pick-line' ||
+      action.type === 'goto-chapter' ||
+      action.type === 'set-interact' ||
+      action.type === 'solve-interact' ||
+      action.type === 'move' ||
+      action.type === 'station' ||
       (action.type === 'next' && table.story.phase === 'scene')
     const ready = table.story.solo || full || reading
     if (!ready) {

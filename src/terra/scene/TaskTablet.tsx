@@ -9,7 +9,9 @@ import type { GameState } from '../game'
 import { ROOM_ALPHABET } from '../roomCode'
 import { chapterBook, quizFor, type Choice } from '../story/book'
 import { beatShown, levelCaption } from '../story/narracja'
-import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending } from '../story/play'
+import { interactsFor } from '../story/interact'
+import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, teamScore } from '../story/play'
+import type { RoundId } from '../story/relayBook'
 import { shownLine } from '../story/wzory'
 import { CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { waitingLabel } from '../story/play'
@@ -160,9 +162,32 @@ function StoryPlates() {
   const back = canGoBack(story, mine)
   return (
     <group>
+      <Text position={[0, 1.18, 0.04]} font={FONT} fontSize={0.032} color="#1c140c" anchorX="center">
+        {`Razem ${teamScore(story)} · dodatkowo ${story.bonus.iwo + story.bonus.maria + story.bonus.jan + story.bonus.euklides}`}
+      </Text>
       <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.04} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
         {text.slice(0, 520)}
       </Text>
+      {([1, 2, 3, 4, 5] as const).map((id, index) => (
+        <PlateButton
+          key={id}
+          label={String(id)}
+          width={0.28}
+          position={[-0.7 + index * 0.35, -1.05, 0]}
+          onPress={() => storyAct({ type: 'goto-chapter', chapter: id satisfies RoundId })}
+        />
+      ))}
+      {interactsFor(story.chapter, story.scene)[0] && (
+        <PlateButton
+          label="Sprawdź"
+          width={0.7}
+          position={[1.05, -0.35, 0]}
+          onPress={() => {
+            const spec = interactsFor(story.chapter, story.scene)[0]
+            if (spec) storyAct({ type: 'solve-interact', id: spec.id })
+          }}
+        />
+      )}
       {pending && canAnswerLine(story, mine) &&
         options.map((option, index) => (
           <PlateButton

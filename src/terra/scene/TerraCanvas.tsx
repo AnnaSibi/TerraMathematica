@@ -10,6 +10,8 @@ import { autoView, VIEWS, type ViewId } from '../views'
 import { terraXr } from '../xr'
 import { ChamberRoom } from './ChamberRoom'
 import { Garden } from './Garden'
+import { FollowCam } from './Follow'
+import { StoryStage } from './StoryStage'
 
 type OrbitHandle = {
   target: { set: (x: number, y: number, z: number) => void }
@@ -82,6 +84,10 @@ export function TerraCanvas() {
   const drumFocus = useTerra((s) => s.drumFocus)
   const viewLock = useTerra((s) => s.viewLock)
   const act = useTerra((s) => s.act)
+  const storyAct = useTerra((s) => s.storyAct)
+  const table = useTerra((s) => s.table)
+  const eyes = useTerra((s) => s.eyes)
+  const follow = table?.self && chamber.id == null ? table.story.places[table.self] : null
   const view = chamber.id != null ? 'komnata' : (viewLock ?? autoView(game))
   return (
     <Canvas
@@ -94,17 +100,25 @@ export function TerraCanvas() {
       }}
     >
       <XR store={terraXr}>
-        {chamber.id == null ? (
-          <Garden game={game} onAct={act} drumFocus={drumFocus} />
+        {chamber.id != null ? null : table ? (
+          <StoryStage
+            story={table.story}
+            game={game}
+            self={table.self}
+            onInteract={(id, value) => storyAct({ type: 'set-interact', id, value })}
+          />
         ) : (
+          <Garden game={game} onAct={act} drumFocus={drumFocus} />
+        )}
+        {chamber.id != null ? (
           <>
             <color attach="background" args={['#101820']} />
             <ChamberRoom chamber={chamber} />
           </>
-        )}
-        <DeskOrbit />
+        ) : null}
+        {follow ? null : <DeskOrbit />}
         <ChamberWheel />
-        <CameraRig view={view} />
+        {follow ? <FollowCam pose={follow} eyes={eyes} /> : <CameraRig view={view} />}
       </XR>
     </Canvas>
   )

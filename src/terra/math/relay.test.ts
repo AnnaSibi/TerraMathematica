@@ -45,8 +45,8 @@ describe('kod sztafety, runda I', () => {
     expect(isSmallestHarmonicN(2, rat(2, 5))).toBe(false)
   })
 
-  it('rozdziały 2–5 nie mają jeszcze kodu', () => {
-    expect(TERRA_CHAPTERS.map((c) => c.available)).toEqual([true, false, false, false, false])
+  it('stary moduł sztafety zna kod tylko rundy I', () => {
+    expect(TERRA_CHAPTERS.every((chapter) => chapter.available)).toBe(true)
     expect(relayCodeForChapter(1)).toEqual([4, 10, 101])
     expect(relayCodeForChapter(2)).toBeNull()
     expect(relayCodeForChapter(5)).toBeNull()

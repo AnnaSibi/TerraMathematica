@@ -30,8 +30,8 @@ describe('kwestie rozdziału 1', () => {
     expect(all.includes('Sibilska-Mroziewicz')).toBe(false)
   })
 
-  it('zostawia grywalny tylko rozdział 1, Schody połówkowe', () => {
+  it('otwiera pięć rozdziałów opowieści', () => {
     expect(TERRA_CHAPTER1).toBe('Schody połówkowe')
-    expect(TERRA_CHAPTERS.map((chapter) => chapter.available)).toEqual([true, false, false, false, false])
+    expect(TERRA_CHAPTERS.map((chapter) => chapter.available)).toEqual([true, true, true, true, true])
   })
 })
