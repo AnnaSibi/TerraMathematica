@@ -56,7 +56,7 @@ function PlateButton({
 export function TaskTablet({ game }: { game: GameState }) {
   const inXR = useXR((state) => state.session != null)
   const act = useTerra((s) => s.act)
-  const startSolo = useTerra((s) => s.startSolo)
+  const beginReading = useTerra((s) => s.beginReading)
   const join = useTerra((s) => s.join)
   const appendDraft = useTerra((s) => s.appendDraft)
   const backspaceDraft = useTerra((s) => s.backspaceDraft)
@@ -75,7 +75,7 @@ export function TaskTablet({ game }: { game: GameState }) {
         <boxGeometry args={[2.35, game.phase === 'lobby' ? 2.5 : 2.15, 0.06]} />
         <meshStandardMaterial color="#e7d7b8" roughness={0.85} />
       </mesh>
-      {table && (full || table.story.solo) && table.story.phase !== 'chamber' ? (
+      {table && (full || table.story.solo || table.story.phase === 'scene') && table.story.phase !== 'chamber' ? (
         <StoryPlates />
       ) : game.phase === 'lobby' ? (
         <group>
@@ -90,7 +90,7 @@ export function TaskTablet({ game }: { game: GameState }) {
           ))}
           <PlateButton label="Załóż czwórkę" position={[-0.55, 0.95, 0]} onPress={openTable} />
           <PlateButton label="Dołącz czwórkę" position={[0.55, 0.95, 0]} onPress={joinTable} />
-          <PlateButton label={roomCode ? `Kod ${roomCode}` : 'Gram sam'} position={[0, 0.74, 0]} width={1.6} onPress={startSolo} />
+          <PlateButton label={roomCode ? `Kod ${roomCode}` : 'Zacznij opowieść'} position={[0, 0.74, 0]} width={1.6} onPress={() => beginReading()} />
           <PlateButton label={`Stary pokój ${draft || '----'}`} position={[0, 0.52, 0]} width={1.6} onPress={join} />
           <PlateButton label="Cofnij znak" position={[0, 0.32, 0]} onPress={backspaceDraft} width={1.4} />
           {ROOM_ALPHABET.split('').map((char, index) => {
