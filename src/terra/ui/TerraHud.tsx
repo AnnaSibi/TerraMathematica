@@ -10,7 +10,9 @@ import { detailText, objectiveText, phaseTitle } from '../game'
 import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
-import { waitingLabel, type StoryState } from '../story/play'
+import { levelCaption } from '../story/narracja'
+import { canAdvanceBeat, currentBeat, waitingLabel, type StoryState } from '../story/play'
+import { FormulaText } from './FormulaText'
 import { relayCode } from '../story/relayBook'
 import { lineAt, SPEAKER_LABEL } from '../narration/lines'
 import { playLine } from '../narration/play'
@@ -52,6 +54,7 @@ export function TerraHud() {
   const pickCast = useTerra((s) => s.pickCast)
   const openTable = useTerra((s) => s.openTable)
   const joinTable = useTerra((s) => s.joinTable)
+  const openSolo = useTerra((s) => s.openSolo)
   const host = useTerra((s) => s.host)
   const join = useTerra((s) => s.join)
   const pick = useTerra((s) => s.pick)
@@ -246,7 +249,9 @@ export function TerraHud() {
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-sm text-amber-100">Czwórka: wybierz postać, załóż pokój albo wpisz kod i dołącz.</p>
+            <p className="mt-4 text-sm text-amber-100">
+              Czwórka czyta opowieść na głos: każdy swoją kwestię, potem swój quiz i swoją kartę sztafety. Euklides prowadzi narrację i może pominąć kwestię, gdy kogoś nie ma. „Czytam sam” pozwala jednej osobie przejść wszystkie kwestie.
+            </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {CAST_ORDER.map((cast) => (
                 <Button
@@ -266,6 +271,9 @@ export function TerraHud() {
               </Button>
               <Button variant="outline" data-testid="terra-join-table" onClick={() => joinTable()} disabled={!chosen}>
                 Dołącz do czwórki
+              </Button>
+              <Button variant="outline" data-testid="terra-solo-story" onClick={() => openSolo()}>
+                Czytam sam
               </Button>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -392,6 +400,13 @@ function TablePanel() {
   const full = seatedCount(table.seats) === 4
   const book = chapterBook(story.chapter)
   const mine = table.self
+  const solvers = ['iwo', 'maria', 'jan'] as const
+  const quizCast = story.solo
+    ? solvers.find((cast) => !story.quizDone[cast]) ?? null
+    : mine && mine !== 'euklides' && !story.quizDone[mine]
+      ? mine
+      : null
+  const relayCast = solvers[story.relayTurn]
   return (
     <div className="pointer-events-none mt-auto p-3">
       <section className="pointer-events-auto max-h-[58vh] overflow-y-auto rounded-3xl border border-amber-200/30 bg-[#120e08]/92 p-4 text-amber-50">
@@ -400,15 +415,21 @@ function TablePanel() {
           {roomCode ? `Kod pokoju ${roomCode}. ` : ''}
           {table.notice}
         </p>
-        <ul className="mt-2 space-y-1 text-sm" data-testid="terra-roster">
-          {CAST_ORDER.map((cast) => (
-            <li key={cast}>
-              {castLine(cast)} — {table.seats[cast] ? 'w pokoju' : 'wolne'}
-              {mine === cast ? ' · to Ty' : ''}
-            </li>
-          ))}
-        </ul>
-        {!roomCode && (
+        {story.solo ? (
+          <p className="mt-2 text-sm" data-testid="terra-roster">
+            Czytasz sam{mine ? ` jako ${CAST_LABEL[mine].name}` : ''}. Przechodzisz wszystkie kwestie.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-1 text-sm" data-testid="terra-roster">
+            {CAST_ORDER.map((cast) => (
+              <li key={cast}>
+                {castLine(cast)} — {table.seats[cast] ? 'w pokoju' : 'wolne'}
+                {mine === cast ? ' · to Ty' : ''}
+              </li>
+            ))}
+          </ul>
+        )}
+        {!roomCode && !story.solo && (
           <div className="mt-3 flex flex-wrap gap-2">
             {CAST_ORDER.map((cast) => (
               <Button
@@ -446,27 +467,20 @@ function TablePanel() {
             </Button>
           </form>
         )}
-        {!full && <p className="mt-3 text-sm">Czekamy, aż Iwo, Maria, Jan i Euklides zajmą miejsca. Jest {seatedCount(table.seats)} z 4.</p>}
-        {full && story.phase === 'scene' && (
-          <div className="mt-3">
-            <p className="text-xs uppercase tracking-wide text-amber-200">Rozdział {story.chapter}. {book.title}</p>
-            <p className="mt-2 text-sm leading-relaxed">{book.scenes[story.scene]}</p>
-            {mine === 'euklides' ? (
-              <Button className="mt-3" size="sm" data-testid="terra-next-scene" onClick={() => storyAct({ type: 'next' })}>
-                Dalej
-              </Button>
-            ) : (
-              <p className="mt-3 text-sm">{waitingLabel(story)}</p>
-            )}
-          </div>
+        {!story.solo && !full && <p className="mt-3 text-sm">Czekamy, aż Iwo, Maria, Jan i Euklides zajmą miejsca. Jest {seatedCount(table.seats)} z 4.</p>}
+        {(full || story.solo) && story.phase === 'scene' && <NarrationLine story={story} mine={mine} onSay={() => storyAct({ type: 'next' })} />}
+        {(full || story.solo) && story.phase === 'scene' && (
+          <p className="mt-3 text-sm text-amber-100/80">
+            Kwestię czyta na głos osoba przy swoim imieniu. Pozostali widzą tekst na szaro. Euklides może pominąć kwestię, gdy kogoś nie ma.
+          </p>
         )}
-        {full && story.phase === 'quiz' && mine && mine !== 'euklides' && !story.quizDone[mine] && (
-          <QuizForm cast={mine} chapter={story.chapter} onSubmit={(picks) => storyAct({ type: 'quiz', picks })} />
+        {(full || story.solo) && story.phase === 'quiz' && quizCast && (
+          <QuizForm key={quizCast} cast={quizCast} chapter={story.chapter} onSubmit={(picks) => storyAct({ type: 'quiz', picks })} />
         )}
-        {full && story.phase === 'quiz' && (mine === 'euklides' || (mine && story.quizDone[mine])) && (
+        {(full || story.solo) && story.phase === 'quiz' && !quizCast && (
           <p className="mt-3 text-sm">{waitingLabel(story)}</p>
         )}
-        {full && story.phase === 'relay' && mine === ['iwo', 'maria', 'jan'][story.relayTurn] && (
+        {(full || story.solo) && story.phase === 'relay' && (story.solo || mine === relayCast) && (
           <form
             className="mt-3 flex flex-wrap items-center gap-2"
             onSubmit={(event) => {
@@ -474,7 +488,7 @@ function TablePanel() {
               storyAct({ type: 'relay', value: Number(relayDraft) })
             }}
           >
-            <p className="w-full text-sm leading-relaxed">{book.relay[story.relayTurn]}</p>
+            <p className="w-full text-sm leading-relaxed">{relayCast === 'iwo' || relayCast === 'maria' || relayCast === 'jan' ? `${CAST_LABEL[relayCast].name}. ` : ''}{book.relay[story.relayTurn]}</p>
             <input
               value={relayDraft}
               onChange={(event) => setRelayDraft(event.target.value.replace(/\D/g, '').slice(0, 4))}
@@ -488,18 +502,71 @@ function TablePanel() {
             </Button>
           </form>
         )}
-        {full && story.phase === 'relay' && mine !== ['iwo', 'maria', 'jan'][story.relayTurn] && (
+        {(full || story.solo) && story.phase === 'relay' && !story.solo && mine !== relayCast && (
           <p className="mt-3 text-sm">{waitingLabel(story)}</p>
         )}
-        {full && story.phase === 'chamber' && (
+        {(full || story.solo) && story.phase === 'chamber' && (
           <p className="mt-3 text-sm">
             {chamberInfo(book.chambers[story.chamberStep]).name}. {waitingLabel(story)}
           </p>
         )}
-        {full && story.phase === 'finale' && <p className="mt-3 text-sm leading-relaxed">{FINALE}</p>}
+        {(full || story.solo) && story.phase === 'finale' && <p className="mt-3 text-sm leading-relaxed">{FINALE}</p>}
         {story.note && <p className="mt-2 text-sm text-white">{story.note}</p>}
-        {mine === 'euklides' && <GuideList story={story} />}
+        {(mine === 'euklides' || story.solo) && <GuideList story={story} />}
       </section>
+    </div>
+  )
+}
+
+const SPEAKER_COLOR: Record<string, string> = {
+  Narrator: '#f6edd8',
+  Euklides: '#f0d78c',
+  Iwo: '#f0a0c0',
+  Maria: '#8fd4ff',
+  Jan: '#e7b84a',
+}
+
+function NarrationLine({
+  story,
+  mine,
+  onSay,
+}: {
+  story: StoryState
+  mine: CastId | null
+  onSay: () => void
+}) {
+  const beat = currentBeat(story)
+  const book = chapterBook(story.chapter)
+  if (!beat || !mine) return null
+  const owns = canAdvanceBeat(story, mine) && (story.solo || mine === beat.owner)
+  const skip = canAdvanceBeat(story, mine) && mine === 'euklides' && mine !== beat.owner && !story.solo
+  const dim = !canAdvanceBeat(story, mine)
+  return (
+    <div className={`mt-3 rounded-2xl border p-3 ${dim ? 'border-white/10 opacity-70' : 'border-amber-200/60'}`} data-testid="terra-beat">
+      <p className="text-xs uppercase tracking-wide" style={{ color: SPEAKER_COLOR[beat.speaker] ?? '#f6edd8' }}>
+        Rozdział {story.chapter}. {book.title} · {beat.speaker}
+        {beat.speaker === 'Narrator' ? ' · czyta Euklides' : ''}
+      </p>
+      {beat.levels.length > 0 && (
+        <p className="mt-1 text-xs text-amber-100" data-testid="terra-level">
+          {levelCaption(beat)}
+        </p>
+      )}
+      <FormulaText
+        display={beat.display}
+        className={`mt-2 max-h-[28vh] overflow-y-auto text-lg leading-relaxed ${dim ? 'text-amber-100/70' : 'text-white'}`}
+      />
+      {owns && (
+        <Button className="mt-3 h-12 px-5" data-testid="terra-next-scene" onClick={onSay}>
+          Powiedziane
+        </Button>
+      )}
+      {skip && (
+        <Button className="mt-3" size="sm" variant="outline" data-testid="terra-skip-beat" onClick={onSay}>
+          Pomiń
+        </Button>
+      )}
+      {dim && <p className="mt-3 text-sm">{waitingLabel(story)}</p>}
     </div>
   )
 }
@@ -524,6 +591,7 @@ function QuizForm({
         if (first && second) onSubmit([first, second])
       }}
     >
+      <p className="text-xs uppercase tracking-wide text-amber-200">{castLine(cast)}</p>
       {items.map((item, index) => (
         <fieldset key={item.prompt} className="space-y-1">
           <legend className="text-sm">{item.prompt}</legend>

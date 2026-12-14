@@ -8,6 +8,8 @@ import { FONT } from '../../lab/font'
 import type { GameState } from '../game'
 import { ROOM_ALPHABET } from '../roomCode'
 import { chapterBook, quizFor, type Choice } from '../story/book'
+import { beatShown, levelCaption } from '../story/narracja'
+import { canAdvanceBeat, currentBeat } from '../story/play'
 import { CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { waitingLabel } from '../story/play'
 import { useTerra } from '../store'
@@ -73,7 +75,7 @@ export function TaskTablet({ game }: { game: GameState }) {
         <boxGeometry args={[2.35, game.phase === 'lobby' ? 2.5 : 2.15, 0.06]} />
         <meshStandardMaterial color="#e7d7b8" roughness={0.85} />
       </mesh>
-      {full && table && table.story.phase !== 'chamber' ? (
+      {table && (full || table.story.solo) && table.story.phase !== 'chamber' ? (
         <StoryPlates />
       ) : game.phase === 'lobby' ? (
         <group>
@@ -135,23 +137,35 @@ function StoryPlates() {
   const book = chapterBook(story.chapter)
   const mine = table.self
   const turn = (['iwo', 'maria', 'jan'] as const)[story.relayTurn]
+  const quizCast = story.solo
+    ? (['iwo', 'maria', 'jan'] as const).find((cast) => !story.quizDone[cast]) ?? null
+    : mine !== 'euklides'
+      ? mine
+      : null
+  const beat = currentBeat(story)
   const text =
-    story.phase === 'scene'
-      ? book.scenes[story.scene]
-      : story.phase === 'quiz' && mine !== 'euklides'
-        ? quizFor(story.chapter, mine).map((item) => item.prompt).join(' ')
+    beat
+      ? `${levelCaption(beat) ? `${levelCaption(beat)}. ` : ''}${beat.speaker}. ${beatShown(beat)}`
+      : story.phase === 'quiz' && quizCast && !story.quizDone[quizCast]
+        ? `${quizCast}. ${quizFor(story.chapter, quizCast).map((item) => item.prompt).join(' ')}`
         : story.phase === 'relay'
           ? book.relay[story.relayTurn]
           : waitingLabel(story)
+  const say = beat != null && canAdvanceBeat(story, mine)
   return (
     <group>
-      <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.04} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
-        {`${waitingLabel(story)} ${text}`.slice(0, 320)}
+      <Text position={[0, 0.95, 0.04]} font={FONT} fontSize={0.045} maxWidth={2.1} color="#1c140c" anchorX="center" anchorY="top">
+        {text.slice(0, 420)}
       </Text>
-      {story.phase === 'scene' && mine === 'euklides' && (
-        <PlateButton label="Dalej" position={[0, -0.7, 0]} onPress={() => storyAct({ type: 'next' })} />
+      {say && (
+        <PlateButton
+          label={mine === beat.owner || story.solo ? 'Powiedziane' : 'Pomiń'}
+          position={[0, -0.7, 0]}
+          width={1.4}
+          onPress={() => storyAct({ type: 'next' })}
+        />
       )}
-      {story.phase === 'quiz' && mine !== 'euklides' && !story.quizDone[mine] && (
+      {story.phase === 'quiz' && quizCast && !story.quizDone[quizCast] && (
         <group>
           {([0, 1] as const).map((index) =>
             (['A', 'B', 'C'] as const).map((letter, column) => (
@@ -178,7 +192,7 @@ function StoryPlates() {
           />
         </group>
       )}
-      {story.phase === 'relay' && mine === turn && (
+      {story.phase === 'relay' && (story.solo || mine === turn) && (
         <group>
           <PlateButton label={String(value)} position={[-0.7, -0.45, 0]} width={0.6} onPress={() => setValue(0)} />
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit, index) => (

@@ -4,6 +4,7 @@
 import { chamberCode, type ChamberId } from '../math/chambers'
 import { chapterBook, quizFor, type Choice } from './book'
 import { CAST_LABEL, castLine, type CastId, type SolverId } from './cast'
+import { chapterScript, type NarrBeat } from './narracja'
 import { relayStepValue, type RoundId } from './relayBook'
 
 export type StoryPhase = 'scene' | 'quiz' | 'relay' | 'chamber' | 'finale'
@@ -19,7 +20,10 @@ export type GuideNote = {
 export type StoryState = {
   chapter: RoundId
   phase: StoryPhase
+  /** opening: przed quizem, bridge: między quizem a sztafetą. */
+  lane: 'opening' | 'bridge'
   scene: number
+  solo: boolean
   quizDone: Partial<Record<SolverId, true>>
   relayTurn: 0 | 1 | 2
   relayGot: [number | null, number | null, number | null]
@@ -40,11 +44,13 @@ export type StoryAction =
 
 const SOLVERS: readonly SolverId[] = ['iwo', 'maria', 'jan']
 
-export function initialStory(): StoryState {
+export function initialStory(solo = false): StoryState {
   return {
     chapter: 1,
     phase: 'scene',
+    lane: 'opening',
     scene: 0,
+    solo,
     quizDone: {},
     relayTurn: 0,
     relayGot: [null, null, null],
@@ -62,8 +68,28 @@ export function currentChamber(state: StoryState): ChamberId | null {
   return chapterBook(state.chapter).chambers[state.chamberStep] ?? null
 }
 
+export function currentBeat(state: StoryState): NarrBeat | null {
+  if (state.phase !== 'scene') return null
+  const script = chapterScript(state.chapter)
+  const list = state.lane === 'bridge' ? script.bridge : script.opening
+  return list[state.scene] ?? null
+}
+
+export function canAdvanceBeat(state: StoryState, cast: CastId): boolean {
+  const beat = currentBeat(state)
+  if (!beat) return false
+  if (state.solo) return true
+  if (cast === 'euklides') return true
+  return cast === beat.owner
+}
+
 export function waitingLabel(state: StoryState): string {
-  if (state.phase === 'scene') return 'Czekamy na Euklidesa. On prowadzi czytanie.'
+  if (state.phase === 'scene') {
+    const beat = currentBeat(state)
+    if (!beat) return 'Czekamy na kolejną kwestię.'
+    if (beat.speaker === 'Narrator') return 'Czekamy, aż Euklides przeczyta narrację.'
+    return `Czekamy, aż ${castLine(beat.owner)} przeczyta swoją kwestię.`
+  }
   if (state.phase === 'quiz') {
     const left = SOLVERS.filter((cast) => !state.quizDone[cast])
     if (left.length === 0) return 'Quiz zamknięty.'
@@ -84,6 +110,7 @@ function freshQuiz(state: StoryState, chapter: RoundId, scene: number, phase: St
     chapter,
     phase,
     scene,
+    lane: 'opening',
     quizDone: {},
     relayTurn: 0,
     relayGot: [null, null, null],
@@ -137,16 +164,28 @@ function applyDrum(drums: [number, number, number], focus: 0 | 1 | 2, id: string
   return null
 }
 
+export function actingCast(state: StoryState, self: CastId, action: StoryAction): CastId {
+  if (!state.solo) return self
+  if (action.type === 'quiz') return SOLVERS.find((solver) => !state.quizDone[solver]) ?? self
+  if (action.type === 'relay') return SOLVERS[state.relayTurn]
+  if ((action.type === 'drum' || action.type === 'open-chamber') && self === 'euklides') return 'iwo'
+  return self
+}
+
 export function reduceStory(state: StoryState, cast: CastId, action: StoryAction): StoryState {
   if (state.phase === 'finale') return state
   if (action.type === 'next') {
-    if (cast !== 'euklides') return note(state, 'Dalej prowadzi Euklides.')
     if (state.phase !== 'scene') return note(state, waitingLabel(state))
-    const book = chapterBook(state.chapter)
-    if (state.scene + 1 < book.scenes.length) {
-      return note({ ...state, scene: state.scene + 1 }, 'Następna scena.')
+    if (!canAdvanceBeat(state, cast)) return note(state, waitingLabel(state))
+    const script = chapterScript(state.chapter)
+    const list = state.lane === 'bridge' ? script.bridge : script.opening
+    if (state.scene + 1 < list.length) {
+      return note({ ...state, scene: state.scene + 1 }, 'Następna kwestia.')
     }
-    return note({ ...state, phase: 'quiz', quizDone: {} }, 'Quiz. Każdy rozwiązuje swoje pytania.')
+    if (state.lane === 'opening') {
+      return note({ ...state, phase: 'quiz', quizDone: {}, scene: 0 }, 'Quiz. Każdy rozwiązuje swoje pytania.')
+    }
+    return note({ ...state, phase: 'relay', relayTurn: 0, relayGot: [null, null, null], scene: 0 }, 'Sztafeta: najpierw Iwo.')
   }
   if (action.type === 'quiz') {
     if (state.phase !== 'quiz' || cast === 'euklides') return note(state, 'Teraz quiz rozwiązują Iwo, Maria i Jan.')
@@ -168,8 +207,8 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     const all = SOLVERS.every((solver) => quizDone[solver])
     if (!all) return note({ ...state, quizDone }, 'Odpowiedzi złożone. Czekamy na resztę zespołu.', guide)
     return note(
-      { ...state, quizDone, phase: 'relay', relayTurn: 0, relayGot: [null, null, null] },
-      'Quiz zamknięty. Sztafeta: najpierw Iwo.',
+      { ...state, quizDone, phase: 'scene', lane: 'bridge', scene: 0 },
+      'Quiz zamknięty. Most do sztafety.',
       guide,
     )
   }

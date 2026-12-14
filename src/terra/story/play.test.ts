@@ -3,8 +3,11 @@
 
 import { describe, expect, it } from 'vitest'
 import { chamberCode, type ChamberId } from '../math/chambers'
+import bookletRaw from './ksiazeczka.txt?raw'
 import { quizKey } from './book'
-import { initialStory, reduceStory, waitingLabel } from './play'
+import { allNarrationBeats, beatShown, chapterScript } from './narracja'
+import { FORMULA_FIXES } from './wzory'
+import { actingCast, canAdvanceBeat, initialStory, reduceStory, waitingLabel } from './play'
 import { relayCode, round3Gap, round3Gate } from './relayBook'
 import { cmp, rat } from '../math/rational'
 
@@ -49,8 +52,9 @@ describe('książeczka', () => {
     let state = initialStory()
     state = reduceStory(state, 'iwo', { type: 'next' })
     expect(state.scene).toBe(0)
-    expect(waitingLabel(state)).toContain('Euklidesa')
-    for (let i = 0; i < 4; i++) state = reduceStory(state, 'euklides', { type: 'next' })
+    expect(waitingLabel(state)).toContain('Euklides')
+    const opening = chapterScript(1).opening.length
+    for (let i = 0; i < opening; i++) state = reduceStory(state, 'euklides', { type: 'next' })
     expect(state.phase).toBe('quiz')
 
     state = reduceStory(state, 'iwo', { type: 'quiz', picks: ['A', 'A'] })
@@ -63,6 +67,10 @@ describe('książeczka', () => {
 
     state = reduceStory(state, 'maria', { type: 'quiz', picks: ['C', 'A'] })
     state = reduceStory(state, 'jan', { type: 'quiz', picks: ['B', 'A'] })
+    expect(state.phase).toBe('scene')
+    expect(state.lane).toBe('bridge')
+    const bridge = chapterScript(1).bridge.length
+    for (let i = 0; i < bridge; i++) state = reduceStory(state, 'euklides', { type: 'next' })
     expect(state.phase).toBe('relay')
 
     state = reduceStory(state, 'maria', { type: 'relay', value: 10 })
@@ -76,5 +84,54 @@ describe('książeczka', () => {
     state = reduceStory(state, 'jan', { type: 'relay', value: 101 })
     expect(state.phase).toBe('chamber')
     expect(state.chapter).toBe(1)
+  })
+
+  it('kwestię przesuwa właściciel, Euklides może pominąć, a w trybie solo każdy', () => {
+    const state = initialStory()
+    const beat = chapterScript(1).opening[0]
+    expect(beat.owner).toBe('euklides')
+    expect(canAdvanceBeat(state, 'iwo')).toBe(false)
+    expect(canAdvanceBeat(state, 'euklides')).toBe(true)
+    expect(canAdvanceBeat(initialStory(true), 'iwo')).toBe(true)
+    const said = reduceStory(state, 'euklides', { type: 'next' })
+    expect(said.scene).toBe(1)
+    const solo = initialStory(true)
+    expect(actingCast(solo, 'euklides', { type: 'quiz', picks: ['A', 'A'] })).toBe('iwo')
+    expect(actingCast(solo, 'euklides', { type: 'relay', value: 1 })).toBe('iwo')
+  })
+
+  it('każda kwestia narracji jest fragmentem książeczki', () => {
+    const booklet = bookletRaw.replace(/\f/g, '\n').replace(/-\n\s*/g, '').replace(/\s+/g, ' ')
+    for (const beat of allNarrationBeats()) {
+      expect(booklet.includes(beat.text), beat.text.slice(0, 80)).toBe(true)
+    }
+  })
+
+  it('pokazywany tekst nie ma glifów OCR, a wzór jest zapisany czytelnie', () => {
+    const booklet = bookletRaw.replace(/\f/g, '\n').replace(/-\n\s*/g, '').replace(/\s+/g, ' ')
+    const maths = /[\u{1D400}-\u{1D7FF}]/u
+    for (const beat of allNarrationBeats()) {
+      const shown = beatShown(beat)
+      expect(shown, shown.slice(0, 80)).not.toMatch(maths)
+      expect(shown).not.toContain('A dla starszych')
+      expect(shown).not.toContain('Pytanie do dzieci')
+      expect(shown).not.toContain('{{')
+    }
+    for (const fix of FORMULA_FIXES) {
+      expect(booklet.includes(fix.ocr), fix.ocr).toBe(true)
+      expect(fix.plain).not.toMatch(maths)
+      const beat = allNarrationBeats().find((item) => item.text.includes(fix.ocr) && beatShown(item).includes(fix.plain))
+      expect(beat, `${fix.ocr} → ${fix.plain}`).toBeTruthy()
+    }
+    const older = allNarrationBeats().filter((beat) => beat.text.startsWith('A dla starszych'))
+    expect(older).toHaveLength(5)
+    for (const beat of older) {
+      expect(beat.levels).toEqual(['maria', 'jan'])
+    }
+    const younger = allNarrationBeats().filter((beat) => beat.text.startsWith('Pytanie do dzieci'))
+    expect(younger).toHaveLength(5)
+    for (const beat of younger) {
+      expect(beat.levels).toEqual(['iwo'])
+    }
   })
 })

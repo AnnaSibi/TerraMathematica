@@ -1,0 +1,633 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "copyright": "2026 Politechnika Warszawska",
+  "source": "Tajemnica Schodów do Złotej Bramy, rozdziały 1–5. Dialog jest cytatem. Skróty narratora są ciągłymi fragmentami książeczki.",
+  "chapters": [
+    {
+      "id": 1,
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Obok niego czekali Iwo, który podskakiwał z niecierpliwości, Maria z niebieskim, świecącym holograficznym notatnikiem i łukiem przewieszonym przez ramię, oraz Jan w okularach, z kredą w jednej dłoni i ręką na rękojeści miecza."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "W miejscu malw wznosiły się teraz marmurowe schody. Prowadziły na niewielkie wzgórze, a na jego szczycie lśniła w słońcu złota brama bez ścian i bez płotu, stojąca sama pośrodku trawy."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dziwne zaproszenie."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To Schody do Złotej Bramy"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Nie są zwykłe. Cała droga od podnóża do bramy ma długość jednego odcinka. Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "To jest cała droga!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Pierwszy krok: zamalowuję połowę."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna trzydziesta druga!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla. A zamalowane jest prawie wszystko. Ale zawsze, zawsze coś zostaje!"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ile dokładnie jest zamalowane po pięciu krokach?"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "To znaczy, że nigdy nie dojdę do bramy?"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Dojdziesz tak blisko, jak tylko zechcesz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Zapamiętaj to, Iwo: nie chodzi o to, że dotykasz bramy. Chodzi o to, że możesz się do niej zbliżyć jak chcesz i że potem już nie odejdziesz dalej."
+        },
+        {
+          "speaker": "Maria",
+          "text": "To jest ciąg"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ?",
+          "display": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po n krokach zostaje {{1/n}}?"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Oba ciągi zmierzają do zera"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ale pierwszy robi to dużo szybciej. Dla 𝑛 = 10 mamy 2110 ≈ 0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
+          "display": "Ale pierwszy robi to dużo szybciej. Dla n = 10 mamy {{1/2^10}} ≈ 0,00098, a przy tym samym n drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Brama pyta o odległość, a potem o stopień. To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Pokaż na przykładzie"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A przy schodach połówkowych?"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Tam też jest zero?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "definicja nie mówi, że wyrazy mają kiedykolwiek równać się granicy. Mówi tylko, że od pewnego miejsca są bliżej, niż ktokolwiek zażąda."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Czyli granica to miejsce, do którego droga zmierza"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Nawet jeśli nigdy go nie dotknę."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Właśnie tak"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pytanie do dzieci: Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?",
+          "display": "Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?",
+          "levels": [
+            "iwo"
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dla starszych: jak działa definicja granicy z 𝜀 i 𝑁 i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
+          "display": "Jak działa definicja granicy z ε i N i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
+        }
+      ],
+      "bridge": [
+        {
+          "speaker": "Narrator",
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "opening": [
+        {
+          "speaker": "Narrator",
+          "text": "Na wzgórzu schody rozdzielały się na dwie boczne ścieżki. Po lewej stronie stopnie były równe i wysokie, ułożone jak drabina. Po prawej każdy następny stopień był albo dwa razy większy od poprzedniego, albo trzy razy mniejszy."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Policzę, ile kamyków jest na następnych stopniach!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Trzy, siedem, jedenaście, piętnaście, dziewiętnaście. Za każdym razem dodaję cztery!"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Tak właśnie wygląda ciąg arytmetyczny"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą. Tu 𝑟 = 4.",
+          "display": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby r, zwanej różnicą. Tu r = 4."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A ile kamyków jest razem na pierwszych pięciu stopniach?"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dodajemy 3+7 +11+15+19 = 55."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Tu się podwaja!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Gdybym tak podwajał monetę, po dziesięciu razach miałbym 1024 monety!"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ciąg geometryczny"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem.",
+          "display": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Spójrzcie teraz na to, jak ciągi się zachowują"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0.",
+          "display": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli {{a_{n+1} − a_n > 0}}."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Czyli ciąg może nie być monotoniczny, a i tak mieć granicę"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Zacznijmy od ciągu arytmetycznego. Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞.",
+          "display": "Zacznijmy od ciągu arytmetycznego. Jeśli r > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Ciekawiej jest z ciągiem 𝑞 𝑛 . Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0.",
+          "display": "Ciekawiej jest z ciągiem {{q^n}}. Jeśli |q| < 1, to {{q^n → 0}}."
+        },
+        {
+          "speaker": "Jan",
+          "text": "To mi daje coś nowego"
+        },
+        {
+          "speaker": "Maria",
+          "text": "A co z liczbą 0,999 …?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Tak. I nie ma w tym oszustwa, bo „=” oznacza tu, że granica ciągu sum częściowych jest równa 1."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Ciąg rosnący i ograniczony z góry ma granicę. Podobnie ciąg malejący i ograniczony z dołu."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pytanie do dzieci: Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na których za każdym razem mnożymy?",
+          "display": "Czym różni się drabina, na której dodajemy za każdym razem tyle samo, od schodów, na których za każdym razem mnożymy?",
+          "levels": [
+            "iwo"
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dla starszych: dlaczego 𝑞 𝑛 → 0 dla |𝑞| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
+          "display": "Dlaczego {{q^n → 0}} dla |q| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
+        }
+      ],
+      "bridge": [
+        {
+          "speaker": "Narrator",
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "opening": [
+        {
+          "speaker": "Euklides",
+          "text": "To brzmi jak zagadka o oprocentowaniu"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku."
+        },
+        {
+          "speaker": "Maria",
+          "text": "To jest wyrażenie (1 + 𝑛1 ) !",
+          "display": "To jest wyrażenie {{(1 + 1/n)^n}}!"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 1 mamy 2. Dla 𝑛 = 2 mamy 2,25. Dla 𝑛 = 3 jest około 2,370.",
+          "display": "Dla n = 1 mamy 2. Dla n = 2 mamy 2,25. Dla n = 3 jest około 2,370."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Rośnie!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Ale coraz wolniej. Jakby wchodził po schodach, które są coraz niższe."
+        },
+        {
+          "speaker": "Maria",
+          "text": "I wygląda na to, że nigdy nie przekroczy trzech"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Można pokazać, że jest rosnący i ograniczony z góry przez 3."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To jedna z najważniejszych liczb w matematyce"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 .",
+          "display": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania ε i N."
+        },
+        {
+          "speaker": "Maria",
+          "text": "A jak tego użyć do ciągu 3𝑛+1",
+          "display": "A jak tego użyć do ciągu {{(3n + 1)/(n + 2)}}?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dzielimy licznik i mianownik przez 𝑛:",
+          "display": "Dzielimy licznik i mianownik przez n:"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞ ∞ = 1? Nie wolno?",
+          "display": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞ = 1}}? Nie wolno?"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Bardzo dobre pytanie"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Jan, opowiedz o symbolach nieoznaczonych."
+        },
+        {
+          "speaker": "Jan",
+          "text": "To skrót, który mówi: licznik i mianownik obydwa rosną"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Pokaż ∞ − ∞",
+          "display": "Pokaż ∞ − ∞"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Weźmy 𝑛2 + 𝑛 − 𝑛. Obydwa składniki rosną do nieskończoności.",
+          "display": "Weźmy {{√(n^2 + n) − n}}. Obydwa składniki rosną do nieskończoności."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A 1∞ ?",
+          "display": "A {{1^∞}}?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "To właśnie nasza liczba 𝑒",
+          "display": "To właśnie nasza liczba e"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "To pewnie dlatego rozmawiamy o bramie, która pyta o numer stopnia"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Bo nie wystarczy napisać symbol. Trzeba policzyć."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach.",
+          "display": "O liczbie e opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pytanie do dzieci: Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech?",
+          "display": "Dlaczego tabela 2; 2,25; 2,37; … rośnie, a mimo to nie przekracza trzech?",
+          "levels": [
+            "iwo"
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dla starszych: √ dlaczego ∞ ∞ i1 ∞ nazywamy symbolami nieoznaczonymi i jak 𝑛2 + 𝑛 − 𝑛 pokazuje, że ∞ − ∞ nie musi być zerem?",
+          "display": "Dlaczego {{∞/∞}} i {{1^∞}} nazywamy symbolami nieoznaczonymi i jak {{√(n^2 + n) − n}} pokazuje, że ∞ − ∞ nie musi być zerem?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
+        }
+      ],
+      "bridge": [
+        {
+          "speaker": "Narrator",
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "opening": [
+        {
+          "speaker": "Iwo",
+          "text": "Jednej deski brakuje, dokładnie w środku"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Ale po lewej i po prawej most jest normalny."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Zbadajmy go liczbami"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Wystarczy włożyć brakującą deskę na wysokości cztery i most będzie gładki."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
+          "display": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w samym punkcie."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A teraz coś trudniejszego, bez skracania"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest 𝑥 0,99998. To zmierza do jedynki. A 𝑒 𝑥−1 : dla 𝑥 = 1 jest około 1,718, dla 𝑥 = 0,5 około 1,297, dla 𝑥 = 0,1 około 1,0517, dla 𝑥 = 0,01 około 1,00502 i dla 𝑥 = 0,001 około 1,0005. Też do jedynki!",
+          "display": "Dla x = 1 mamy {{(sin x)/x}} ≈ 0,8415, dla x = 0,5 wychodzi 0,9589, dla x = 0,1 jest 0,99833, dla x = 0,01 jest 0,99998. To zmierza do jedynki. A {{(e^x − 1)/x}}: dla x = 1 jest około 1,718, dla x = 0,5 około 1,297, dla x = 0,1 około 1,0517, dla x = 0,01 około 1,00502 i dla x = 0,001 około 1,0005. Też do jedynki!"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Tabelka to dowód poglądowy, nie dowód"
+        },
+        {
+          "speaker": "Maria",
+          "text": "A jak liczymy takie granice naprawdę?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 .",
+          "display": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu {{0/0}}."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A teraz nasze granice!"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Czyli wiele granic typu 00 to właściwie pochodne",
+          "display": "Czyli wiele granic typu {{0/0}} to właściwie pochodne"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Tylko że nie zawsze widzimy to od razu."
+        },
+        {
+          "speaker": "Euklides",
+          "text": "I o tym będzie ostatnia brama. Ale najpierw popatrzcie na mgłę."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Brakowało deski"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "a most i tak prowadził do czwórki."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2 −4 , gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "display": "Co się dzieje z wysokością mostu {{(x^2 − 4)/(x − 2)}}, gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "levels": [
+            "iwo"
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dla starszych: dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu 00 ?",
+          "display": "Dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu {{0/0}}?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
+        }
+      ],
+      "bridge": [
+        {
+          "speaker": "Narrator",
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "opening": [
+        {
+          "speaker": "Euklides",
+          "text": "Świece zapaliłem równocześnie"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Po minucie wysoka ma trzy centymetry, a niska jeden. Trzy do jednego. A na początku sześć do dwóch, to też trzy do jednego!"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "I w każdej chwili aż do samego końca"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Pod koniec obie wysokości dążą do zera, a ich stosunek jest cały czas równy trzem."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Mogę to zapisać ogólnie"
+        },
+        {
+          "speaker": "Jan",
+          "text": "To jest idea reguły de l'Hospitala"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Zwróćcie uwagę"
+        },
+        {
+          "speaker": "Jan",
+          "text": "że tu liczy się iloraz pochodnych, nie pochodna ilorazu."
+        },
+        {
+          "speaker": "Maria",
+          "text": "Zróbmy próbę"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Uwaga na pułapkę"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A teraz coś, co ma nieskończoności"
+        },
+        {
+          "speaker": "Maria",
+          "text": "A jak z iloczynem?"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Przekształcamy go w ułamek"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Jeszcze jeden przykład, który pokazuje, że czasem trzeba zastosować regułę dwa razy"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A teraz najważniejsza część"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To, kiedy reguły stosować nie wolno."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Po pierwsze: typ."
+        },
+        {
+          "speaker": "Jan",
+          "text": "Po drugie: założenie o istnieniu granicy ilorazu pochodnych"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Czyli jeśli iloraz pochodnych nie ma granicy, trzeba poszukać innej metody"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dokładnie. I jeszcze jedna perełka, która łączy nas z początkiem drogi"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Brama była tylko progiem"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To tak jak z granicą: nie chodzi o to, żeby gdzieś dotrzeć i się zatrzymać, lecz o to, żeby wiedzieć, dokąd droga prowadzi."
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A skąd jest ta reguła?"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Czy wymyślił ją ten pan, którego nazwisko ma w nazwie?"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Powiem tylko to, co da się sprawdzić"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pytanie do dzieci: Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala?",
+          "display": "Co mają wspólnego dwie zgasające świece z regułą de l'Hospitala?",
+          "levels": [
+            "iwo"
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A dla starszych: dlaczego granica ilorazu 𝑥+sin 𝑥 𝑥 istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w regule?",
+          "display": "Dlaczego granica ilorazu {{(x + sin x)/x}} istnieje, choć iloraz pochodnych nie ma granicy, i co to mówi o kierunku implikacji w regule?",
+          "levels": [
+            "maria",
+            "jan"
+          ]
+        }
+      ],
+      "bridge": [
+        {
+          "speaker": "Narrator",
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+        }
+      ]
+    }
+  ]
+}

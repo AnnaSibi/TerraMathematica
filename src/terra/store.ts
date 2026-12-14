@@ -16,7 +16,7 @@ import { connectRoom, type LinkStatus, type RoomLink, type RoomMessage, type Tab
 import { normalizeRoomCode, randomRoomCode } from './roomCode'
 import { actionFromId } from './tasks'
 import { CAST_ORDER, isCastId, type CastId } from './story/cast'
-import { currentChamber, initialStory, reduceStory, type StoryAction, type StoryState } from './story/play'
+import { actingCast, currentChamber, initialStory, reduceStory, type StoryAction, type StoryState } from './story/play'
 import { type ViewId } from './views'
 
 const CLIENT_ID = crypto.randomUUID()
@@ -43,6 +43,7 @@ type TerraState = {
   pickCast: (cast: CastId) => void
   openTable: () => void
   joinTable: () => void
+  openSolo: () => void
   storyAct: (action: StoryAction) => void
   reset: () => void
   leave: () => void
@@ -235,16 +236,38 @@ export const useTerra = create<TerraState>((set, get) => ({
     room.send({ kind: 'seat', client: CLIENT_ID, cast: picked })
   },
 
+  openSolo: () => {
+    const picked = get().chosen ?? 'euklides'
+    room?.close()
+    room = null
+    const story = initialStory(true)
+    set({
+      roomCode: null,
+      viewLock: null,
+      chamber: INITIAL_CHAMBER,
+      game: INITIAL_GAME,
+      link: IDLE_LINK,
+      chosen: picked,
+      table: {
+        host: true,
+        self: picked,
+        seats: { [picked]: CLIENT_ID },
+        story,
+        notice: 'Czytasz sam. Możesz przechodzić wszystkie kwestie.',
+      },
+    })
+  },
+
   storyAct: (action) => {
     const table = get().table
     if (!table?.self) return
-    const ready = CAST_ORDER.every((cast) => table.seats[cast])
+    const ready = table.story.solo || CAST_ORDER.every((cast) => table.seats[cast])
     if (!ready) {
       set({ table: { ...table, notice: 'Czekamy na cztery postacie: Iwo, Maria, Jan i Euklides.' } })
       return
     }
     if (table.host) {
-      const next = applyHost(table, table.self, action)
+      const next = applyHost(table, actingCast(table.story, table.self, action), action)
       set({ table: next.table, chamber: next.chamber, viewLock: null })
       room?.send({ kind: 'table', seats: next.table.seats, story: next.table.story })
       return
