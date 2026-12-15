@@ -270,6 +270,8 @@ export const useTerra = create<TerraState>((set, get) => ({
       action.type === 'set-interact' ||
       action.type === 'solve-interact' ||
       action.type === 'move' ||
+      action.type === 'duty' ||
+      action.type === 'visit' ||
       action.type === 'station' ||
       (action.type === 'next' && table.story.phase === 'scene')
     const ready = table.story.solo || full || reading
@@ -414,7 +416,9 @@ function setTable(table: TableState) {
 }
 
 function chamberFromStory(story: StoryState): ChamberState {
-  const id = currentChamber(story)
+  const self = useTerra.getState().table?.self
+  const visit = self ? story.visits[self] : null
+  const id = currentChamber(story) ?? (story.phase === 'chamber' ? null : visit)
   if (!id) return INITIAL_CHAMBER
   const previous = useTerra.getState().chamber
   return {

@@ -1,144 +1,719 @@
 {
   "license": "CC-BY-SA-4.0",
   "copyright": "2026 Politechnika Warszawska",
-  "source": "Tajemnica Schodów do Złotej Bramy, rozdziały 1–5. Dialog jest cytatem. Skróty narratora są ciągłymi fragmentami książeczki.",
+  "source": "Tajemnica Schodów do Złotej Bramy, rozdziały 1–5, zdania książeczki po kolei.",
   "chapters": [
     {
       "id": 1,
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą."
+          "text": "Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą.",
+          "display": "Poranek w ogrodzie czarodzieja Euklidesa pachniał wilgotną trawą i miętą.",
+          "levels": []
         },
         {
           "speaker": "Narrator",
-          "text": "Obok niego czekali Iwo, który podskakiwał z niecierpliwości, Maria z niebieskim, świecącym holograficznym notatnikiem i łukiem przewieszonym przez ramię, oraz Jan w okularach, z kredą w jednej dłoni i ręką na rękojeści miecza."
+          "text": "W granatowo-złotej szacie Euklides stał na końcu alejki, tam gdzie jeszcze wczoraj rosły tylko malwy, i uśmiechał się tak, jak uśmiecha się ktoś, kto przygotował niespodziankę.",
+          "display": "W granatowo-złotej szacie Euklides stał na końcu alejki, tam gdzie jeszcze wczoraj rosły tylko malwy, i uśmiechał się tak, jak uśmiecha się ktoś, kto przygotował niespodziankę.",
+          "levels": []
         },
         {
           "speaker": "Narrator",
-          "text": "W miejscu malw wznosiły się teraz marmurowe schody. Prowadziły na niewielkie wzgórze, a na jego szczycie lśniła w słońcu złota brama bez ścian i bez płotu, stojąca sama pośrodku trawy."
+          "text": "Obok niego czekali Iwo, który podskakiwał z niecierpliwości, Maria z niebieskim, świecącym holograficznym notatnikiem i łukiem przewieszonym przez ramię, oraz Jan w okularach, z kredą w jednej dłoni i ręką na rękojeści miecza.",
+          "display": "Obok niego czekali Iwo, który podskakiwał z niecierpliwości, Maria z niebieskim, świecącym holograficznym notatnikiem i łukiem przewieszonym przez ramię, oraz Jan w okularach, z kredą w jednej dłoni i ręką na rękojeści miecza.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "W miejscu malw wznosiły się teraz marmurowe schody.",
+          "display": "W miejscu malw wznosiły się teraz marmurowe schody.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Prowadziły na niewielkie wzgórze, a na jego szczycie lśniła w słońcu złota brama bez ścian i bez płotu, stojąca sama pośrodku trawy.",
+          "display": "Prowadziły na niewielkie wzgórze, a na jego szczycie lśniła w słońcu złota brama bez ścian i bez płotu, stojąca sama pośrodku trawy.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.35,
+            "z": 0.42
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pod bramą widać było wąski napis.",
+          "display": "Pod bramą widać było wąski napis.",
+          "levels": []
         },
         {
           "speaker": "Jan",
-          "text": "Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej"
+          "text": "– „Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej” – odczytał Jan, poprawiając okulary.",
+          "display": "– „Podaj mi odległość, a wskażę ci stopień, od którego zawsze będziesz bliżej” – odczytał Jan, poprawiając okulary.",
+          "levels": []
         },
         {
           "speaker": "Jan",
-          "text": "Dziwne zaproszenie."
+          "text": "– Dziwne zaproszenie.",
+          "display": "– Dziwne zaproszenie.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.95,
+            "z": -1.46
+          }
         },
         {
           "speaker": "Euklides",
-          "text": "To Schody do Złotej Bramy"
+          "text": "– To Schody do Złotej Bramy – powiedział Euklides.",
+          "display": "– To Schody do Złotej Bramy – powiedział Euklides.",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "Nie są zwykłe. Cała droga od podnóża do bramy ma długość jednego odcinka. Pierwszy stopień zabiera połowę tej drogi. Drugi stopień zabiera połowę tego, co jeszcze zostało. Trzeci znowu połowę reszty, i tak dalej, bez końca.",
+          "text": "– Nie są zwykłe.",
+          "display": "– Nie są zwykłe.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 0.58,
+            "z": 6.86
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Cała droga od podnóża do bramy ma długość jednego odcinka.",
+          "display": "Cała droga od podnóża do bramy ma długość jednego odcinka.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Pierwszy stopień zabiera połowę tej drogi.",
+          "display": "Pierwszy stopień zabiera połowę tej drogi.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Drugi stopień zabiera połowę tego, co jeszcze zostało.",
+          "display": "Drugi stopień zabiera połowę tego, co jeszcze zostało.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.64,
+            "z": 1.43
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Trzeci znowu połowę reszty, i tak dalej, bez końca.",
+          "display": "Trzeci znowu połowę reszty, i tak dalej, bez końca.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo nie czekał na dalsze wyjaśnienia.",
+          "display": "Iwo nie czekał na dalsze wyjaśnienia.",
+          "levels": [],
           "distractors": [
-            "To zwykła ścieżka przez malwy, bez schodów i bez żadnej bramy.",
-            "Schody stoją przy płocie z drewna i prowadzą w dół, do piwnicy."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Przyniósł z grządki duży, kwadratowy kafel z jasnego kamienia i położył go na ścieżce.",
+          "display": "Przyniósł z grządki duży, kwadratowy kafel z jasnego kamienia i położył go na ścieżce.",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "To jest cała droga!"
+          "text": "– To jest cała droga!",
+          "display": "– To jest cała droga!",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "Pierwszy krok: zamalowuję połowę."
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Drugi krok: połowa tego, co zostało, czyli ćwierć. Trzeci: jedna ósma. Czwarty: jedna szesnasta. Piąty: jedna trzydziesta druga!",
+          "text": "– zawołał.",
+          "display": "– zawołał.",
+          "levels": [],
           "distractors": [
-            "Drugi krok: odkładam kredę i zostawiam kafel cały, bez zamalowania.",
-            "Zamiast kafla biorę garść kamyków z grządki i liczę je na palcach."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Iwo",
-          "text": "Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla. A zamalowane jest prawie wszystko. Ale zawsze, zawsze coś zostaje!"
+          "text": "– Pierwszy krok: zamalowuję połowę.",
+          "display": "– Pierwszy krok: zamalowuję połowę.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sięgnął po kawałek kredy, który podał mu Jan, i zamalował połowę kafla.",
+          "display": "Sięgnął po kawałek kredy, który podał mu Jan, i zamalował połowę kafla.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -3.8,
+            "z": 4.96
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Drugi krok: połowa tego, co zostało, czyli ćwierć.",
+          "display": "– Drugi krok: połowa tego, co zostało, czyli ćwierć.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Trzeci: jedna ósma.",
+          "display": "Trzeci: jedna ósma.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Czwarty: jedna szesnasta.",
+          "display": "Czwarty: jedna szesnasta.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.56,
+            "z": -2.23
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Piąty: jedna trzydziesta druga!",
+          "display": "Piąty: jedna trzydziesta druga!",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na kamiennej płycie pojawiły się coraz mniejsze prostokąty, ułożone jak schodki w dół.",
+          "display": "Na kamiennej płycie pojawiły się coraz mniejsze prostokąty, ułożone jak schodki w dół.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 4.27,
+            "z": 4.16
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo przechylił głowę.",
+          "display": "Iwo przechylił głowę.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla.",
+          "display": "– Po pięciu krokach zostało mi tylko jedno małe pole, jedna trzydziesta druga całego kafla.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A zamalowane jest prawie wszystko.",
+          "display": "A zamalowane jest prawie wszystko.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.33,
+            "z": 4.04
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Ale zawsze, zawsze coś zostaje!",
+          "display": "Ale zawsze, zawsze coś zostaje!",
+          "levels": []
         },
         {
           "speaker": "Maria",
-          "text": "Ile dokładnie jest zamalowane po pięciu krokach?"
+          "text": "– Ile dokładnie jest zamalowane po pięciu krokach?",
+          "display": "– Ile dokładnie jest zamalowane po pięciu krokach?",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "– zapytała Maria i otworzyła notatnik.",
+          "display": "– zapytała Maria i otworzyła notatnik.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Błękitne światło odbiło się w jej oczach.",
+          "display": "Błękitne światło odbiło się w jej oczach.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Policzmy: 12 + 41 + 18 + 16 1 1 + 32 = 31 1 32 .",
+          "display": "– Policzmy: 12 + 41 + 18 + 16 1 1 + 32 = 31 1 32 .",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Brakuje do całości 32 .",
+          "display": "Brakuje do całości 32 .",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Po 𝑛 krokach zamalowane jest 1 − 21𝑛 , a zostaje tylko 21𝑛 .",
+          "display": "Po n krokach zamalowane jest 1 − {{1/2^n}} , a zostaje tylko {{1/2^n}} .",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 0.35,
+            "z": 6.89
+          }
         },
         {
           "speaker": "Iwo",
-          "text": "To znaczy, że nigdy nie dojdę do bramy?"
+          "text": "– To znaczy, że nigdy nie dojdę do bramy?",
+          "display": "– To znaczy, że nigdy nie dojdę do bramy?",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– zasmucił się Iwo.",
+          "display": "– zasmucił się Iwo.",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "Dojdziesz tak blisko, jak tylko zechcesz"
+          "text": "– Dojdziesz tak blisko, jak tylko zechcesz – odpowiedział Euklides.",
+          "display": "– Dojdziesz tak blisko, jak tylko zechcesz – odpowiedział Euklides.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.59,
+            "z": 1.19
+          }
         },
         {
           "speaker": "Euklides",
-          "text": "Zapamiętaj to, Iwo: nie chodzi o to, że dotykasz bramy. Chodzi o to, że możesz się do niej zbliżyć jak chcesz i że potem już nie odejdziesz dalej."
+          "text": "– Chcesz być od bramy bliżej niż o jedną tysięczną drogi?",
+          "display": "– Chcesz być od bramy bliżej niż o jedną tysięczną drogi?",
+          "levels": []
         },
         {
-          "speaker": "Maria",
-          "text": "To jest ciąg"
+          "speaker": "Euklides",
+          "text": "Zrób dziesięć kroków, bo 210 = 1024, a więc zostanie ci mniej niż jedna tysięczna.",
+          "display": "Zrób dziesięć kroków, bo 210 = 1024, a więc zostanie ci mniej niż jedna tysięczna.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 2.4,
+            "z": -1.84
+          }
         },
         {
-          "speaker": "Maria",
-          "text": "Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz.",
+          "speaker": "Euklides",
+          "text": "Chcesz bliżej niż o jedną milionową?",
+          "display": "Chcesz bliżej niż o jedną milionową?",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Wystarczy dwadzieścia kroków.",
+          "display": "Wystarczy dwadzieścia kroków.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Zawsze znajdziesz stopień, od którego już do końca będziesz blisko.",
+          "display": "Zawsze znajdziesz stopień, od którego już do końca będziesz blisko.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.72,
+            "z": 6.84
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Zapamiętaj to, Iwo: nie chodzi o to, że dotykasz bramy.",
+          "display": "Zapamiętaj to, Iwo: nie chodzi o to, że dotykasz bramy.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Chodzi o to, że możesz się do niej zbliżyć jak chcesz i że potem już nie odejdziesz dalej.",
+          "display": "Chodzi o to, że możesz się do niej zbliżyć jak chcesz i że potem już nie odejdziesz dalej.",
+          "levels": [],
           "distractors": [
-            "Ciąg to jedno imię wpisane raz, bez numerów i bez dalszych wyrazów.",
-            "Ciąg to rysunek bramy, a liczby zostawiamy na ścieżce."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Maria przyjrzała się liście liczb, które zapisała: 12 , 41 , 18 , 16 1 , … Pod spodem dopisała numerację.",
+          "display": "Maria przyjrzała się liście liczb, które zapisała: 12 , 41 , 18 , 16 1 , … Pod spodem dopisała numerację.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– To jest ciąg – powiedziała.",
+          "display": "– To jest ciąg – powiedziała.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz.",
+          "display": "– Ciąg to lista liczb, w której każda ma swój numer: pierwszy wyraz, drugi wyraz, trzeci wyraz.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Zapisujemy go jako 𝑎1 , 𝑎2 , 𝑎3 , …, a ogólny wyraz jako 𝑎𝑛 .",
+          "display": "Zapisujemy go jako a1 , a2 , a3 , …, a ogólny wyraz jako an .",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Matematycznie to funkcja, której argumentami są kolejne liczby naturalne.",
+          "display": "Matematycznie to funkcja, której argumentami są kolejne liczby naturalne.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 4.17,
+            "z": 4.37
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Nasz ciąg odległości do bramy ma wzór 𝑎𝑛 = 21𝑛 .",
+          "display": "Nasz ciąg odległości do bramy ma wzór an = {{1/2^n}} .",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ?",
-          "display": "A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po n krokach zostaje {{1/n}}?"
+          "text": "– A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po 𝑛 krokach zostaje 𝑛1 ?",
+          "display": "– A jeśli zamiast połowy brałbym coraz węższe schodki, takie, że po n krokach zostaje {{1/n}} ?",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– zapytał Iwo, który zaczął się bawić ideą.",
+          "display": "– zapytał Iwo, który zaczął się bawić ideą.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.41,
+            "z": 3.81
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Maria zapisała w notatniku drugi ciąg: 𝑏𝑛 = 𝑛1 .",
+          "display": "Maria zapisała w notatniku drugi ciąg: bn = {{1/n}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wyrazy to 1, 21 , 13 , 14 , … Dla 𝑛 = 10 wychodzi 0,1, dla 𝑛 = 100 jest 0,01, a dla 𝑛 = 1000 jest 0,001.",
+          "display": "Wyrazy to 1, 21 , 13 , 14 , … Dla n = 10 wychodzi 0,1, dla n = 100 jest 0,01, a dla n = 1000 jest 0,001.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -2.18,
+            "z": -1.97
+          }
         },
         {
           "speaker": "Maria",
-          "text": "Oba ciągi zmierzają do zera"
+          "text": "– Oba ciągi zmierzają do zera – powiedziała.",
+          "display": "– Oba ciągi zmierzają do zera – powiedziała.",
+          "levels": []
         },
         {
           "speaker": "Maria",
-          "text": "Ale pierwszy robi to dużo szybciej. Dla 𝑛 = 10 mamy 2110 ≈ 0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
-          "display": "Ale pierwszy robi to dużo szybciej. Dla n = 10 mamy {{1/2^10}} ≈ 0,00098, a przy tym samym n drugi ciąg ma jeszcze 0,1. To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie."
+          "text": "– Ale pierwszy robi to dużo szybciej.",
+          "display": "– Ale pierwszy robi to dużo szybciej.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 10 mamy 2110 ≈ 0,00098, a przy tym samym 𝑛 drugi ciąg ma jeszcze 0,1.",
+          "display": "Dla n = 10 mamy {{1/2^10}} ≈ 0,00098, a przy tym samym n drugi ciąg ma jeszcze 0,1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.57,
+            "z": 5.26
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
+          "display": "To ważne: obie drogi prowadzą do tej samej granicy, ale w innym tempie.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan, który do tej pory słuchał w milczeniu, odłożył kredę na balustradę i podszedł do tablicy z napisem.",
+          "display": "Jan, który do tej pory słuchał w milczeniu, odłożył kredę na balustradę i podszedł do tablicy z napisem.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Jan",
-          "text": "Brama pyta o odległość, a potem o stopień. To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści.",
-          "distractors": [
-            "Brama pyta o imię, a potem o kolor szaty. Z granicą nie ma to związku.",
-            "Brama milczy. Stoimy przy płocie i czekamy, aż ktoś otworzy furtkę."
-          ]
-        },
-        {
-          "speaker": "Maria",
-          "text": "Pokaż na przykładzie"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "A przy schodach połówkowych?"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Tam też jest zero?"
+          "text": "– Brama pyta o odległość, a potem o stopień.",
+          "display": "– Brama pyta o odległość, a potem o stopień.",
+          "levels": []
         },
         {
           "speaker": "Jan",
-          "text": "definicja nie mówi, że wyrazy mają kiedykolwiek równać się granicy. Mówi tylko, że od pewnego miejsca są bliżej, niż ktokolwiek zażąda."
+          "text": "To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści.",
+          "display": "To dokładnie definicja granicy ciągu, tylko zapisana językiem opowieści.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Mówimy, że ciąg (𝑎𝑛 ) ma granicę 𝑔, jeśli dla każdej liczby 𝜀 > 0 istnieje takie 𝑁 , że dla każdego 𝑛 ≥ 𝑁 zachodzi",
+          "display": "Mówimy, że ciąg (an ) ma granicę g, jeśli dla każdej liczby  > 0 istnieje takie N , że dla każdego n ≥ N zachodzi",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "|𝑎𝑛 − 𝑔| < 𝜀.",
+          "display": "|an − g| < .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Liczba 𝜀 to ta odległość, którą podajemy bramie.",
+          "display": "Liczba  to ta odległość, którą podajemy bramie.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.6,
+            "z": -1.72
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Liczba 𝑁 to numer stopnia, od którego wszystkie wyrazy leżą już w tej odległości od 𝑔.",
+          "display": "Liczba N to numer stopnia, od którego wszystkie wyrazy leżą już w tej odległości od g.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Piszemy wtedy lim𝑛→∞ 𝑎𝑛 = 𝑔.",
+          "display": "Piszemy wtedy limn→∞ an = g.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Pokaż na przykładzie – poprosiła Maria.",
+          "display": "– Pokaż na przykładzie – poprosiła Maria.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -0.95,
+            "z": 6.8
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Weźmy 𝑏𝑛 = 𝑛1 i granicę 𝑔 = 0.",
+          "display": "– Weźmy bn = {{1/n}} i granicę g = 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Mamy |𝑏𝑛 − 0| = 𝑛1 .",
+          "display": "Mamy |bn − 0| = {{1/n}} .",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.07,
+            "z": -0.15
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Warunek 𝑛1 < 𝜀 jest równoważny 𝑛 > 1𝜀 .",
+          "display": "Warunek {{1/n}} <  jest równoważny n > 1 .",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Jeśli brama 1 poda mi 𝜀 = 100 , to potrzebuję 𝑛 > 100, więc mogę wziąć 𝑁 = 101.",
+          "display": "Jeśli brama 1 poda mi  = 100 , to potrzebuję n > 100, więc mogę wziąć N = 101.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Od stu pierwszego wyrazu wszystkie 1 wyrazy są bliżej zera niż o jedną setną.",
+          "display": "Od stu pierwszego wyrazu wszystkie 1 wyrazy są bliżej zera niż o jedną setną.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.41,
+            "z": -1.03
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝜀 = 1000 wystarczy 𝑁 = 1001.",
+          "display": "Dla  = 1000 wystarczy N = 1001.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla każdego 𝜀 potrafię podać 𝑁 , 1 więc granica ciągu 𝑛 jest równa zero.",
+          "display": "Dla każdego  potrafię podać N , 1 więc granica ciągu n jest równa zero.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Iwo",
-          "text": "Czyli granica to miejsce, do którego droga zmierza"
+          "text": "– A przy schodach połówkowych?",
+          "display": "– A przy schodach połówkowych?",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "Nawet jeśli nigdy go nie dotknę."
+          "text": "– zapytał Iwo.",
+          "display": "– zapytał Iwo.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Tam też jest zero?",
+          "display": "– Tam też jest zero?",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Też – potwierdził Jan.",
+          "display": "– Też – potwierdził Jan.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Bo 21𝑛 < 𝜀 dla dostatecznie dużych 𝑛, a więc lim 21𝑛 = 0.",
+          "display": "– Bo {{1/2^n}} <  dla dostatecznie dużych n, a więc lim {{1/2^n}} = 0.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.96,
+            "z": -2.07
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Zauważ coś jeszcze: definicja nie mówi, że wyrazy mają kiedykolwiek równać się granicy.",
+          "display": "Zauważ coś jeszcze: definicja nie mówi, że wyrazy mają kiedykolwiek równać się granicy.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Mówi tylko, że od pewnego miejsca są bliżej, niż ktokolwiek zażąda.",
+          "display": "Mówi tylko, że od pewnego miejsca są bliżej, niż ktokolwiek zażąda.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo spojrzał na kafel z kredowymi schodkami, a potem na złotą bramę na wzgórzu.",
+          "display": "Iwo spojrzał na kafel z kredowymi schodkami, a potem na złotą bramę na wzgórzu.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 3.41,
+            "z": 5.43
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Brama jakby zamigotała, jakby przytakiwała.",
+          "display": "Brama jakby zamigotała, jakby przytakiwała.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Czyli granica to miejsce, do którego droga zmierza – powiedział powoli.",
+          "display": "– Czyli granica to miejsce, do którego droga zmierza – powiedział powoli.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.14,
+            "z": 4.43
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Nawet jeśli nigdy go nie dotknę.",
+          "display": "– Nawet jeśli nigdy go nie dotknę.",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "Właśnie tak"
+          "text": "– Właśnie tak – odpowiedział Euklides.",
+          "display": "– Właśnie tak – odpowiedział Euklides.",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze."
+          "text": "– A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze.",
+          "display": "– A teraz zobaczymy, jakie rodzaje schodów prowadzą na to wzgórze.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.95,
+            "z": -2.4
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Kafel Iwa po pięciu krokach połowienia oraz ciągi 𝑏𝑛 = 𝑛1 i 𝑎𝑛 = 21𝑛 .",
+          "display": "Kafel Iwa po pięciu krokach połowienia oraz ciągi bn = {{1/n}} i an = {{1/2^n}} .",
+          "levels": []
         },
         {
           "speaker": "Narrator",
@@ -146,12 +721,17 @@
           "display": "Co zostaje z kafla po pięciu połowieniach i dlaczego zawsze coś zostaje?",
           "levels": [
             "iwo"
-          ]
+          ],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Narrator",
           "text": "A dla starszych: jak działa definicja granicy z 𝜀 i 𝑁 i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
-          "display": "Jak działa definicja granicy z ε i N i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
+          "display": "Jak działa definicja granicy z  i N i dlaczego nie wymaga ona, aby wyrazy kiedykolwiek były równe granicy?",
           "levels": [
             "maria",
             "jan"
@@ -161,7 +741,9 @@
       "bridge": [
         {
           "speaker": "Narrator",
-          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "display": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "levels": []
         }
       ]
     },
@@ -170,100 +752,603 @@
       "opening": [
         {
           "speaker": "Narrator",
-          "text": "Na wzgórzu schody rozdzielały się na dwie boczne ścieżki. Po lewej stronie stopnie były równe i wysokie, ułożone jak drabina. Po prawej każdy następny stopień był albo dwa razy większy od poprzedniego, albo trzy razy mniejszy."
+          "text": "Na wzgórzu schody rozdzielały się na dwie boczne ścieżki.",
+          "display": "Na wzgórzu schody rozdzielały się na dwie boczne ścieżki.",
+          "levels": []
         },
         {
-          "speaker": "Iwo",
-          "text": "Policzę, ile kamyków jest na następnych stopniach!"
+          "speaker": "Narrator",
+          "text": "Po lewej stronie stopnie były równe i wysokie, ułożone jak drabina.",
+          "display": "Po lewej stronie stopnie były równe i wysokie, ułożone jak drabina.",
+          "levels": []
         },
         {
-          "speaker": "Iwo",
-          "text": "Trzy, siedem, jedenaście, piętnaście, dziewiętnaście. Za każdym razem dodaję cztery!",
+          "speaker": "Narrator",
+          "text": "Po prawej każdy następny stopień był albo dwa razy większy od poprzedniego, albo trzy razy mniejszy.",
+          "display": "Po prawej każdy następny stopień był albo dwa razy większy od poprzedniego, albo trzy razy mniejszy.",
+          "levels": [],
           "distractors": [
-            "Trzy, sześć, dwanaście. To kamienie z prawej ścieżki, nie z lewej drabiny.",
-            "Na stopniach leżą świece, nie kamyki, i gasną jedna po drugiej."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
-          "speaker": "Maria",
-          "text": "Tak właśnie wygląda ciąg arytmetyczny"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą. Tu 𝑟 = 4.",
-          "display": "Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby r, zwanej różnicą. Tu r = 4."
-        },
-        {
-          "speaker": "Iwo",
-          "text": "A ile kamyków jest razem na pierwszych pięciu stopniach?"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Dodajemy 3+7 +11+15+19 = 55."
+          "speaker": "Narrator",
+          "text": "Na pierwszym stopniu lewej drabiny leżały trzy kamyki, na drugim siedem, na trzecim jedenaście.",
+          "display": "Na pierwszym stopniu lewej drabiny leżały trzy kamyki, na drugim siedem, na trzecim jedenaście.",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "Tu się podwaja!"
+          "text": "– Policzę, ile kamyków jest na następnych stopniach!",
+          "display": "– Policzę, ile kamyków jest na następnych stopniach!",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.35,
+            "z": 0.42
+          }
         },
         {
           "speaker": "Iwo",
-          "text": "Gdybym tak podwajał monetę, po dziesięciu razach miałbym 1024 monety!"
+          "text": "– zawołał Iwo i zaczął liczyć na palcach.",
+          "display": "– zawołał Iwo i zaczął liczyć na palcach.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Trzy, siedem, jedenaście, piętnaście, dziewiętnaście.",
+          "display": "– Trzy, siedem, jedenaście, piętnaście, dziewiętnaście.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Za każdym razem dodaję cztery!",
+          "display": "Za każdym razem dodaję cztery!",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.95,
+            "z": -1.46
+          }
         },
         {
           "speaker": "Maria",
-          "text": "Ciąg geometryczny"
+          "text": "– Tak właśnie wygląda ciąg arytmetyczny – powiedziała Maria i zapisała w notatniku: 3, 7, 11, 15, 19, … – Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby 𝑟, zwanej różnicą.",
+          "display": "– Tak właśnie wygląda ciąg arytmetyczny – powiedziała Maria i zapisała w notatniku: 3, 7, 11, 15, 19, … – Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby r, zwanej różnicą.",
+          "levels": []
         },
         {
           "speaker": "Maria",
-          "text": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem.",
-          "display": "Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem.",
+          "text": "Tu 𝑟 = 4.",
+          "display": "Tu r = 4.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 0.58,
+            "z": 6.86
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Wyraz ogólny wyraża się wzorem",
+          "display": "Wyraz ogólny wyraża się wzorem",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑎𝑛 = 𝑎1 + (𝑛 − 1) 𝑟.",
+          "display": "An = a1 + (n − 1) r.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dla naszych kamyków: 𝑎𝑛 = 3 + 4(𝑛 − 1) = 4𝑛 − 1.",
+          "display": "Dla naszych kamyków: an = 3 + 4(n − 1) = 4n − 1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.64,
+            "z": 1.43
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dwudziesty stopień ma więc 𝑎20 = 79 kamyków.",
+          "display": "Dwudziesty stopień ma więc a20 = 79 kamyków.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– A ile kamyków jest razem na pierwszych pięciu stopniach?",
+          "display": "– A ile kamyków jest razem na pierwszych pięciu stopniach?",
+          "levels": [],
           "distractors": [
-            "Każdy wyraz powstaje przez dorysowanie kamyka innego koloru. Nie ma tu jednej liczby, która je łączy.",
-            "Wyrazy bierzemy z kapelusza. Następny stopień nie zależy od poprzedniego."
-          ]
-        },
-        {
-          "speaker": "Maria",
-          "text": "Spójrzcie teraz na to, jak ciągi się zachowują"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0.",
-          "display": "Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli {{a_{n+1} − a_n > 0}}."
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Iwo",
-          "text": "Czyli ciąg może nie być monotoniczny, a i tak mieć granicę"
+          "text": "– zapytał Iwo.",
+          "display": "– zapytał Iwo.",
+          "levels": []
         },
         {
-          "speaker": "Jan",
-          "text": "Zacznijmy od ciągu arytmetycznego. Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞.",
-          "display": "Zacznijmy od ciągu arytmetycznego. Jeśli r > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞."
+          "speaker": "Iwo",
+          "text": "– Dodajemy 3+7 +11+15+19 = 55.",
+          "display": "– Dodajemy 3+7 +11+15+19 = 55.",
+          "levels": []
         },
         {
-          "speaker": "Jan",
-          "text": "Ciekawiej jest z ciągiem 𝑞 𝑛 . Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0.",
-          "display": "Ciekawiej jest z ciągiem {{q^n}}. Jeśli |q| < 1, to {{q^n → 0}}."
+          "speaker": "Iwo",
+          "text": "Można to zrobić sprytnie: pierwszy i ostatni dają 22, drugi i przedostatni też 22, a środkowy to 11, czyli połowa tej liczby.",
+          "display": "Można to zrobić sprytnie: pierwszy i ostatni dają 22, drugi i przedostatni też 22, a środkowy to 11, czyli połowa tej liczby.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         },
         {
-          "speaker": "Jan",
-          "text": "To mi daje coś nowego"
+          "speaker": "Iwo",
+          "text": "Ogólnie suma 𝑛 pierwszych wyrazów wynosi",
+          "display": "Ogólnie suma n pierwszych wyrazów wynosi",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑛 (𝑎1 + 𝑎𝑛 ) 𝑆𝑛 = . 2 20 (3+79) Dla 𝑛 = 5 jest 𝑆5 = 5⋅22 2 = 55, a dla 𝑛 = 20 mamy 𝑆20 = 2 = 820.",
+          "display": "N (a1 + an ) Sn = . 2 20 (3+79) Dla n = 5 jest S5 = 5⋅22 2 = 55, a dla n = 20 mamy S20 = 2 = 820.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -3.8,
+            "z": 4.96
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Po prawej stronie schody wyglądały inaczej.",
+          "display": "Po prawej stronie schody wyglądały inaczej.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pierwszy stopień miał trzy kamyki, drugi sześć, trzeci dwanaście, czwarty dwadzieścia cztery.",
+          "display": "Pierwszy stopień miał trzy kamyki, drugi sześć, trzeci dwanaście, czwarty dwadzieścia cztery.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Tu się podwaja!",
+          "display": "– Tu się podwaja!",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.56,
+            "z": -2.23
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– wykrzyknął Iwo.",
+          "display": "– wykrzyknął Iwo.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Gdybym tak podwajał monetę, po dziesięciu razach miałbym 1024 monety!",
+          "display": "– Gdybym tak podwajał monetę, po dziesięciu razach miałbym 1024 monety!",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 4.27,
+            "z": 4.16
+          }
         },
         {
           "speaker": "Maria",
-          "text": "A co z liczbą 0,999 …?"
+          "text": "– Ciąg geometryczny – powiedziała Maria.",
+          "display": "– Ciąg geometryczny – powiedziała Maria.",
+          "levels": []
         },
         {
-          "speaker": "Jan",
-          "text": "Tak. I nie ma w tym oszustwa, bo „=” oznacza tu, że granica ciągu sum częściowych jest równa 1."
+          "speaker": "Maria",
+          "text": "– Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę 𝑞, zwaną ilorazem.",
+          "display": "– Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q, zwaną ilorazem.",
+          "levels": []
         },
         {
-          "speaker": "Jan",
-          "text": "Ciąg rosnący i ograniczony z góry ma granicę. Podobnie ciąg malejący i ograniczony z dołu.",
+          "speaker": "Maria",
+          "text": "Tutaj 𝑞 = 2.",
+          "display": "Tutaj q = 2.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.33,
+            "z": 4.04
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Wyraz ogólny to",
+          "display": "Wyraz ogólny to",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑏𝑛 = 𝑏1 𝑞 𝑛−1 , więc dla tego ciągu 𝑏𝑛 = 3 ⋅ 2𝑛−1 .",
+          "display": "Bn = b1 {{q^n}}−1 , więc dla tego ciągu bn = 3 ⋅ 2n−1 .",
+          "levels": [],
           "distractors": [
-            "Granicę ma tylko lewa drabina. Prawa ścieżka milczy i nie mówi nic o końcu.",
-            "Ciąg, który skacze w górę i w dół, zostaje na zawsze na pierwszym kamyku."
-          ]
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Suma pierwszych 𝑛 wyrazów, gdy 𝑞 ≠ 1, wynosi",
+          "display": "Suma pierwszych n wyrazów, gdy q ≠ 1, wynosi",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1 − 𝑞𝑛 𝑆𝑛 = 𝑏 1 . 1−𝑞 Dla 𝑛 = 5 otrzymujemy 𝑆5 = 3 ⋅ 1−32 1−2 = 93.",
+          "display": "− qn Sn = b 1 . 1−q Dla n = 5 otrzymujemy S5 = 3 ⋅ 1−32 1−2 = 93.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Rzeczywiście: 3 + 6 + 12 + 24 + 48 = 93.",
+          "display": "Rzeczywiście: 3 + 6 + 12 + 24 + 48 = 93.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na prawej ścieżce, nieco dalej, stały też stopnie dzielone przez trzy: 81, 27, 9, 3, 1.",
+          "display": "Na prawej ścieżce, nieco dalej, stały też stopnie dzielone przez trzy: 81, 27, 9, 3, 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Maria zapisała to jako ciąg geometryczny z 𝑏1 = 81 i 𝑞 = 31 .",
+          "display": "Maria zapisała to jako ciąg geometryczny z b1 = 81 i q = 31 .",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 0.35,
+            "z": 6.89
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Po pięciu wyrazach suma wynosi 121.",
+          "display": "Po pięciu wyrazach suma wynosi 121.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Spójrzcie teraz na to, jak ciągi się zachowują – powiedziała Maria.",
+          "display": "– Spójrzcie teraz na to, jak ciągi się zachowują – powiedziała Maria.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli 𝑎𝑛+1 − 𝑎𝑛 > 0.",
+          "display": "– Mówimy, że ciąg jest rosnący, gdy każdy następny wyraz jest większy od poprzedniego, czyli {{a_{n+1} − a_n > 0}}.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.59,
+            "z": 1.19
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Jest malejący, gdy ta różnica jest ujemna.",
+          "display": "Jest malejący, gdy ta różnica jest ujemna.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ciąg arytmetyczny jest rosnący, gdy 𝑟 > 0, stały, gdy 𝑟 = 0, i malejący, gdy 𝑟 < 0.",
+          "display": "Ciąg arytmetyczny jest rosnący, gdy r > 0, stały, gdy r = 0, i malejący, gdy r < 0.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 2.4,
+            "z": -1.84
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Ciąg geometryczny o dodatnim pierwszym wyrazie jest rosnący, gdy 𝑞 > 1, i malejący, gdy 0 < 𝑞 < 1.",
+          "display": "Ciąg geometryczny o dodatnim pierwszym wyrazie jest rosnący, gdy q > 1, i malejący, gdy 0 < q < 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Natomiast gdy 𝑞 < 0, wyrazy na przemian zmieniają znak i ciąg nie jest monotoniczny.",
+          "display": "Natomiast gdy q < 0, wyrazy na przemian zmieniają znak i ciąg nie jest monotoniczny.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Weźmy 8, −4, 2, −1, 21 , … z 𝑞 = − 21 .",
+          "display": "Weźmy 8, −4, 2, −1, 21 , … z q = − 21 .",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.72,
+            "z": 6.84
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Skacze raz w górę, raz w dół, a mimo to zbliża się do zera.",
+          "display": "Skacze raz w górę, raz w dół, a mimo to zbliża się do zera.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Czyli ciąg może nie być monotoniczny, a i tak mieć granicę – powiedział Iwo, kiwając głową z uznaniem.",
+          "display": "– Czyli ciąg może nie być monotoniczny, a i tak mieć granicę – powiedział Iwo, kiwając głową z uznaniem.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan oparł kredę o balustradę i zaczął pisać na kamiennej płycie.",
+          "display": "Jan oparł kredę o balustradę i zaczął pisać na kamiennej płycie.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Zacznijmy od ciągu arytmetycznego.",
+          "display": "– Zacznijmy od ciągu arytmetycznego.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Jeśli 𝑟 > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞.",
+          "display": "Jeśli r > 0, wyrazy rosną nieograniczenie, więc granica jest równa +∞.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Jeśli 𝑟 < 0, to −∞.",
+          "display": "Jeśli r < 0, to −∞.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Tylko dla 𝑟 = 0 ciąg jest stały i ma granicę równą swojej wartości.",
+          "display": "Tylko dla r = 0 ciąg jest stały i ma granicę równą swojej wartości.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 4.17,
+            "z": 4.37
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Nasza drabina z kamykami nigdy nie ustabilizuje się na jednej liczbie.",
+          "display": "Nasza drabina z kamykami nigdy nie ustabilizuje się na jednej liczbie.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zakreślił kredą ciąg geometryczny. 1 – Ciekawiej jest z ciągiem 𝑞 𝑛 .",
+          "display": "Zakreślił kredą ciąg geometryczny. 1 – Ciekawiej jest z ciągiem {{q^n}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jeśli |𝑞| < 1, to 𝑞 𝑛 → 0.",
+          "display": "Jeśli |q| < 1, to {{q^n}} → 0.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.41,
+            "z": 3.81
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pokażę dlaczego dla 0 < 𝑞 < 1.",
+          "display": "Pokażę dlaczego dla 0 < q < 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Napiszmy 𝑞 = 1+ℎ dla 𝑛 pewnego ℎ > 0.",
+          "display": "Napiszmy q = 1+ℎ dla n pewnego ℎ > 0.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -2.18,
+            "z": -1.97
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Z nierówności Bernoulliego (1 + ℎ) ≥ 1 + 𝑛ℎ dostajemy",
+          "display": "Z nierówności Bernoulliego (1 + ℎ) ≥ 1 + nℎ dostajemy",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1 1 1 0 < 𝑞𝑛 = ≤ < , (1 + ℎ)𝑛 1 + 𝑛ℎ 𝑛ℎ a prawa strona dąży do zera.",
+          "display": "1 1 0 < qn = ≤ < , (1 + ℎ)n 1 + nℎ nℎ a prawa strona dąży do zera.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dla 𝑞 > 1 potęgi 𝑞 𝑛 rosną do +∞.",
+          "display": "Dla q > 1 potęgi {{q^n}} rosną do +∞.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.57,
+            "z": 5.26
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dla 𝑞 = −1 ciąg (−1)𝑛 skacze między −1 i 1 i nie ma granicy. 𝑛 – To mi daje coś nowego – dodał po chwili Jan.",
+          "display": "Dla q = −1 ciąg (−1)n skacze między −1 i 1 i nie ma granicy. n – To mi daje coś nowego – dodał po chwili Jan.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "– Skoro 𝑞 𝑛 → 0 dla |𝑞| < 1, to w sumie 𝑆𝑛 = 𝑏1 1−𝑞 1−𝑞 zbliża się do liczby",
+          "display": "– Skoro {{q^n}} → 0 dla |q| < 1, to w sumie Sn = b1 1−q 1−q zbliża się do liczby",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑏1 lim 𝑆𝑛 = . 𝑛→∞ 1−𝑞 To jest suma nieskończenie wielu wyrazów, czyli szereg geometryczny.",
+          "display": "B1 lim Sn = . n→∞ 1−q To jest suma nieskończenie wielu wyrazów, czyli szereg geometryczny.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dla kafla Iwa mamy 𝑏1 = 21 i 𝑞 = 12 , więc 1/2 suma wynosi 1/2 = 1.",
+          "display": "Dla kafla Iwa mamy b1 = 21 i q = 12 , więc 1/2 suma wynosi 1/2 = 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dokładnie tyle, ile ma cała droga do bramy.",
+          "display": "Dokładnie tyle, ile ma cała droga do bramy.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zamalowane kawałki w limicie wypełniają cały kafel, choć żaden skończony krok nie zamaluje go w całości.",
+          "display": "Zamalowane kawałki w limicie wypełniają cały kafel, choć żaden skończony krok nie zamaluje go w całości.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "9 9 9 – A co z liczbą 0,999 …?",
+          "display": "9 9 – A co z liczbą 0,999 …?",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.6,
+            "z": -1.72
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "– zapytała Maria, zerkając do notatnika.",
+          "display": "– zapytała Maria, zerkając do notatnika.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "– Można ją zapisać jako 10 + 100 + 1000 + …, 9 1 9/10 czyli szereg geometryczny z 𝑏1 = 10 i 𝑞 = 10 .",
+          "display": "– Można ją zapisać jako 10 + 100 + 1000 + …, 9 1 9/10 czyli szereg geometryczny z b1 = 10 i q = 10 .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Suma to 9/10 = 1.",
+          "display": "Suma to 9/10 = 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -0.95,
+            "z": 6.8
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Tak.",
+          "display": "– Tak.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "I nie ma w tym oszustwa, bo „=” oznacza tu, że granica ciągu sum częściowych jest równa 1.",
+          "display": "I nie ma w tym oszustwa, bo „=” oznacza tu, że granica ciągu sum częściowych jest równa 1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.07,
+            "z": -0.15
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na koniec Jan podniósł kredę i napisał jedno zdanie, które otoczył podwójną linią:",
+          "display": "Na koniec Jan podniósł kredę i napisał jedno zdanie, które otoczył podwójną linią:",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Ciąg rosnący i ograniczony z góry ma granicę.",
+          "display": "– Ciąg rosnący i ograniczony z góry ma granicę.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Podobnie ciąg malejący i ograniczony z dołu.",
+          "display": "Podobnie ciąg malejący i ograniczony z dołu.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.41,
+            "z": -1.03
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "To twierdzenie przyda nam się za chwilę.",
+          "display": "To twierdzenie przyda nam się za chwilę.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Cztery ciągi z rozdziału: arytmetyczny, geometryczny, malejący i naprzemienny.",
+          "display": "Cztery ciągi z rozdziału: arytmetyczny, geometryczny, malejący i naprzemienny.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Narrator",
@@ -276,7 +1361,7 @@
         {
           "speaker": "Narrator",
           "text": "A dla starszych: dlaczego 𝑞 𝑛 → 0 dla |𝑞| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
-          "display": "Dlaczego {{q^n → 0}} dla |q| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
+          "display": "Dlaczego {{q^n}} → 0 dla |q| < 1 i jak z tego wynika wzór na sumę szeregu geometrycznego?",
           "levels": [
             "maria",
             "jan"
@@ -286,7 +1371,9 @@
       "bridge": [
         {
           "speaker": "Narrator",
-          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "display": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "levels": []
         }
       ]
     },
@@ -294,123 +1381,650 @@
       "id": 3,
       "opening": [
         {
-          "speaker": "Euklides",
-          "text": "To brzmi jak zagadka o oprocentowaniu"
+          "speaker": "Narrator",
+          "text": "Powyżej rozdroża schody zwężały się i prowadziły do okrągłego tarasu.",
+          "display": "Powyżej rozdroża schody zwężały się i prowadziły do okrągłego tarasu.",
+          "levels": []
         },
         {
-          "speaker": "Euklides",
-          "text": "Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku.",
+          "speaker": "Narrator",
+          "text": "Pośrodku stał kamienny stolik, a na nim leżała złota moneta.",
+          "display": "Pośrodku stał kamienny stolik, a na nim leżała złota moneta.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wokół stolika, na niskiej kamiennej ławie, ktoś ułożył dziwną tabliczkę z napisem: „Dzielę rok na coraz więcej części i w każdej doliczam coraz mniejszy procent”.",
+          "display": "Wokół stolika, na niskiej kamiennej ławie, ktoś ułożył dziwną tabliczkę z napisem: „Dzielę rok na coraz więcej części i w każdej doliczam coraz mniejszy procent”.",
+          "levels": [],
           "distractors": [
-            "Kupiec zabiera monetę ze stolika i oddaje ją dopiero po stu latach, bez dokładania.",
-            "Zamiast monety na stoliku leży kafel z ogrodu i kawałek kredy."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– To brzmi jak zagadka o oprocentowaniu – powiedział Euklides.",
+          "display": "– To brzmi jak zagadka o oprocentowaniu – powiedział Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku.",
+          "display": "– Wyobraźcie sobie, że macie jedną monetę, a kupiec obiecuje dodać do niej całą jej wartość na koniec roku.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.35,
+            "z": 0.42
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Jeśli doliczy raz, dostaniecie 2 monety.",
+          "display": "Jeśli doliczy raz, dostaniecie 2 monety.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Jeśli podzieli rok na dwie połowy i doliczy w każdej po połowie bieżącej wartości, będzie więcej.",
+          "display": "Jeśli podzieli rok na dwie połowy i doliczy w każdej po połowie bieżącej wartości, będzie więcej.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A co, jeśli podzieli rok na dziesięć, sto, tysiąc części? 𝑛 – To jest wyrażenie (1 + 𝑛1 ) !",
+          "display": "A co, jeśli podzieli rok na dziesięć, sto, tysiąc części? n – To jest wyrażenie {{(1 + 1/n)^n}} !",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.95,
+            "z": -1.46
+          }
         },
         {
           "speaker": "Maria",
-          "text": "To jest wyrażenie (1 + 𝑛1 ) !",
-          "display": "To jest wyrażenie {{(1 + 1/n)^n}}!"
+          "text": "– zawołała Maria i wpisała do notatnika kilka liczb.",
+          "display": "– zawołała Maria i wpisała do notatnika kilka liczb.",
+          "levels": []
         },
         {
           "speaker": "Maria",
-          "text": "Dla 𝑛 = 1 mamy 2. Dla 𝑛 = 2 mamy 2,25. Dla 𝑛 = 3 jest około 2,370.",
-          "display": "Dla n = 1 mamy 2. Dla n = 2 mamy 2,25. Dla n = 3 jest około 2,370."
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Rośnie!"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Ale coraz wolniej. Jakby wchodził po schodach, które są coraz niższe."
+          "text": "Notatnik świecił jasnym błękitem, gdy liczył.",
+          "display": "Notatnik świecił jasnym błękitem, gdy liczył.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 0.58,
+            "z": 6.86
+          }
         },
         {
           "speaker": "Maria",
-          "text": "I wygląda na to, że nigdy nie przekroczy trzech",
+          "text": "– Dla 𝑛 = 1 mamy 2.",
+          "display": "– Dla n = 1 mamy 2.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 2 mamy 2,25.",
+          "display": "Dla n = 2 mamy 2,25.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 3 jest około 2,370.",
+          "display": "Dla n = 3 jest około 2,370.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.64,
+            "z": 1.43
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 10 jest około 2,594.",
+          "display": "Dla n = 10 jest około 2,594.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑛 = 100 jest około 2,705, dla 𝑛 = 1000 około 2,717, a dla miliona około 2,71828.",
+          "display": "Dla n = 100 jest około 2,705, dla n = 1000 około 2,717, a dla miliona około 2,71828.",
+          "levels": [],
           "distractors": [
-            "Tabela od razu spada do zera i złota moneta znika ze stolika.",
-            "Liczby na tabliczce są imionami kupców, a nie wynikami rachunku."
-          ]
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         },
         {
-          "speaker": "Jan",
+          "speaker": "Maria",
+          "text": "– Rośnie!",
+          "display": "– Rośnie!",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– zauważył Iwo.",
+          "display": "– zauważył Iwo.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Ale coraz wolniej.",
+          "display": "– Ale coraz wolniej.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Jakby wchodził po schodach, które są coraz niższe.",
+          "display": "Jakby wchodził po schodach, które są coraz niższe.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– I wygląda na to, że nigdy nie przekroczy trzech – dodała Maria.",
+          "display": "– I wygląda na to, że nigdy nie przekroczy trzech – dodała Maria.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -3.8,
+            "z": 4.96
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan zdjął okulary, przetarł je rąbkiem rękawa i znowu założył. 𝑛 – Wyobraźmy to sobie jako ciąg 𝑒𝑛 = (1 + 𝑛1 ) .",
+          "display": "Jan zdjął okulary, przetarł je rąbkiem rękawa i znowu założył. n – Wyobraźmy to sobie jako ciąg en = {{(1 + 1/n)^n}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
           "text": "Można pokazać, że jest rosnący i ograniczony z góry przez 3.",
-          "distractors": [
-            "Ciąg na tablicy maleje, a moneta robi się coraz lżejsza i znika.",
-            "Kupiec dopisuje imiona gości, a nie liczby, więc o końcu drogi nie ma mowy."
-          ]
+          "display": "Można pokazać, że jest rosnący i ograniczony z góry przez 3.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A skoro ciąg rosnący i ograniczony z góry ma granicę, ta granica istnieje.",
+          "display": "A skoro ciąg rosnący i ograniczony z góry ma granicę, ta granica istnieje.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.56,
+            "z": -2.23
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nazywamy ją liczbą 𝑒:",
+          "display": "Nazywamy ją liczbą e:",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1 𝑛 𝑒 = lim (1 + ) ≈ 2,71828. 𝑛→∞ 𝑛",
+          "display": "N e = lim (1 + ) ≈ 2,71828. n→∞ n",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 4.27,
+            "z": 4.16
+          }
         },
         {
           "speaker": "Euklides",
-          "text": "To jedna z najważniejszych liczb w matematyce"
+          "text": "– To jedna z najważniejszych liczb w matematyce – powiedział Euklides.",
+          "display": "– To jedna z najważniejszych liczb w matematyce – powiedział Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Pojawia się tam, gdzie coś rośnie albo maleje proporcjonalnie do własnej wielkości.",
+          "display": "– Pojawia się tam, gdzie coś rośnie albo maleje proporcjonalnie do własnej wielkości.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Wróci jeszcze w naszej opowieści.",
+          "display": "Wróci jeszcze w naszej opowieści.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.33,
+            "z": 4.04
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan wyjął z torby gładką kamienną płytę, położył ją obok stolika i zaczął pisać.",
+          "display": "Jan wyjął z torby gładką kamienną płytę, położył ją obok stolika i zaczął pisać.",
+          "levels": []
         },
         {
           "speaker": "Jan",
-          "text": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 .",
-          "display": "Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania ε i N."
+          "text": "– Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania 𝜀 i 𝑁 .",
+          "display": "– Skoro mamy już sporo ciągów, potrzebujemy narzędzi, żeby liczyć granice bez ciągłego sprawdzania  i N .",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Oto twierdzenia o granicach.",
+          "display": "Oto twierdzenia o granicach.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Jeśli 𝑎𝑛 → 𝑎 oraz 𝑏𝑛 → 𝑏, to",
+          "display": "Jeśli an → a oraz bn → b, to",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑎𝑛 𝑎 𝑎𝑛 + 𝑏𝑛 → 𝑎 + 𝑏, 𝑎𝑛 ⋅ 𝑏𝑛 → 𝑎 ⋅ 𝑏, → (gdy 𝑏 ≠ 0). 𝑏𝑛 𝑏 Dodatkowo mamy twierdzenie o trzech ciągach: jeśli 𝑎𝑛 ≤ 𝑐𝑛 ≤ 𝑏𝑛 od pewnego miejsca, a ciągi 𝑎𝑛 i 𝑏𝑛 mają tę samą granicę 𝑔, to także 𝑐𝑛 → 𝑔.",
+          "display": "An a an + bn → a + b, an ⋅ bn → a ⋅ b, → (gdy b ≠ 0). bn b Dodatkowo mamy twierdzenie o trzech ciągach: jeśli an ≤ cn ≤ bn od pewnego miejsca, a ciągi an i bn mają tę samą granicę g, to także cn → g.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Maria",
-          "text": "A jak tego użyć do ciągu 3𝑛+1",
-          "display": "A jak tego użyć do ciągu {{(3n + 1)/(n + 2)}}?"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Dzielimy licznik i mianownik przez 𝑛:",
-          "display": "Dzielimy licznik i mianownik przez n:"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞ ∞ = 1? Nie wolno?",
-          "display": "Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞ = 1}}? Nie wolno?",
-          "distractors": [
-            "Euklidesie, czy mogę zamienić monetę na kamyki i przestać liczyć?",
-            "Napiszmy na tablicy tylko imię bramy. Reszta sama się ułoży."
-          ]
-        },
-        {
-          "speaker": "Euklides",
-          "text": "Bardzo dobre pytanie"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "Jan, opowiedz o symbolach nieoznaczonych."
-        },
-        {
-          "speaker": "Jan",
-          "text": "To skrót, który mówi: licznik i mianownik obydwa rosną"
+          "text": "– A jak tego użyć do ciągu 3𝑛+1 𝑛+2 ?",
+          "display": "– A jak tego użyć do ciągu {{(3n + 1)/(n + 2)}} n+2 ?",
+          "levels": []
         },
         {
           "speaker": "Maria",
-          "text": "Pokaż ∞ − ∞",
-          "display": "Pokaż ∞ − ∞"
+          "text": "– zapytała Maria.",
+          "display": "– zapytała Maria.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 0.35,
+            "z": 6.89
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Licznik i mianownik rosną do nieskończoności, więc nie widać, co z tego wyjdzie.",
+          "display": "– Licznik i mianownik rosną do nieskończoności, więc nie widać, co z tego wyjdzie.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Dzielimy licznik i mianownik przez 𝑛:",
+          "display": "– Dzielimy licznik i mianownik przez n:",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "3𝑛 + 1 3 + 𝑛1 3+0 = → = 3. 𝑛+2 1 + 𝑛2 1+0 Tu liczy się to, że 𝑛1 → 0 i twierdzenia o sumie oraz ilorazie.",
+          "display": "3n + 1 3 + {{1/n}} 3+0 = → = 3. n+2 1 + n2 1+0 Tu liczy się to, że {{1/n}} → 0 i twierdzenia o sumie oraz ilorazie.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.59,
+            "z": 1.19
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "A jeśli brama zapyta o 𝜀 = 100 1 , policzymy dokład3𝑛+1 5 5 1 nie: ∣ 𝑛+2 − 3∣ = 𝑛+2 .",
+          "display": "A jeśli brama zapyta o  = 100 1 , policzymy dokład{{(3n + 1)/(n + 2)}} 5 5 1 nie: ∣ n+2 − 3∣ = n+2 .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nierówność 𝑛+2 < 100 daje 𝑛 > 498, więc 𝑁 = 499.",
+          "display": "Nierówność n+2 < 100 daje n > 498, więc N = 499.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 2.4,
+            "z": -1.84
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Sprawdźmy: dla 𝑛 = 499 mamy 5 5 501 ≈ 0,00998 < 0,01, a dla 𝑛 = 498 dokładnie 500 = 0,01, czyli nie jest mniejsze.",
+          "display": "Sprawdźmy: dla n = 499 mamy 5 5 501 ≈ 0,00998 < 0,01, a dla n = 498 dokładnie 500 = 0,01, czyli nie jest mniejsze.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "2 – A co z ciągiem 2𝑛𝑛2+3𝑛 +1 ?",
+          "display": "– A co z ciągiem 2nn2+3n +1 ?",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "– spytała Maria.",
+          "display": "– spytała Maria.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.72,
+            "z": 6.84
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "2+ 3 – Dzielimy przez 𝑛2 i dostajemy 1+ 𝑛1 → 2. 𝑛2",
+          "display": "2+ 3 – Dzielimy przez n2 i dostajemy 1+ {{1/n}} → 2. n2",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo patrzył na zapisy w skupieniu.",
+          "display": "Iwo patrzył na zapisy w skupieniu.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zaczął marszczyć brwi.",
+          "display": "Zaczął marszczyć brwi.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że ∞ ∞ = 1?",
+          "display": "– Euklidesie, a co, jeśli licznik i mianownik rosną do nieskończoności, a ja napiszę, że {{∞/∞}} = 1?",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Nie wolno?",
+          "display": "Nie wolno?",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Bardzo dobre pytanie – odpowiedział czarodziej.",
+          "display": "– Bardzo dobre pytanie – odpowiedział czarodziej.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Jan, opowiedz o symbolach nieoznaczonych.",
+          "display": "– Jan, opowiedz o symbolach nieoznaczonych.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 4.17,
+            "z": 4.37
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Napis ∞ ∞ nie jest liczbą ani działaniem – zaczął Jan.",
+          "display": "– Napis {{∞/∞}} nie jest liczbą ani działaniem – zaczął Jan.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– To skrót, który mówi: licznik i mianownik obydwa rosną 2 nieograniczenie.",
+          "display": "– To skrót, który mówi: licznik i mianownik obydwa rosną 2 nieograniczenie.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Dla 𝑛𝑛 granica wynosi 1, dla 𝑛𝑛 jest +∞, dla 𝑛𝑛2 jest 0, a dla 3𝑛+1 𝑛+2 jest 3.",
+          "display": "Dla nn granica wynosi 1, dla nn jest +∞, dla nn2 jest 0, a dla {{(3n + 1)/(n + 2)}} n+2 jest 3.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.41,
+            "z": 3.81
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Ten sam symbol, różne wyniki.",
+          "display": "Ten sam symbol, różne wyniki.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Dlatego nazywamy go nieoznaczonym.",
+          "display": "Dlatego nazywamy go nieoznaczonym.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -2.18,
+            "z": -1.97
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Takich symboli jest siedem: 00 , ∞ ∞ 0 ∞ , 0 ⋅ ∞, ∞ − ∞, 1 , ∞ i 0 . 0",
+          "display": "Takich symboli jest siedem: 00 , {{∞/∞}} 0 ∞ , 0 ⋅ ∞, ∞ − ∞, 1 , ∞ i 0 . 0",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nieoznaczony nie znaczy nieskończony.",
+          "display": "Nieoznaczony nie znaczy nieskończony.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Znaczy: sama postać nie rozstrzyga, trzeba wykonać rachunek.",
+          "display": "Znaczy: sama postać nie rozstrzyga, trzeba wykonać rachunek.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.57,
+            "z": 5.26
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Pokaż ∞ − ∞ – poprosiła Maria. √ – Weźmy 𝑛2 + 𝑛 − 𝑛.",
+          "display": "– Pokaż ∞ − ∞ – poprosiła Maria. √ – Weźmy {{√(n^2 + n) − n}}.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Obydwa składniki rosną do nieskończoności.",
+          "display": "Obydwa składniki rosną do nieskończoności.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "Mnożymy i dzielimy przez wyrażenie sprzężone: 2 √𝑛2 + 𝑛 − 𝑛 = (𝑛 + 𝑛) − 𝑛2 𝑛 1 1 √ =√ = → . 𝑛2 + 𝑛 + 𝑛 𝑛2 + 𝑛 + 𝑛 1 √1 + + 1 2 𝑛",
+          "display": "Mnożymy i dzielimy przez wyrażenie sprzężone: 2 √{{√(n^2 + n) − n}} = (n + n) − n2 n 1 1 √ =√ = → . n2 + n + n n2 + n + n 1 √1 + + 1 2 n",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Różnica dwóch ogromnych liczb zbliża się do połowy.",
+          "display": "Różnica dwóch ogromnych liczb zbliża się do połowy.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ani do zera, ani do nieskończoności.",
+          "display": "Ani do zera, ani do nieskończoności.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– A 1∞ ?",
+          "display": "– A {{1^∞}} ?",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– zapytał Iwo, bo ten symbol brzmiał najdziwniej.",
+          "display": "– zapytał Iwo, bo ten symbol brzmiał najdziwniej.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.6,
+            "z": -1.72
+          }
         },
         {
           "speaker": "Jan",
-          "text": "Weźmy 𝑛2 + 𝑛 − 𝑛. Obydwa składniki rosną do nieskończoności.",
-          "display": "Weźmy {{√(n^2 + n) − n}}. Obydwa składniki rosną do nieskończoności."
-        },
-        {
-          "speaker": "Iwo",
-          "text": "A 1∞ ?",
-          "display": "A {{1^∞}}?"
+          "text": "– To właśnie nasza liczba 𝑒 – wskazał Jan na tabelkę Marii.",
+          "display": "– To właśnie nasza liczba e – wskazał Jan na tabelkę Marii.",
+          "levels": []
         },
         {
           "speaker": "Jan",
-          "text": "To właśnie nasza liczba 𝑒",
-          "display": "To właśnie nasza liczba e"
+          "text": "– Podstawa 1 + 𝑛1 zbliża się do jedynki, wykładnik rośnie do nieskończoności.",
+          "display": "– Podstawa 1 + {{1/n}} zbliża się do jedynki, wykładnik rośnie do nieskończoności.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Gdyby nie było nieoznaczoności, mielibyśmy 1∞ = 1.",
+          "display": "Gdyby nie było nieoznaczoności, mielibyśmy {{1^∞}} = 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -0.95,
+            "z": 6.8
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "A mamy 𝑒 ≈ 2,718. 𝑛 𝑛 Weźmy jeszcze (1 + 𝑛2 ) → 𝑒2 , a (1 + 𝑛12 ) → 1.",
+          "display": "A mamy e ≈ 2,718. n n Weźmy jeszcze (1 + n2 ) → e2 , a (1 + {{1/n}}2 ) → 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Wszystkie trzy mają kształt 1∞ , a wyniki są różne.",
+          "display": "Wszystkie trzy mają kształt {{1^∞}} , a wyniki są różne.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.07,
+            "z": -0.15
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Podobnie 𝑛 (1 − 𝑛1 ) → 1𝑒 .",
+          "display": "Podobnie n (1 − {{1/n}} ) → 1e .",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "To pewnie dlatego rozmawiamy o bramie, która pyta o numer stopnia"
+          "text": "– To pewnie dlatego rozmawiamy o bramie, która pyta o numer stopnia – mruknął Iwo.",
+          "display": "– To pewnie dlatego rozmawiamy o bramie, która pyta o numer stopnia – mruknął Iwo.",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "Bo nie wystarczy napisać symbol. Trzeba policzyć."
+          "text": "– Bo nie wystarczy napisać symbol.",
+          "display": "– Bo nie wystarczy napisać symbol.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.41,
+            "z": -1.03
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Trzeba policzyć.",
+          "display": "Trzeba policzyć.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Euklides uśmiechnął się i położył dłoń na ramieniu chłopca.",
+          "display": "Euklides uśmiechnął się i położył dłoń na ramieniu chłopca.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Euklides",
-          "text": "O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach.",
-          "display": "O liczbie e opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach."
+          "text": "– O liczbie 𝑒 opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach.",
+          "display": "– O liczbie e opowiem wam coś jeszcze, ale tylko to, co da się sprawdzić w źródłach.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Jakub Bernoulli w roku 𝑛 1683 badał ciągły procent składany i próbował znaleźć granicę wyrażenia (1 + 𝑛1 ) .",
+          "display": "Jakub Bernoulli w roku n 1683 badał ciągły procent składany i próbował znaleźć granicę wyrażenia {{(1 + 1/n)^n}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Pokazał, że leży ona między 2 a 3.",
+          "display": "Pokazał, że leży ona między 2 a 3.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "A oznaczenie 𝑒 pojawiło się po raz pierwszy w liście Eulera do Goldbacha w roku 1731.",
+          "display": "A oznaczenie e pojawiło się po raz pierwszy w liście Eulera do Goldbacha w roku 1731.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Powodu, dla którego Euler wybrał akurat tę literę, nie znamy, więc nie warto zgadywać.",
+          "display": "Powodu, dla którego Euler wybrał akurat tę literę, nie znamy, więc nie warto zgadywać.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.96,
+            "z": -2.07
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "√ Ciąg (1 + 𝑛1 )𝑛 rośnie ku 𝑒, a 𝑛2 + 𝑛 − 𝑛 zbliża się do 12 .",
+          "display": "√ Ciąg {{(1 + 1/n)^n}}n rośnie ku e, a {{√(n^2 + n) − n}} zbliża się do 12 .",
+          "levels": []
         },
         {
           "speaker": "Narrator",
@@ -423,17 +2037,24 @@
         {
           "speaker": "Narrator",
           "text": "A dla starszych: √ dlaczego ∞ ∞ i1 ∞ nazywamy symbolami nieoznaczonymi i jak 𝑛2 + 𝑛 − 𝑛 pokazuje, że ∞ − ∞ nie musi być zerem?",
-          "display": "Dlaczego {{∞/∞}} i {{1^∞}} nazywamy symbolami nieoznaczonymi i jak {{√(n^2 + n) − n}} pokazuje, że ∞ − ∞ nie musi być zerem?",
+          "display": "√ dlaczego {{∞/∞}} {{1^∞}} nazywamy symbolami nieoznaczonymi i jak {{√(n^2 + n) − n}} pokazuje, że ∞ − ∞ nie musi być zerem?",
           "levels": [
             "maria",
             "jan"
-          ]
+          ],
+          "gate": "walk",
+          "spot": {
+            "x": 3.41,
+            "z": 5.43
+          }
         }
       ],
       "bridge": [
         {
           "speaker": "Narrator",
-          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "display": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "levels": []
         }
       ]
     },
@@ -441,93 +2062,535 @@
       "id": 4,
       "opening": [
         {
-          "speaker": "Iwo",
-          "text": "Jednej deski brakuje, dokładnie w środku"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Ale po lewej i po prawej most jest normalny."
-        },
-        {
-          "speaker": "Maria",
-          "text": "Zbadajmy go liczbami"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!",
-          "distractors": [
-            "Mgła zasłania cały most i nie widać ani jednej deski.",
-            "Idę tylko od brzegu i zawracam, zanim dojdę do środka."
-          ]
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Wystarczy włożyć brakującą deskę na wysokości cztery i most będzie gładki."
-        },
-        {
-          "speaker": "Maria",
-          "text": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
-          "display": "Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w samym punkcie.",
-          "distractors": [
-            "Granica funkcji to kolor mgły nad strumieniem, a deski nie mają tu znaczenia.",
-            "Patrzymy tylko na deskę na brzegu i nie obchodzimy mostu z żadnej strony."
-          ]
-        },
-        {
-          "speaker": "Euklides",
-          "text": "A teraz coś trudniejszego, bez skracania"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest 𝑥 0,99998. To zmierza do jedynki. A 𝑒 𝑥−1 : dla 𝑥 = 1 jest około 1,718, dla 𝑥 = 0,5 około 1,297, dla 𝑥 = 0,1 około 1,0517, dla 𝑥 = 0,01 około 1,00502 i dla 𝑥 = 0,001 około 1,0005. Też do jedynki!",
-          "display": "Dla x = 1 mamy {{(sin x)/x}} ≈ 0,8415, dla x = 0,5 wychodzi 0,9589, dla x = 0,1 jest 0,99833, dla x = 0,01 jest 0,99998. To zmierza do jedynki. A {{(e^x − 1)/x}}: dla x = 1 jest około 1,718, dla x = 0,5 około 1,297, dla x = 0,1 około 1,0517, dla x = 0,01 około 1,00502 i dla x = 0,001 około 1,0005. Też do jedynki!"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Tabelka to dowód poglądowy, nie dowód"
-        },
-        {
-          "speaker": "Maria",
-          "text": "A jak liczymy takie granice naprawdę?"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu 00 .",
-          "display": "Do drugiej granicy potrzebujemy pochodnej. A pochodna to granica, i to właśnie typu {{0/0}}.",
-          "distractors": [
-            "Do drugiej granicy potrzebujemy kolejnej deski. Pochodna to po prostu dłuższy most.",
-            "Pochodna to liczba desek, które Iwo już przeszedł, liczona od brzegu strumienia."
-          ]
-        },
-        {
-          "speaker": "Iwo",
-          "text": "A teraz nasze granice!"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Czyli wiele granic typu 00 to właściwie pochodne",
-          "display": "Czyli wiele granic typu {{0/0}} to właściwie pochodne"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Tylko że nie zawsze widzimy to od razu."
-        },
-        {
-          "speaker": "Euklides",
-          "text": "I o tym będzie ostatnia brama. Ale najpierw popatrzcie na mgłę."
-        },
-        {
-          "speaker": "Iwo",
-          "text": "Brakowało deski"
-        },
-        {
-          "speaker": "Iwo",
-          "text": "a most i tak prowadził do czwórki."
+          "speaker": "Narrator",
+          "text": "Ostatni odcinek drogi prowadził przez wąski kamienny most nad strumieniem.",
+          "display": "Ostatni odcinek drogi prowadził przez wąski kamienny most nad strumieniem.",
+          "levels": []
         },
         {
           "speaker": "Narrator",
-          "text": "Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2 −4 , gdy podchodzimy do dziury z lewej i z prawej strony?",
-          "display": "Co się dzieje z wysokością mostu {{(x^2 − 4)/(x − 2)}}, gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "text": "Tuż przed bramą most wchodził w gęstą, białą mgłę.",
+          "display": "Tuż przed bramą most wchodził w gęstą, białą mgłę.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na brzegu stała tablica z narysowaną kredą krzywą i dużym napisem: „Tu brakuje jednej deski.",
+          "display": "Na brzegu stała tablica z narysowaną kredą krzywą i dużym napisem: „Tu brakuje jednej deski.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Co leży pod mgłą?”.",
+          "display": "Co leży pod mgłą?”.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Jednej deski brakuje, dokładnie w środku – powiedział Iwo, stawiając ostrożnie stopę.",
+          "display": "– Jednej deski brakuje, dokładnie w środku – powiedział Iwo, stawiając ostrożnie stopę.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.35,
+            "z": 0.42
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Ale po lewej i po prawej most jest normalny. 2 – Zbadajmy go liczbami – zaproponowała Maria.",
+          "display": "– Ale po lewej i po prawej most jest normalny. 2 – Zbadajmy go liczbami – zaproponowała Maria.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Niech wysokość mostu opisuje wzór 𝑓(𝑥) = 𝑥𝑥−2 −4 .",
+          "display": "– Niech wysokość mostu opisuje wzór f(x) = {{(x^2 − 4)/(x − 2)}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "W punkcie 𝑥 = 2 mianownik jest zerem, więc tam wzór nie działa, dokładnie jakby brakowało deski.",
+          "display": "W punkcie x = 2 mianownik jest zerem, więc tam wzór nie działa, dokładnie jakby brakowało deski.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.95,
+            "z": -1.46
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Spójrzmy po obu stronach.",
+          "display": "Spójrzmy po obu stronach.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na ekranie notatnika pojawiła się tabela:",
+          "display": "Na ekranie notatnika pojawiła się tabela:",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 0.58,
+            "z": 6.86
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑥 1,9 1,99 1,999 2,001 2,01 2,1 𝑓(𝑥) 3,9 3,99 3,999 4,001 4,01 4,1",
+          "display": "X 1,9 1,99 1,999 2,001 2,01 2,1 f(x) 3,9 3,99 3,999 4,001 4,01 4,1",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!",
+          "display": "– Zbliżamy się do dwójki z obu stron i wysokość mostu zbliża się do czwórki!",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– powiedział Iwo.",
+          "display": "– powiedział Iwo.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.64,
+            "z": 1.43
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Wystarczy włożyć brakującą deskę na wysokości cztery i most będzie gładki.",
+          "display": "– Wystarczy włożyć brakującą deskę na wysokości cztery i most będzie gładki.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Z tego wynika, że lim𝑥→2 𝑓(𝑥) = 4, mimo że 𝑓(2) w ogóle nie istnieje – powiedziała Maria.",
+          "display": "– Z tego wynika, że limx→2 f(x) = 4, mimo że f(2) w ogóle nie istnieje – powiedziała Maria.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy 𝑥 zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
+          "display": "– Granica funkcji w punkcie opisuje, dokąd zmierzają wartości, gdy x zbliża się do tego punktu, a nie to, ile wynosi wartość w 2 samym punkcie.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Tu zresztą widać dlaczego: dla 𝑥 ≠ 2 mamy 𝑥𝑥−2 −4 = (𝑥−2)(𝑥+2) 𝑥−2 = 𝑥 + 2.",
+          "display": "Tu zresztą widać dlaczego: dla x ≠ 2 mamy {{(x^2 − 4)/(x − 2)}} = (x−2)(x+2) x−2 = x + 2.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– A teraz coś trudniejszego, bez skracania – powiedział Euklides i dotknął tablicy.",
+          "display": "– A teraz coś trudniejszego, bez skracania – powiedział Euklides i dotknął tablicy.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Na kamieniu pojawiły się sin 𝑥 𝑒𝑥 − 1 dwa wzory: oraz .",
+          "display": "Na kamieniu pojawiły się sin x ex − 1 dwa wzory: oraz .",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– W obu przypadkach, gdy 𝑥 zbliża się do zera, licznik i mianownik zmierzają do 𝑥 𝑥 0 zera.",
+          "display": "– W obu przypadkach, gdy x zbliża się do zera, licznik i mianownik zmierzają do x x 0 zera.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -3.8,
+            "z": 4.96
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Mgła kryje symbol 0 .",
+          "display": "Mgła kryje symbol 0 .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Maria wpisała do notatnika wartości i zaczęła czytać na głos:",
+          "display": "Maria wpisała do notatnika wartości i zaczęła czytać na głos:",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Dla 𝑥 = 1 mamy sin𝑥 𝑥 ≈ 0,8415, dla 𝑥 = 0,5 wychodzi 0,9589, dla 𝑥 = 0,1 jest 0,99833, dla 𝑥 = 0,01 jest 𝑥 0,99998.",
+          "display": "– Dla x = 1 mamy {{(sin x)/x}} ≈ 0,8415, dla x = 0,5 wychodzi 0,9589, dla x = 0,1 jest 0,99833, dla x = 0,01 jest x 0,99998.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.56,
+            "z": -2.23
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "To zmierza do jedynki.",
+          "display": "To zmierza do jedynki.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "A 𝑒 𝑥−1 : dla 𝑥 = 1 jest około 1,718, dla 𝑥 = 0,5 około 1,297, dla 𝑥 = 0,1 około 1,0517, dla 𝑥 = 0,01 około 1,00502 i dla 𝑥 = 0,001 około 1,0005.",
+          "display": "A {{(e^x − 1)/x}} : dla x = 1 jest około 1,718, dla x = 0,5 około 1,297, dla x = 0,1 około 1,0517, dla x = 0,01 około 1,00502 i dla x = 0,001 około 1,0005.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 4.27,
+            "z": 4.16
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Też do jedynki!",
+          "display": "Też do jedynki!",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Tabelka to dowód poglądowy, nie dowód – powiedział Jan.",
+          "display": "– Tabelka to dowód poglądowy, nie dowód – powiedział Jan.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Zacznijmy od definicji.",
+          "display": "– Zacznijmy od definicji.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.33,
+            "z": 4.04
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Funkcja 𝑓 ma w punkcie 𝑐 granicę 𝐿, jeśli dla każdego 𝜀 > 0 istnieje takie 𝛿 > 0, że dla wszystkich 𝑥 spełniających 0 < |𝑥 − 𝑐| < 𝛿 zachodzi |𝑓(𝑥) − 𝐿| < 𝜀.",
+          "display": "Funkcja f ma w punkcie c granicę L, jeśli dla każdego  > 0 istnieje takie  > 0, że dla wszystkich x spełniających 0 < |x − c| <  zachodzi |f(x) − L| < .",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Wyrażenie 0 < |𝑥 − 𝑐| oznacza, że punktu 𝑐 nie bierzemy pod uwagę.",
+          "display": "Wyrażenie 0 < |x − c| oznacza, że punktu c nie bierzemy pod uwagę.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Granica nie zależy od wartości w samym punkcie.",
+          "display": "Granica nie zależy od wartości w samym punkcie.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Podobnie jak w ciągach, brama podaje 𝜀, a my odpowiadamy 𝛿.",
+          "display": "Podobnie jak w ciągach, brama podaje , a my odpowiadamy .",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Istnieją też granice jednostronne, 𝑥 → 𝑐+ i 𝑥 → 𝑐− , oraz granice w nieskończoności, 𝑥 → ∞.",
+          "display": "Istnieją też granice jednostronne, x → c+ i x → c− , oraz granice w nieskończoności, x → ∞.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Granica istnieje wtedy i tylko wtedy, gdy obie jednostronne istnieją i są równe.",
+          "display": "Granica istnieje wtedy i tylko wtedy, gdy obie jednostronne istnieją i są równe.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– A jak liczymy takie granice naprawdę?",
+          "display": "– A jak liczymy takie granice naprawdę?",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 0.35,
+            "z": 6.89
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "– spytała Maria.",
+          "display": "– spytała Maria.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Dla sin𝑥 𝑥 używamy twierdzenia o trzech funkcjach.",
+          "display": "– Dla {{(sin x)/x}} używamy twierdzenia o trzech funkcjach.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dla 0 < 𝑥 < 𝜋2 w kole jednostkowym zachodzi sin 𝑥 < 𝑥 < tan 𝑥.",
+          "display": "Dla 0 < x < 2 w kole jednostkowym zachodzi sin x < x < tan x.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.59,
+            "z": 1.19
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dzielimy przez sin 𝑥, odwracamy nierówności i dostajemy",
+          "display": "Dzielimy przez sin x, odwracamy nierówności i dostajemy",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "sin 𝑥 cos 𝑥 < < 1. 𝑥 Funkcja cos 𝑥 zmierza do 1, a funkcja stała 1 jest po prawej stronie, więc środek też zmierza do 1.",
+          "display": "Sin x cos x < < 1. x Funkcja cos x zmierza do 1, a funkcja stała 1 jest po prawej stronie, więc środek też zmierza do 1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 2.4,
+            "z": -1.84
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ponieważ sin 𝑥 sin 𝑥 𝑥 jest funkcją parzystą, to samo dzieje się z lewej strony.",
+          "display": "Ponieważ sin x sin x x jest funkcją parzystą, to samo dzieje się z lewej strony.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zatem lim𝑥→0 𝑥 = 1.",
+          "display": "Zatem limx→0 x = 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan zrobił krótką przerwę, jakby szukał właściwego słowa.",
+          "display": "Jan zrobił krótką przerwę, jakby szukał właściwego słowa.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.72,
+            "z": 6.84
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Do drugiej granicy potrzebujemy pochodnej.",
+          "display": "– Do drugiej granicy potrzebujemy pochodnej.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "A pochodna to granica, i to właśnie typu 00 .",
+          "display": "A pochodna to granica, i to właśnie typu {{0/0}} .",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Pochodna funkcji 𝑓 w punkcie 𝑎 to",
+          "display": "Pochodna funkcji f w punkcie a to",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑓(𝑎 + ℎ) − 𝑓(𝑎) 𝑓 ′ (𝑎) = lim . ℎ→0 ℎ Licznik i mianownik dążą do zera, bo 𝑓(𝑎 + ℎ) − 𝑓(𝑎) → 0 i ℎ → 0.",
+          "display": "F(a + ℎ) − f(a) f ′ (a) = lim . ℎ→0 ℎ Licznik i mianownik dążą do zera, bo f(a + ℎ) − f(a) → 0 i ℎ → 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Weźmy 𝑓(𝑥) = 𝑥2 i 𝑎 = 3.",
+          "display": "Weźmy f(x) = x2 i a = 3.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wtedy (3+ℎ)2 −9 2 ℎ = 6ℎ+ℎ ℎ = 6 + ℎ → 6.",
+          "display": "Wtedy (3+ℎ)2 −9 2 ℎ = 6ℎ+ℎ ℎ = 6 + ℎ → 6.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zatem (𝑥2 )′ w punkcie 3 wynosi 6, zgodnie ze wzorem 2𝑥.",
+          "display": "Zatem (x2 )′ w punkcie 3 wynosi 6, zgodnie ze wzorem 2x.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 4.17,
+            "z": 4.37
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– A teraz nasze granice!",
+          "display": "– A teraz nasze granice!",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– zawołał Iwo. ℎ – Dla funkcji wykładniczej mamy 𝑓(𝑥) = 𝑒𝑥 , 𝑎 = 0: 𝑒 ℎ−1 .",
+          "display": "– zawołał Iwo. ℎ – Dla funkcji wykładniczej mamy f(x) = ex , a = 0: e ℎ−1 .",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Jeśli pochodna 𝑒𝑥 w zerze jest równa 1, to ta granica jest równa 1.",
+          "display": "Jeśli pochodna ex w zerze jest równa 1, to ta granica jest równa 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.41,
+            "z": 3.81
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "A tak jest, bo funkcja wykładnicza o podstawie 𝑒 ma pochodną równą sobie samej.",
+          "display": "A tak jest, bo funkcja wykładnicza o podstawie e ma pochodną równą sobie samej.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Zatem 𝑥 lim𝑥→0 𝑒 𝑥−1 = 1.",
+          "display": "Zatem x limx→0 {{(e^x − 1)/x}} = 1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -2.18,
+            "z": -1.97
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Podobnie dla sinusa, sin ℎ−sin ℎ 0 = sinℎℎ → 1, więc (sin 𝑥)′ w zerze wynosi 1, tak jak cos 0.",
+          "display": "Podobnie dla sinusa, sin ℎ−sin ℎ 0 = sinℎℎ → 1, więc (sin x)′ w zerze wynosi 1, tak jak cos 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Czyli wiele granic typu 00 to właściwie pochodne – powiedziała Maria z zachwytem.",
+          "display": "– Czyli wiele granic typu {{0/0}} to właściwie pochodne – powiedziała Maria z zachwytem.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Tylko że nie zawsze widzimy to od razu.",
+          "display": "– Tylko że nie zawsze widzimy to od razu.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.57,
+            "z": 5.26
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Właśnie – potwierdził Euklides.",
+          "display": "– Właśnie – potwierdził Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– I o tym będzie ostatnia brama.",
+          "display": "– I o tym będzie ostatnia brama.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Ale najpierw popatrzcie na mgłę.",
+          "display": "Ale najpierw popatrzcie na mgłę.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Mgła nad mostem zaczęła się rozstępować.",
+          "display": "Mgła nad mostem zaczęła się rozstępować.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo spojrzał w dół, na swoje stopy, a potem na deskę, której brakowało w środku.",
+          "display": "Iwo spojrzał w dół, na swoje stopy, a potem na deskę, której brakowało w środku.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Deska nie pojawiła się, ale most wydawał się jakby pełny.",
+          "display": "Deska nie pojawiła się, ale most wydawał się jakby pełny.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Brakowało deski – powiedział wolno – a most i tak prowadził do czwórki.",
+          "display": "– Brakowało deski – powiedział wolno – a most i tak prowadził do czwórki.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.6,
+            "z": -1.72
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dziury w wykresach i sieczne zbliżające się do stycznej (wykresy z dokładnych wzorów).",
+          "display": "Dziury w wykresach i sieczne zbliżające się do stycznej (wykresy z dokładnych wzorów).",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "2 Pytanie do dzieci: Co się dzieje z wysokością mostu 𝑥𝑥−2 −4 , gdy podchodzimy do dziury z lewej i z prawej strony?",
+          "display": "Co się dzieje z wysokością mostu {{(x^2 − 4)/(x − 2)}} , gdy podchodzimy do dziury z lewej i z prawej strony?",
           "levels": [
             "iwo"
           ]
@@ -535,17 +2598,24 @@
         {
           "speaker": "Narrator",
           "text": "A dla starszych: dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu 00 ?",
-          "display": "Dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu {{0/0}}?",
+          "display": "Dlaczego granica funkcji w punkcie nie zależy od wartości w tym punkcie i jak pochodna jest granicą typu {{0/0}} ?",
           "levels": [
             "maria",
             "jan"
-          ]
+          ],
+          "gate": "walk",
+          "spot": {
+            "x": -0.95,
+            "z": 6.8
+          }
         }
       ],
       "bridge": [
         {
           "speaker": "Narrator",
-          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "display": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "levels": []
         }
       ]
     },
@@ -553,128 +2623,947 @@
       "id": 5,
       "opening": [
         {
-          "speaker": "Euklides",
-          "text": "Świece zapaliłem równocześnie"
+          "speaker": "Narrator",
+          "text": "Na szczycie wzgórza, tuż przed złotą bramą, stał prosty kamienny postument.",
+          "display": "Na szczycie wzgórza, tuż przed złotą bramą, stał prosty kamienny postument.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na nim płonęły dwie świece, jedna wysoka i jedna niska, a obok leżała tabliczka: „Dwie znikające liczby pytają o swój stosunek.",
+          "display": "Na nim płonęły dwie świece, jedna wysoka i jedna niska, a obok leżała tabliczka: „Dwie znikające liczby pytają o swój stosunek.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Odpowiedzią są ich prędkości”.",
+          "display": "Odpowiedzią są ich prędkości”.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
         },
         {
           "speaker": "Euklides",
-          "text": "Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę.",
-          "distractors": [
-            "Wysoka świeca stoi w ogrodzie przy malwach i wcale się nie pali.",
-            "Na postumencie jest tylko jedna świeca, a druga została na dole schodów."
-          ]
+          "text": "– Świece zapaliłem równocześnie – wyjaśnił Euklides.",
+          "display": "– Świece zapaliłem równocześnie – wyjaśnił Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę.",
+          "display": "– Wysoka ma sześć centymetrów i spala się z prędkością trzech centymetrów na minutę.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.35,
+            "z": 0.42
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Niska ma dwa centymetry i spala się z prędkością jednego centymetra na minutę.",
+          "display": "Niska ma dwa centymetry i spala się z prędkością jednego centymetra na minutę.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Obie zgasną dokładnie po dwóch minutach.",
+          "display": "Obie zgasną dokładnie po dwóch minutach.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iwo przyglądał się płomieniom z uwagą.",
+          "display": "Iwo przyglądał się płomieniom z uwagą.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.95,
+            "z": -1.46
+          }
         },
         {
           "speaker": "Iwo",
-          "text": "Po minucie wysoka ma trzy centymetry, a niska jeden. Trzy do jednego. A na początku sześć do dwóch, to też trzy do jednego!",
-          "distractors": [
-            "Po minucie obie świece są już zgaszone i nie mam czego porównywać.",
-            "Płomienie gasną od razu, zanim zdążę spojrzeć na świece."
-          ]
-        },
-        {
-          "speaker": "Euklides",
-          "text": "I w każdej chwili aż do samego końca"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "Pod koniec obie wysokości dążą do zera, a ich stosunek jest cały czas równy trzem."
-        },
-        {
-          "speaker": "Maria",
-          "text": "Mogę to zapisać ogólnie"
-        },
-        {
-          "speaker": "Jan",
-          "text": "To jest idea reguły de l'Hospitala"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Zwróćcie uwagę"
-        },
-        {
-          "speaker": "Jan",
-          "text": "że tu liczy się iloraz pochodnych, nie pochodna ilorazu.",
-          "distractors": [
-            "Liczy się kolor kredy, a nie to, co Jan napisał na stopniu.",
-            "Reguła każe dodać obie funkcje do siebie i odłożyć kredę."
-          ]
-        },
-        {
-          "speaker": "Maria",
-          "text": "Zróbmy próbę"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Uwaga na pułapkę"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "A teraz coś, co ma nieskończoności"
-        },
-        {
-          "speaker": "Maria",
-          "text": "A jak z iloczynem?"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Przekształcamy go w ułamek"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Jeszcze jeden przykład, który pokazuje, że czasem trzeba zastosować regułę dwa razy"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "A teraz najważniejsza część"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "To, kiedy reguły stosować nie wolno."
-        },
-        {
-          "speaker": "Jan",
-          "text": "Po pierwsze: typ."
-        },
-        {
-          "speaker": "Jan",
-          "text": "Po drugie: założenie o istnieniu granicy ilorazu pochodnych"
-        },
-        {
-          "speaker": "Maria",
-          "text": "Czyli jeśli iloraz pochodnych nie ma granicy, trzeba poszukać innej metody"
-        },
-        {
-          "speaker": "Jan",
-          "text": "Dokładnie. I jeszcze jedna perełka, która łączy nas z początkiem drogi"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "Brama była tylko progiem"
-        },
-        {
-          "speaker": "Euklides",
-          "text": "To tak jak z granicą: nie chodzi o to, żeby gdzieś dotrzeć i się zatrzymać, lecz o to, żeby wiedzieć, dokąd droga prowadzi."
+          "text": "– Po minucie wysoka ma trzy centymetry, a niska jeden.",
+          "display": "– Po minucie wysoka ma trzy centymetry, a niska jeden.",
+          "levels": []
         },
         {
           "speaker": "Iwo",
-          "text": "A skąd jest ta reguła?"
+          "text": "Trzy do jednego.",
+          "display": "Trzy do jednego.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 0.58,
+            "z": 6.86
+          }
         },
         {
           "speaker": "Iwo",
-          "text": "Czy wymyślił ją ten pan, którego nazwisko ma w nazwie?"
+          "text": "A na początku sześć do dwóch, to też trzy do jednego!",
+          "display": "A na początku sześć do dwóch, to też trzy do jednego!",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "Powiem tylko to, co da się sprawdzić"
+          "text": "– I w każdej chwili aż do samego końca – powiedział Euklides.",
+          "display": "– I w każdej chwili aż do samego końca – powiedział Euklides.",
+          "levels": []
         },
         {
           "speaker": "Euklides",
-          "text": "Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes.",
+          "text": "– Pod koniec obie wysokości dążą do zera, a ich stosunek jest cały czas równy trzem.",
+          "display": "– Pod koniec obie wysokości dążą do zera, a ich stosunek jest cały czas równy trzem.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.64,
+            "z": 1.43
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To samo, co stosunek prędkości spalania: 3 do 1.",
+          "display": "To samo, co stosunek prędkości spalania: 3 do 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Prędkość zmiany wysokości to właśnie pochodna.",
+          "display": "Prędkość zmiany wysokości to właśnie pochodna.",
+          "levels": [],
           "distractors": [
-            "Regułę wymyślił Iwo wczoraj, na kamiennym mostku przed bramą.",
-            "Nazwisko na okładce to Euklides, a książka leży w trawie od rana."
-          ]
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Mogę to zapisać ogólnie – powiedziała Maria i otworzyła notatnik.",
+          "display": "– Mogę to zapisać ogólnie – powiedziała Maria i otworzyła notatnik.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Niech 𝑓(𝑐) = 0 i 𝑔(𝑐) = 0, a obie funkcje mają pochodne w punkcie 𝑐 i 𝑔′ (𝑐) ≠ 0.",
+          "display": "– Niech f(c) = 0 i g(c) = 0, a obie funkcje mają pochodne w punkcie c i g′ (c) ≠ 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dla 𝑥 ≠ 𝑐 możemy napisać",
+          "display": "Dla x ≠ c możemy napisać",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑓(𝑥) − 𝑓(𝑐) 𝑓(𝑥) 𝑓(𝑥) − 𝑓(𝑐) 𝑥−𝑐 = = . 𝑔(𝑥) 𝑔(𝑥) − 𝑔(𝑐) 𝑔(𝑥) − 𝑔(𝑐) 𝑥−𝑐 ′ Gdy 𝑥 → 𝑐, licznik zmierza do 𝑓 ′ (𝑐), a mianownik do 𝑔′ (𝑐).",
+          "display": "F(x) − f(c) f(x) f(x) − f(c) x−c = = . g(x) g(x) − g(c) g(x) − g(c) x−c ′ Gdy x → c, licznik zmierza do f ′ (c), a mianownik do g′ (c).",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zatem granica ilorazu jest równa 𝑓𝑔′ (𝑐) (𝑐) .",
+          "display": "Zatem granica ilorazu jest równa fg′ (c) (c) .",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -3.8,
+            "z": 4.96
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Tak jakby w pobliżu punktu 𝑐 funkcje zachowywały się jak swoje styczne, a stosunek wysokości był równy stosunkowi",
+          "display": "Tak jakby w pobliżu punktu c funkcje zachowywały się jak swoje styczne, a stosunek wysokości był równy stosunkowi",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "nachyleń.",
+          "display": "Nachyleń.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– To jest idea reguły de l'Hospitala – powiedział Jan i wystąpił do przodu.",
+          "display": "– To jest idea reguły de l'Hospitala – powiedział Jan i wystąpił do przodu.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.56,
+            "z": -2.23
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Maria pokazała ją w najprostszym przypadku.",
+          "display": "– Maria pokazała ją w najprostszym przypadku.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Reguła mówi więcej, bo nie wymaga, żeby pochodne były ciągłe czy nawet zdefiniowane w samym punkcie 𝑐.",
+          "display": "Reguła mówi więcej, bo nie wymaga, żeby pochodne były ciągłe czy nawet zdefiniowane w samym punkcie c.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 4.27,
+            "z": 4.16
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Oto twierdzenie w pełnej postaci.",
+          "display": "Oto twierdzenie w pełnej postaci.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan wypisał kredą na stopniu postumentu:",
+          "display": "Jan wypisał kredą na stopniu postumentu:",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan: twierdzenie Reguła de l'Hospitala.",
+          "display": "Jan: twierdzenie Reguła de l'Hospitala.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.33,
+            "z": 4.04
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Niech 𝑐 będzie liczbą rzeczywistą albo +∞ albo −∞ (granice mogą być też jednostronne).",
+          "display": "Niech c będzie liczbą rzeczywistą albo +∞ albo −∞ (granice mogą być też jednostronne).",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Niech 𝑓 i 𝑔 będą różniczkowalne w pewnym sąsiedztwie punktu 𝑐 i niech 𝑔′ (𝑥) ≠ 0 w tym sąsiedztwie.",
+          "display": "Niech f i g będą różniczkowalne w pewnym sąsiedztwie punktu c i niech g′ (x) ≠ 0 w tym sąsiedztwie.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Załóżmy, że",
+          "display": "Załóżmy, że",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1. zachodzi jeden z dwóch przypadków: 𝑓(𝑥) → 0 i 𝑔(𝑥) → 0 (typ 00 ) albo |𝑔(𝑥)| → ∞ i |𝑓(𝑥)| → ∞ (typ ∞ ∞ ); 𝑓 ′ (𝑥) 2. istnieje granica lim , skończona albo nieskończona. 𝑥→𝑐 𝑔 ′ (𝑥)",
+          "display": "1. zachodzi jeden z dwóch przypadków: f(x) → 0 i g(x) → 0 (typ 00 ) albo |g(x)| → ∞ i |f(x)| → ∞ (typ {{∞/∞}} ); f ′ (x) 2. istnieje granica lim , skończona albo nieskończona. x→c g ′ (x)",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wtedy",
+          "display": "Wtedy",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑓(𝑥) 𝑓 ′ (𝑥) lim = lim ′ . 𝑥→𝑐 𝑔(𝑥) 𝑥→𝑐 𝑔 (𝑥)",
+          "display": "F(x) f ′ (x) lim = lim ′ . x→c g(x) x→c g (x)",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Zwróćcie uwagę – dodał Jan – że tu liczy się iloraz pochodnych, nie pochodna ilorazu.",
+          "display": "– Zwróćcie uwagę – dodał Jan – że tu liczy się iloraz pochodnych, nie pochodna ilorazu.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 0.35,
+            "z": 6.89
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "Ludzie bardzo często mylą jedno z drugim.",
+          "display": "Ludzie bardzo często mylą jedno z drugim.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Dowód dla typu 00 (po dodefiniowaniu 𝑓(𝑐) = 𝑔(𝑐) = 0) opiera się na twierdzeniu Cau′ chy'ego o wartości średniej: istnieje takie 𝜉 leżące między 𝑐 a 𝑥, że 𝑓(𝑥) 𝑓 (𝜉) 𝑔(𝑥) = 𝑔′ (𝜉) .",
+          "display": "Dowód dla typu {{0/0}} (po dodefiniowaniu f(c) = g(c) = 0) opiera się na twierdzeniu Cau′ chy'ego o wartości średniej: istnieje takie  leżące między c a x, że f(x) f () g(x) = g′ () .",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Gdy 𝑥 → 𝑐, to także 𝜉 → 𝑐, a ′ więc iloraz z prawej strony zmierza do granicy lim 𝑓𝑔′ .",
+          "display": "Gdy x → c, to także  → c, a ′ więc iloraz z prawej strony zmierza do granicy lim fg′ .",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.59,
+            "z": 1.19
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Zróbmy próbę – powiedziała Maria, a notatnik zalśnił.",
+          "display": "– Zróbmy próbę – powiedziała Maria, a notatnik zalśnił.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Weźmy znowu sin𝑥 𝑥 przy 𝑥 → 0.",
+          "display": "– Weźmy znowu {{(sin x)/x}} przy x → 0.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 2.4,
+            "z": -1.84
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Typ 00 .",
+          "display": "Typ 00 .",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Pochodne: (sin 𝑥)′ = cos 𝑥 i (𝑥)′ = 1.",
+          "display": "Pochodne: (sin x)′ = cos x i (x)′ = 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Iloraz pochodnych cos1 𝑥 → 1.",
+          "display": "Iloraz pochodnych cos1 x → 1.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.72,
+            "z": 6.84
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Zgadza się z tym, co mieliśmy z tabeli.",
+          "display": "Zgadza się z tym, co mieliśmy z tabeli.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Uwaga na pułapkę – zatrzymał ją Jan.",
+          "display": "– Uwaga na pułapkę – zatrzymał ją Jan.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Tej granicy użyliśmy, żeby policzyć pochodną sinusa.",
+          "display": "– Tej granicy użyliśmy, żeby policzyć pochodną sinusa.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Gdybyśmy teraz użyli pochodnej sinusa, żeby tę samą granicę uzasadnić, zrobilibyśmy błędne koło.",
+          "display": "Gdybyśmy teraz użyli pochodnej sinusa, żeby tę samą granicę uzasadnić, zrobilibyśmy błędne koło.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Tu reguła służy tylko 𝑥 do sprawdzenia.",
+          "display": "Tu reguła służy tylko x do sprawdzenia.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Maria",
+          "text": "A 𝑒 𝑥−1 ?",
+          "display": "A {{(e^x − 1)/x}} ?",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Typ 00 , pochodne 𝑒𝑥 i 1, iloraz 𝑒𝑥 → 1.",
+          "display": "Typ 00 , pochodne ex i 1, iloraz ex → 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 4.17,
+            "z": 4.37
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "Dobrze.",
+          "display": "Dobrze.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– A teraz coś, co ma nieskończoności – wskazał Euklides na tabliczkę, na której pojawiło się nowe zadanie: ln 𝑥 przy 𝑥 → ∞. 𝑥 1/𝑥 – Tu mamy typ ∞ ′ 1 ′ ∞ – odpowiedział Jan.",
+          "display": "– A teraz coś, co ma nieskończoności – wskazał Euklides na tabliczkę, na której pojawiło się nowe zadanie: ln x przy x → ∞. x 1/x – Tu mamy typ ∞ ′ 1 ′ ∞ – odpowiedział Jan.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Pochodne: (ln 𝑥) = 𝑥 i (𝑥) = 1.",
+          "display": "– Pochodne: (ln x) = x i (x) = 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.41,
+            "z": 3.81
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Iloraz 1 = 𝑥1 → 0.",
+          "display": "Iloraz 1 = x1 → 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Zatem ln 𝑥 ln 𝑥 lim𝑥→∞ 𝑥 = 0.",
+          "display": "Zatem ln x ln x limx→∞ x = 0.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -2.18,
+            "z": -1.97
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Logarytm rośnie wolniej niż 𝑥, i to bardzo.",
+          "display": "Logarytm rośnie wolniej niż x, i to bardzo.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Dla 𝑥 = 10 mamy 𝑥 ≈ 0,23, dla 𝑥 = 100 około 0,046, dla 𝑥 = 106 tylko około 0,0000138.",
+          "display": "Dla x = 10 mamy x ≈ 0,23, dla x = 100 około 0,046, dla x = 106 tylko około 0,0000138.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– A jak z iloczynem?",
+          "display": "– A jak z iloczynem?",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.57,
+            "z": 5.26
+          }
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– spytała Maria.",
+          "display": "– spytała Maria.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Weźmy 𝑥 ln 𝑥 przy 𝑥 → 0+ .",
+          "display": "– Weźmy x ln x przy x → 0+ .",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "Tu 𝑥 → 0, a ln 𝑥 → −∞.",
+          "display": "Tu x → 0, a ln x → −∞.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "To jest symbol 0 ⋅ ∞.",
+          "display": "To jest symbol 0 ⋅ ∞.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "ln 𝑥 – Przekształcamy go w ułamek – powiedział Jan.",
+          "display": "Ln x – Przekształcamy go w ułamek – powiedział Jan.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "– Ale rozsądnie: 𝑥 ln 𝑥 = .",
+          "display": "– Ale rozsądnie: x ln x = .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Teraz mianownik zmierza do 1/𝑥 ∞ +∞, więc mamy typ ∞ i możemy użyć reguły.",
+          "display": "Teraz mianownik zmierza do 1/x ∞ +∞, więc mamy typ ∞ i możemy użyć reguły.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 2.6,
+            "z": -1.72
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pochodna licznika to 𝑥1 , pochodna mianownika to − 𝑥12 .",
+          "display": "Pochodna licznika to x1 , pochodna mianownika to − x12 .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iloraz pochodnych to",
+          "display": "Iloraz pochodnych to",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1/𝑥 = −𝑥 → 0. −1/𝑥2 Zatem lim𝑥→0+ 𝑥 ln 𝑥 = 0.",
+          "display": "1/x = −x → 0. −1/x2 Zatem limx→0+ x ln x = 0.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -0.95,
+            "z": 6.8
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gdybyśmy napisali 𝑥 ln 𝑥 = 1/𝑥ln 𝑥 , też byłby to typ 00 , ale pochodne zrobiłyby się bardziej skomplikowane.",
+          "display": "Gdybyśmy napisali x ln x = 1/xln x , też byłby to typ 00 , ale pochodne zrobiłyby się bardziej skomplikowane.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wybór przekształcenia ma znaczenie.",
+          "display": "Wybór przekształcenia ma znaczenie.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.07,
+            "z": -0.15
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– Jeszcze jeden przykład, który pokazuje, że czasem trzeba zastosować regułę dwa razy – dodała Maria.",
+          "display": "– Jeszcze jeden przykład, który pokazuje, że czasem trzeba zastosować regułę dwa razy – dodała Maria.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– 1−cos 𝑥 𝑥2 przy 𝑥 → 0.",
+          "display": "– 1−cos x x2 przy x → 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "Najpierw sin 𝑥 0 cos 𝑥 1 2𝑥 , to znowu typ 0 , więc drugi raz: 2 → 2 .",
+          "display": "Najpierw sin x 0 cos x 1 2x , to znowu typ 0 , więc drugi raz: 2 → 2 .",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.41,
+            "z": -1.03
+          }
+        },
+        {
+          "speaker": "Maria",
+          "text": "– A teraz najważniejsza część – powiedział poważnie Euklides.",
+          "display": "– A teraz najważniejsza część – powiedział poważnie Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Maria",
+          "text": "– To, kiedy reguły stosować nie wolno.",
+          "display": "– To, kiedy reguły stosować nie wolno.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Jan wyprostował się i spojrzał uważnie na dzieci.",
+          "display": "Jan wyprostował się i spojrzał uważnie na dzieci.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Po pierwsze: typ.",
+          "display": "– Po pierwsze: typ.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Weźmy 𝑥+1 1 𝑥+2 przy 𝑥 → 0.",
+          "display": "Weźmy x+1 1 x+2 przy x → 0.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "Licznik zmierza do 1, mianownik do 2, więc granica wynosi 2 .",
+          "display": "Licznik zmierza do 1, mianownik do 2, więc granica wynosi 2 .",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Gdybym bezmyślnie policzył iloraz pochodnych, dostałbym 11 = 1.",
+          "display": "Gdybym bezmyślnie policzył iloraz pochodnych, dostałbym 11 = 1.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -1.96,
+            "z": -2.07
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "To jest błąd, bo nie mamy typu 00 ani ∞ ∞.",
+          "display": "To jest błąd, bo nie mamy typu {{0/0}} ani {{∞/∞}}.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Po drugie: założenie o istnieniu granicy ilorazu pochodnych – ciągnął.",
+          "display": "– Po drugie: założenie o istnieniu granicy ilorazu pochodnych – ciągnął.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Weźmy",
+          "display": "– Weźmy",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 3.41,
+            "z": 5.43
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "𝑥 + sin 𝑥 lim . 𝑥→∞ 𝑥 Licznik i mianownik dążą do nieskończoności, 𝑔′ (𝑥) = 1 ≠ 0, więc typ się zgadza.",
+          "display": "X + sin x lim . x→∞ x Licznik i mianownik dążą do nieskończoności, g′ (x) = 1 ≠ 0, więc typ się zgadza.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iloraz pochodnych to 1+cos 𝑥 1 = 1 + cos 𝑥.",
+          "display": "Iloraz pochodnych to 1+cos x 1 = 1 + cos x.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.14,
+            "z": 4.43
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ta funkcja ciągle oscyluje między 0 a 2 i nie ma granicy w nieskończoności.",
+          "display": "Ta funkcja ciągle oscyluje między 0 a 2 i nie ma granicy w nieskończoności.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Warunek (2) nie jest spełniony, więc reguła milczy.",
+          "display": "Warunek (2) nie jest spełniony, więc reguła milczy.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Nie wolno wnioskować, że granica wyjściowa nie istnieje!",
+          "display": "Nie wolno wnioskować, że granica wyjściowa nie istnieje!",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.95,
+            "z": -2.4
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Policzmy ją wprost: 𝑥+sin 𝑥 𝑥 = 1 + sin𝑥 𝑥 .",
+          "display": "Policzmy ją wprost: {{(x + sin x)/x}} = 1 + {{(sin x)/x}} .",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Ponieważ ∣ sin𝑥 𝑥 ∣ ≤ 𝑥1 → 0, otrzymujemy granicę równą 1.",
+          "display": "Ponieważ ∣ {{(sin x)/x}} ∣ ≤ x1 → 0, otrzymujemy granicę równą 1.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reguła de l'Hospitala to implikacja w jedną stronę: jeśli granica ilorazu pochodnych istnieje, to granice są równe.",
+          "display": "Reguła de l'Hospitala to implikacja w jedną stronę: jeśli granica ilorazu pochodnych istnieje, to granice są równe.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Odwrotna implikacja nie zachodzi.",
+          "display": "Odwrotna implikacja nie zachodzi.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Czyli jeśli iloraz pochodnych nie ma granicy, trzeba poszukać innej metody – podsumowała Maria.",
+          "display": "– Czyli jeśli iloraz pochodnych nie ma granicy, trzeba poszukać innej metody – podsumowała Maria.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Dokładnie.",
+          "display": "– Dokładnie.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "I jeszcze jedna perełka, która łączy nas z początkiem drogi – uśmiechnął się Jan.",
+          "display": "I jeszcze jedna perełka, która łączy nas z początkiem drogi – uśmiechnął się Jan.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.66,
+            "z": 1.62
+          }
+        },
+        {
+          "speaker": "Jan",
+          "text": "– Wróćmy do 𝑥 (1 + 𝑥1 ) przy 𝑥 → ∞.",
+          "display": "– Wróćmy do x (1 + x1 ) przy x → ∞.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Typ 1∞ , nieoznaczony.",
+          "display": "Typ {{1^∞}} , nieoznaczony.",
+          "levels": []
+        },
+        {
+          "speaker": "Jan",
+          "text": "Logarytmujemy:",
+          "display": "Logarytmujemy:",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": 3.57,
+            "z": -0.86
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "1 𝑥 1 ln (1 + 𝑥1 ) ln (1 + ) = 𝑥 ln (1 + ) = 1 . 𝑥 𝑥 𝑥 1 Teraz licznik i mianownik zmierzają do zera.",
+          "display": "X 1 ln (1 + x1 ) ln (1 + ) = x ln (1 + ) = 1 . x x x 1 Teraz licznik i mianownik zmierzają do zera.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Pochodna licznika to 1+1/𝑥 ⋅(− 𝑥12 ), pochodna mianownika to − 𝑥12 .",
+          "display": "Pochodna licznika to 1+1/x ⋅(− x12 ), pochodna mianownika to − x12 .",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -0.29,
+            "z": 6.89
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Iloraz wynosi 1+1 1 → 1.",
+          "display": "Iloraz wynosi 1+1 1 → 1.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Zatem logarytm zmierza do 1, a cała granica jest równa 𝑒1 = 𝑒.",
+          "display": "Zatem logarytm zmierza do 1, a cała granica jest równa e1 = e.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Reguła potwierdziła 𝑥 to, co wcześniej zobaczyliśmy w tabeli.",
+          "display": "Reguła potwierdziła x to, co wcześniej zobaczyliśmy w tabeli.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -4.41,
+            "z": 0.59
+          }
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Gdy Jan skończył, złota brama zaskrzypiała.",
+          "display": "Gdy Jan skończył, złota brama zaskrzypiała.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Płomienie świec zadrżały i jednocześnie zgasły, bo właśnie upłynęły dwie minuty.",
+          "display": "Płomienie świec zadrżały i jednocześnie zgasły, bo właśnie upłynęły dwie minuty.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Na bramie rozbłysły trzy napisy, jeden pod drugim: lim 21𝑛 = 0, lim sin𝑥 𝑥 = 1 i lim ln𝑥𝑥 = 0.",
+          "display": "Na bramie rozbłysły trzy napisy, jeden pod drugim: lim {{1/2^n}} = 0, lim {{(sin x)/x}} = 1 i lim lnxx = 0.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Wrota rozchyliły się powoli.",
+          "display": "Wrota rozchyliły się powoli.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Za nimi, jak się okazało, nie było nic innego niż ten sam ogród, tylko oświetlony złotym światłem południa.",
+          "display": "Za nimi, jak się okazało, nie było nic innego niż ten sam ogród, tylko oświetlony złotym światłem południa.",
+          "levels": [],
+          "distractors": [
+            "W tej chwili nikt tego zdania nie wypowiada.",
+            "To zdarzenie należy do innego rozdziału."
+          ],
+          "gate": "quiz"
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– Brama była tylko progiem – powiedział Euklides.",
+          "display": "– Brama była tylko progiem – powiedział Euklides.",
+          "levels": []
+        },
+        {
+          "speaker": "Euklides",
+          "text": "– To tak jak z granicą: nie chodzi o to, żeby gdzieś dotrzeć i się zatrzymać, lecz o to, żeby wiedzieć, dokąd droga prowadzi.",
+          "display": "– To tak jak z granicą: nie chodzi o to, żeby gdzieś dotrzeć i się zatrzymać, lecz o to, żeby wiedzieć, dokąd droga prowadzi.",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -4.25,
+            "z": 4.21
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– A skąd jest ta reguła?",
+          "display": "– A skąd jest ta reguła?",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– zapytał Iwo.",
+          "display": "– zapytał Iwo.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Czy wymyślił ją ten pan, którego nazwisko ma w nazwie?",
+          "display": "– Czy wymyślił ją ten pan, którego nazwisko ma w nazwie?",
+          "levels": [],
+          "gate": "walk",
+          "spot": {
+            "x": -0.72,
+            "z": -2.44
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Powiem tylko to, co da się sprawdzić – odparł czarodziej.",
+          "display": "– Powiem tylko to, co da się sprawdzić – odparł czarodziej.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "– Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes.",
+          "display": "– Regułę opublikował Guillaume de l'Hospital w podręczniku rachunku różniczkowego z roku 1696, zatytułowanym Analyse des infiniment petits pour l'intelligence des lignes courbes.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": 3.84,
+            "z": 4.91
+          }
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Wywodzi się ona od Johanna Bernoulliego, który uczył de l'Hospitala nowego rachunku.",
+          "display": "Wywodzi się ona od Johanna Bernoulliego, który uczył de l'Hospitala nowego rachunku.",
+          "levels": []
+        },
+        {
+          "speaker": "Iwo",
+          "text": "Resztę szczegółów zostawmy historykom matematyki.",
+          "display": "Resztę szczegółów zostawmy historykom matematyki.",
+          "levels": []
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Dwie świece, granice ilorazów oraz kontrprzykład, w którym reguła milczy.",
+          "display": "Dwie świece, granice ilorazów oraz kontrprzykład, w którym reguła milczy.",
+          "levels": [],
+          "gate": "find",
+          "spot": {
+            "x": -3.7,
+            "z": 5.1
+          }
         },
         {
           "speaker": "Narrator",
@@ -691,13 +3580,20 @@
           "levels": [
             "maria",
             "jan"
-          ]
+          ],
+          "distractors": [
+            "W tej chwili wynik jest dwa razy za duży wobec książeczki.",
+            "Tu granica miałaby równać się samemu wyrazowi, wbrew definicji."
+          ],
+          "gate": "quiz"
         }
       ],
       "bridge": [
         {
           "speaker": "Narrator",
-          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan."
+          "text": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "display": "Sztafeta. Do każdego rozdziału jest jedna runda: Iwo → Maria → Jan.",
+          "levels": []
         }
       ]
     }

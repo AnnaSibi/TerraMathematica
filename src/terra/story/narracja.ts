@@ -21,6 +21,10 @@ export type NarrBeat = {
   levels: readonly CastId[]
   /** Dwa fałszywe zdania. Właściwa kwestia to pole display. */
   distractors: readonly [string, string] | null
+  /** Działanie, po którym kwestia się odblokowuje. */
+  gate: 'quiz' | 'walk' | 'find' | null
+  /** Miejsce podejścia albo artefaktu na scenie. */
+  spot: { x: number; z: number } | null
 }
 
 type RawBeat = {
@@ -29,6 +33,8 @@ type RawBeat = {
   display?: string
   levels?: CastId[]
   distractors?: [string, string]
+  gate?: 'quiz' | 'walk' | 'find'
+  spot?: { x: number; z: number }
 }
 
 const OWNER: Record<SpeakerName, CastId> = {
@@ -47,6 +53,8 @@ function beats(rows: readonly RawBeat[]): NarrBeat[] {
     owner: OWNER[row.speaker],
     levels: row.levels ?? [],
     distractors: row.distractors ?? null,
+    gate: row.gate ?? null,
+    spot: row.spot ?? null,
   }))
 }
 
