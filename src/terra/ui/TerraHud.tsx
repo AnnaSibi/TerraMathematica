@@ -11,6 +11,8 @@ import { CHAMBER_MENU, chamberCode, chamberInfo } from '../math/chambers'
 import { chapterBook, FINALE, quizFor } from '../story/book'
 import { CAST_LABEL, CAST_ORDER, castLine, type CastId } from '../story/cast'
 import { levelCaption } from '../story/narracja'
+import { ControlLegend } from './ControlLegend'
+import { FloatingPanel } from './FloatingPanel'
 import { PhoneMove } from './PhoneMove'
 import { interactReadout, interactsFor, type InteractId } from '../story/interact'
 import { STATIONS, nearStation, stationOptions } from '../story/stations'
@@ -227,15 +229,14 @@ export function TerraHud() {
         </div>
       )}
       {vrError && <p className="pointer-events-none px-3 pt-1 text-sm text-amber-100">{vrError}</p>}
+      {table && <ControlLegend />}
 
       {table ? (
         panel ? <TablePanel /> : null
       ) : inChamber && chamber.id != null ? (
         panel ? <ChamberPanel /> : null
       ) : game.phase === 'lobby' && panel ? (
-        <div className="pointer-events-none flex flex-1 items-start justify-center p-4">
-          <section className="pointer-events-auto w-full max-w-xl rounded-3xl border border-amber-200/30 bg-[#1a1408]/88 p-5 text-amber-50 shadow-2xl">
-            <h2 className="font-serif text-3xl text-white">Rozdział 1</h2>
+        <FloatingPanel id="wejscie" title="Wejście do opowieści" testId="terra-window-wejscie">
             <p className="mt-2 text-sm leading-relaxed text-amber-50/90">
               Wybierz rolę. Od razu czytasz pierwszą kwestię rozdziału 1, zanim będzie quiz i sztafeta.
             </p>
@@ -318,12 +319,11 @@ export function TerraHud() {
               </p>
             )}
             <p className="mt-4 text-sm text-amber-100/80">Komnaty Korytarza Granic są zakończeniami rozdziałów. Otworzysz je z przycisku Komnaty.</p>
-          </section>
-        </div>
+        </FloatingPanel>
       ) : (
-        <div className="mt-auto pointer-events-none p-3">
+        <div>
           {panel ? (
-          <section className="pointer-events-auto max-h-[46vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#120e08]/88 p-4 text-amber-50">
+          <FloatingPanel id="zadania" title={phaseTitle(game)} testId="terra-window-zadania">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-serif text-2xl text-white" data-testid="terra-phase" data-phase={game.phase}>
                 {phaseTitle(game)}
@@ -372,7 +372,7 @@ export function TerraHud() {
                 </Button>
               ))}
             </div>
-          </section>
+          </FloatingPanel>
           ) : null}
         </div>
       )}
@@ -409,9 +409,7 @@ function TablePanel() {
       : null
   const relayCast = solvers[story.relayTurn]
   return (
-    <div className="pointer-events-none mt-auto p-3">
-      <section className="pointer-events-auto max-h-[58vh] overflow-y-auto rounded-3xl border border-amber-200/30 bg-[#120e08]/92 p-4 text-amber-50">
-        <h2 className="font-serif text-2xl text-white">Czwórka przy Złotej Bramie</h2>
+    <FloatingPanel id="opowiesc" title="Czwórka przy Złotej Bramie" testId="terra-window-opowiesc">
         <p className="mt-1 text-sm text-amber-100/90">
           {roomCode ? `Kod pokoju ${roomCode}. ` : ''}
           {table.notice}
@@ -570,8 +568,7 @@ function TablePanel() {
         {(full || story.solo) && story.phase === 'finale' && <p className="mt-3 text-sm leading-relaxed">{FINALE}</p>}
         {story.note && <p className="mt-2 text-sm text-white">{story.note}</p>}
         {(mine === 'euklides' || story.solo) && <GuideList story={story} />}
-      </section>
-    </div>
+    </FloatingPanel>
   )
 }
 
@@ -822,8 +819,7 @@ function ChamberPanel() {
   if (chamber.id == null) return null
   const info = chamberInfo(chamber.id)
   return (
-    <div className="pointer-events-none mt-auto p-3">
-      <section className="pointer-events-auto max-h-[34vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#120e08]/88 p-4 text-amber-50">
+    <FloatingPanel id="komnata" title={info.name} testId="terra-window-komnata">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-serif text-2xl text-white" data-testid="terra-chamber-title">
             {info.name}
@@ -879,7 +875,6 @@ function ChamberPanel() {
             Ogród
           </Button>
         </div>
-      </section>
-    </div>
+    </FloatingPanel>
   )
 }
