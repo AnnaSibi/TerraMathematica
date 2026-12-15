@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { Billboard, Sky, Text } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
+import type { Group } from 'three'
 import { FONT } from '../../lab/font'
 import {
   arithTerm,
@@ -14,12 +17,15 @@ import {
   type InteractId,
 } from '../story/interact'
 import type { GameState } from '../game'
-import type { StoryState } from '../story/play'
+import { currentBeat, type StoryState } from '../story/play'
 import { formatRat, toNumber } from '../math/rational'
-import { CAST_ORDER, type CastId } from '../story/cast'
+import { CAST_LABEL, CAST_ORDER, type CastId } from '../story/cast'
+import type { Pose } from '../story/stations'
 import { STATIONS, nearStation } from '../story/stations'
+import { chamberInfo } from '../math/chambers'
 import { StoryFigure } from './Figures'
 import { TaskTablet } from './TaskTablet'
+import { TeleporterPads } from './Teleporters'
 
 function Label({ position, children }: { position: [number, number, number]; children: string }) {
   return (
@@ -200,6 +206,46 @@ function ChapterFive({ scene, t }: { scene: number; t: number }) {
   )
 }
 
+function SmoothCast({
+  cast,
+  pose,
+  self,
+  visit,
+}: {
+  cast: CastId
+  pose: Pose
+  self: CastId | null
+  visit: string | null
+}) {
+  const ref = useRef<Group>(null)
+  const shown = useRef({ x: pose.x, z: pose.z, yaw: pose.yaw })
+  useFrame((_, delta) => {
+    const group = ref.current
+    if (!group) return
+    const local = cast === self
+    if (local) {
+      shown.current = { x: pose.x, z: pose.z, yaw: pose.yaw }
+    } else {
+      const blend = 1 - Math.exp(-8 * delta)
+      shown.current.x += (pose.x - shown.current.x) * blend
+      shown.current.z += (pose.z - shown.current.z) * blend
+      shown.current.yaw += (pose.yaw - shown.current.yaw) * blend
+    }
+    group.position.set(shown.current.x, 0, shown.current.z)
+    group.rotation.y = shown.current.yaw
+  })
+  return (
+    <group ref={ref}>
+      <StoryFigure who={cast} remote={cast === self} />
+      <Billboard position={[0, 1.35, 0]}>
+        <Text font={FONT} fontSize={0.08} color="#1c140c" anchorX="center" maxWidth={1.8}>
+          {visit ? `${CAST_LABEL[cast].name} · ${visit}` : CAST_LABEL[cast].name}
+        </Text>
+      </Billboard>
+    </group>
+  )
+}
+
 export function StoryStage({
   story,
   game,
@@ -225,12 +271,36 @@ export function StoryStage({
       <Ground />
       {CAST_ORDER.map((cast) => {
         const pose = story.places[cast]
+        const visit = story.visits[cast]
         return (
-          <group key={cast} position={[pose.x, 0, pose.z]} rotation={[0, pose.yaw, 0]}>
-            <StoryFigure who={cast} remote={cast === self} />
-          </group>
+          <SmoothCast
+            key={cast}
+            cast={cast}
+            pose={pose}
+            self={self}
+            visit={visit == null ? null : chamberInfo(visit).name}
+          />
         )
       })}
+      <TeleporterPads />
+      {(() => {
+        const beat = currentBeat(story)
+        if (!beat?.spot || story.lineShown || (beat.gate !== 'walk' && beat.gate !== 'find')) return null
+        return (
+          <group position={[beat.spot.x, 0, beat.spot.z]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
+              <ringGeometry args={[0.28, 0.4, 24]} />
+              <meshStandardMaterial color={beat.gate === 'find' ? '#e2b657' : '#9be7ff'} emissive="#ffffff" emissiveIntensity={0.2} />
+            </mesh>
+            {beat.gate === 'find' && (
+              <mesh position={[0, 0.18, 0]}>
+                <sphereGeometry args={[0.1, 12, 12]} />
+                <meshStandardMaterial color="#e2b657" emissive="#e2b657" emissiveIntensity={0.5} />
+              </mesh>
+            )}
+          </group>
+        )
+      })()}
       {STATIONS.map((station) => {
         const pose = self ? story.places[self] : null
         const near = pose ? nearStation(pose, station) : false

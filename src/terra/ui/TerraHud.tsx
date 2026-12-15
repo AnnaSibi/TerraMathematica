@@ -16,7 +16,8 @@ import { FloatingPanel } from './FloatingPanel'
 import { PhoneMove } from './PhoneMove'
 import { interactReadout, interactsFor, type InteractId } from '../story/interact'
 import { STATIONS, nearStation, stationOptions } from '../story/stations'
-import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, teamScore, waitingLabel, type StoryState } from '../story/play'
+import { canAdvanceBeat, canAnswerLine, canGoBack, canPerformDuty, currentBeat, gatePending, lineChoices, lineQuizPending, nearSpot, teamScore, waitingLabel, type StoryState } from '../story/play'
+import { TELEPORTERS } from '../scene/teleporters'
 import type { RoundId } from '../story/relayBook'
 import { FormulaText } from './FormulaText'
 import { relayCode } from '../story/relayBook'
@@ -384,6 +385,28 @@ function seatedCount(seats: Partial<Record<CastId, string>>): number {
   return CAST_ORDER.filter((cast) => seats[cast]).length
 }
 
+function Minimap({ story, self }: { story: StoryState; self: CastId | null }) {
+  const place = (x: number, z: number) => ({
+    left: `${50 + (x / 7) * 40}%`,
+    top: `${50 - ((z - 2.2) / 7) * 40}%`,
+  })
+  return (
+    <div className="relative mt-3 h-28 rounded-2xl border border-white/15 bg-black/30" data-testid="terra-minimap">
+      {TELEPORTERS.map((pad) => (
+        <span key={pad.chamber} className="absolute h-1.5 w-1.5 bg-white/70" style={place(pad.x, pad.z)} />
+      ))}
+      {CAST_ORDER.map((cast) => (
+        <span
+          key={cast}
+          className="absolute h-2.5 w-2.5 rounded-full"
+          style={{ ...place(story.places[cast].x, story.places[cast].z), background: cast === self ? '#9be7ff' : '#e2b657' }}
+          title={CAST_LABEL[cast].name}
+        />
+      ))}
+    </div>
+  )
+}
+
 function TablePanel() {
   const table = useTerra((state) => state.table)
   const pickCast = useTerra((state) => state.pickCast)
@@ -420,6 +443,23 @@ function TablePanel() {
         <Button size="sm" variant="outline" className="mt-2" data-testid="terra-eyes" onClick={() => setEyes(!eyes)}>
           {eyes ? 'Widok zza ramienia' : 'Widok z oczu'}
         </Button>
+        <Minimap story={story} self={mine} />
+        {mine && story.visits[mine] != null && story.phase !== 'chamber' && (
+          <Button className="mt-3" data-testid="terra-return" onClick={() => storyAct({ type: 'visit', chamber: null })}>
+            Wróć na scenę
+          </Button>
+        )}
+        {mine &&
+          TELEPORTERS.filter((pad) => nearSpot(story.places[mine], pad, 1.15)).map((pad) => (
+            <Button
+              key={pad.chamber}
+              className="mt-3"
+              data-testid={`terra-enter-${pad.chamber}`}
+              onClick={() => storyAct({ type: 'visit', chamber: pad.chamber })}
+            >
+              Wejdź: {pad.name}. {pad.concept}
+            </Button>
+          ))}
         {mine &&
           STATIONS.filter((station) => nearStation(story.places[mine], station)).map((station) => (
             <div key={station.id} className="mt-3 rounded-2xl border border-amber-200/50 p-3" data-testid={`terra-station-${station.id}`}>
@@ -517,6 +557,7 @@ function TablePanel() {
             onSay={() => storyAct({ type: 'next' })}
             onBack={() => storyAct({ type: 'back' })}
             onPick={(text) => storyAct({ type: 'pick-line', text })}
+            onDuty={() => storyAct({ type: 'duty' })}
           />
         )}
         {(story.phase === 'quiz' || story.phase === 'relay') && mine && (
@@ -632,21 +673,25 @@ function NarrationLine({
   onSay,
   onBack,
   onPick,
+  onDuty,
 }: {
   story: StoryState
   mine: CastId | null
   onSay: () => void
   onBack: () => void
   onPick: (text: string) => void
+  onDuty: () => void
 }) {
   const beat = currentBeat(story)
   const book = chapterBook(story.chapter)
   if (!beat || !mine) return null
   const pending = lineQuizPending(story)
+  const duty = gatePending(story) && (beat.gate === 'walk' || beat.gate === 'find')
   const owns = canAdvanceBeat(story, mine) && (story.solo || mine === beat.owner)
   const skip = canAdvanceBeat(story, mine) && mine === 'euklides' && mine !== beat.owner && !story.solo
   const choosing = pending && canAnswerLine(story, mine)
-  const dim = !canAdvanceBeat(story, mine) && !choosing
+  const doing = duty && canPerformDuty(story, mine)
+  const dim = !canAdvanceBeat(story, mine) && !choosing && !doing
   const back = canGoBack(story, mine)
   return (
     <div className={`mt-3 rounded-2xl border p-3 ${dim ? 'border-white/10 opacity-70' : 'border-amber-200/60'}`} data-testid="terra-beat">
@@ -674,6 +719,11 @@ function NarrationLine({
             </button>
           ))}
         </div>
+      ) : duty ? (
+        <p className="mt-2 text-sm text-amber-100" data-testid="terra-duty">
+          {beat.gate === 'find' ? 'Znajdź złoty artefakt na scenie i stań przy nim.' : 'Podejdź do niebieskiego znacznika na scenie.'}
+          {' '}Kwestia odblokuje się na miejscu.
+        </p>
       ) : pending ? (
         <p className="mt-2 text-sm text-amber-100/80">{waitingLabel(story)}</p>
       ) : (
@@ -686,6 +736,15 @@ function NarrationLine({
         <Button variant="outline" data-testid="terra-back" disabled={!back} onClick={onBack}>
           Wstecz
         </Button>
+        {doing && (
+          <Button
+            className="h-12 px-5"
+            data-testid="terra-duty-done"
+            onClick={onDuty}
+          >
+            Jestem na miejscu
+          </Button>
+        )}
         {owns && (
           <Button className="h-12 px-5" data-testid="terra-next-scene" onClick={onSay}>
             Powiedziane

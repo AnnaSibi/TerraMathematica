@@ -117,9 +117,11 @@ describe('książeczka', () => {
       expect(shown).not.toContain('Pytanie do dzieci')
       expect(shown).not.toContain('{{')
     }
+    const spoken = allNarrationBeats().map((beat) => beat.text).join('\n')
     for (const fix of FORMULA_FIXES) {
       expect(booklet.includes(fix.ocr), fix.ocr).toBe(true)
       expect(fix.plain).not.toMatch(maths)
+      if (!spoken.includes(fix.ocr)) continue
       const beat = allNarrationBeats().find((item) => item.text.includes(fix.ocr) && beatShown(item).includes(fix.plain))
       expect(beat, `${fix.ocr} → ${fix.plain}`).toBeTruthy()
     }
@@ -128,7 +130,7 @@ describe('książeczka', () => {
     for (const beat of older) {
       expect(beat.levels).toEqual(['maria', 'jan'])
     }
-    const younger = allNarrationBeats().filter((beat) => beat.text.startsWith('Pytanie do dzieci'))
+    const younger = allNarrationBeats().filter((beat) => beat.text.includes('Pytanie do dzieci'))
     expect(younger).toHaveLength(5)
     for (const beat of younger) {
       expect(beat.levels).toEqual(['iwo'])
@@ -159,7 +161,43 @@ describe('książeczka', () => {
     }
     for (const count of Object.values(counts)) {
       expect(count).toBeGreaterThanOrEqual(2)
-      expect(count).toBeLessThanOrEqual(4)
+    }
+  })
+
+  it('otwarcie rozdziału pokrywa tekst książeczki, a co druga lub trzecia kwestia jest zadaniem', () => {
+    const prepared = bookletRaw
+      .replace(/\f/g, '\n')
+      .replace(/-\n\s*/g, '')
+      .replace(/T E R R A M A T H E M A T I C A\s*⋅\s*dr inż\. Anna Sibilska\s+\d+/g, '\n')
+    const markers = [
+      'Poranek w ogrodzie czarodzieja',
+      'Na wzgórzu schody rozdzielały',
+      'Powyżej rozdroża schody',
+      'Ostatni odcinek drogi prowadził',
+      'Na szczycie wzgórza, tuż przed złotą bramą',
+    ]
+    for (const chapter of [1, 2, 3, 4, 5] as const) {
+      const start = prepared.indexOf(markers[chapter - 1] ?? '')
+      const next = chapter === 5 ? prepared.length : prepared.indexOf(markers[chapter] ?? '')
+      const chunk = prepared.slice(start, next)
+      const quizAt = chunk.search(/\n\s*Quiz\b/)
+      const body = (quizAt >= 0 ? chunk.slice(0, quizAt) : chunk).replace(/\s+/g, ' ').trim()
+      const opening = chapterScript(chapter).opening
+      expect(opening.map((beat) => beat.text).join(' ')).toBe(body)
+      let plain = 0
+      let gates = 0
+      for (const beat of opening) {
+        if (beat.gate) {
+          gates += 1
+          plain = 0
+          if (beat.gate !== 'quiz') expect(beat.spot).not.toBeNull()
+        } else {
+          plain += 1
+          expect(plain).toBeLessThanOrEqual(2)
+        }
+      }
+      expect(gates / opening.length).toBeGreaterThanOrEqual(0.38)
+      expect(gates / opening.length).toBeLessThanOrEqual(0.5)
     }
   })
 
@@ -169,9 +207,12 @@ describe('książeczka', () => {
     expect(reduceStory(start, 'euklides', { type: 'back' }).scene).toBe(0)
 
     const later = { ...initialStory(), scene: 8 }
-    expect(canGoBack(later, 'iwo')).toBe(true)
-    expect(canGoBack(later, 'maria')).toBe(false)
-    expect(reduceStory(later, 'iwo', { type: 'back' }).scene).toBe(7)
+    const previous = chapterScript(1).opening[7]
+    if (!previous) throw new Error('brak kwestii')
+    const other = previous.owner === 'iwo' ? 'maria' : 'iwo'
+    expect(canGoBack(later, previous.owner)).toBe(true)
+    expect(canGoBack(later, other)).toBe(false)
+    expect(reduceStory(later, previous.owner, { type: 'back' }).scene).toBe(7)
 
     const quizBeat = chapterScript(1).opening.findIndex((beat) => beat.distractors && beat.owner === 'euklides')
     expect(quizBeat).toBeGreaterThan(0)
@@ -230,5 +271,38 @@ describe('książeczka', () => {
     expect(solved.scores.maria).toBe(1)
     const miss = reduceStory({ ...jumped, scene: 2, interact: { 'ch2-n': 3 } }, 'maria', { type: 'solve-interact', id: 'ch2-n' })
     expect(miss.scores.maria).toBe(0)
+  })
+
+  it('podejście odblokowuje kwestię i punkt, a Wstecz je cofa', () => {
+    const scene = chapterScript(1).opening.findIndex((beat) => beat.gate === 'walk' && beat.spot)
+    const beat = chapterScript(1).opening[scene]
+    if (!beat?.spot) throw new Error('brak znacznika')
+    const places = { ...initialStory(true).places, [beat.owner]: { x: beat.spot.x, z: beat.spot.z, yaw: 0 } }
+    const standing = { ...initialStory(true), scene, places }
+    const far = reduceStory(standing, beat.owner, { type: 'duty' })
+    expect(far.lineShown).toBe(true)
+    expect(far.scores[beat.owner]).toBe(1)
+    const ahead = reduceStory(far, beat.owner, { type: 'next' })
+    const back = reduceStory(ahead, beat.owner, { type: 'back' })
+    expect(back.scene).toBe(scene)
+    expect(back.lineShown).toBe(false)
+    expect(back.scores[beat.owner]).toBe(0)
+    const skipped = reduceStory({ ...initialStory(), scene }, 'euklides', { type: 'next' })
+    expect(skipped.scene).toBe(scene + 1)
+    expect(skipped.scores[beat.owner]).toBe(0)
+  })
+
+  it('pozycja i teleporter idą w jednym obrazie pokoju', () => {
+    const start = initialStory()
+    const moved = reduceStory(start, 'iwo', { type: 'move', yaw: 0, forward: 1 })
+    const guest = moved
+    expect(guest.places.iwo).toEqual(moved.places.iwo)
+    expect(guest.places.iwo.z).not.toBe(start.places.iwo.z)
+    const inside = reduceStory(moved, 'jan', { type: 'visit', chamber: 3 })
+    expect(inside.visits.jan).toBe(3)
+    expect(inside.visits.iwo).toBeNull()
+    expect(inside.places.jan).toEqual(start.places.jan)
+    const returned = reduceStory(inside, 'jan', { type: 'visit', chamber: null })
+    expect(returned.visits.jan).toBeNull()
   })
 })

@@ -40,6 +40,8 @@ export type StoryState = {
   bonus: Record<CastId, number>
   earned: { id: string; cast: CastId }[]
   places: Record<CastId, Pose>
+  /** Komnata, do której postać weszła teleporterem. Null zostawia ją na scenie. */
+  visits: Record<CastId, ChamberId | null>
   interact: Partial<Record<InteractId, number>>
   note: string
   guide: GuideNote[]
@@ -53,6 +55,8 @@ export type StoryAction =
   | { type: 'set-interact'; id: InteractId; value: number }
   | { type: 'solve-interact'; id: InteractId }
   | { type: 'move'; yaw: number; forward: -1 | 0 | 1 }
+  | { type: 'duty' }
+  | { type: 'visit'; chamber: ChamberId | null }
   | { type: 'station'; id: string; answer: string }
   | { type: 'quiz'; picks: readonly [Choice, Choice] }
   | { type: 'relay'; value: number }
@@ -85,6 +89,7 @@ export function initialStory(solo = false): StoryState {
       jan: { ...START_PLACES.jan },
       euklides: { ...START_PLACES.euklides },
     },
+    visits: { iwo: null, maria: null, jan: null, euklides: null },
     interact: {},
     note: 'Euklides czyta pierwszą scenę.',
     guide: [],
@@ -105,13 +110,18 @@ export function currentBeat(state: StoryState): NarrBeat | null {
 
 export function lineQuizPending(state: StoryState): boolean {
   const beat = currentBeat(state)
-  return beat?.distractors != null && !state.lineShown
+  return beat?.gate === 'quiz' && beat.distractors != null && !state.lineShown
+}
+
+export function gatePending(state: StoryState): boolean {
+  const beat = currentBeat(state)
+  return beat?.gate != null && !state.lineShown
 }
 
 export function canAdvanceBeat(state: StoryState, cast: CastId): boolean {
   const beat = currentBeat(state)
   if (!beat) return false
-  if (lineQuizPending(state)) {
+  if (gatePending(state)) {
     if (state.solo) return false
     return cast === 'euklides'
   }
@@ -121,9 +131,22 @@ export function canAdvanceBeat(state: StoryState, cast: CastId): boolean {
 }
 
 export function canAnswerLine(state: StoryState, cast: CastId): boolean {
-  if (!lineQuizPending(state)) return false
-  if (state.solo) return true
-  return cast === currentBeat(state)?.owner
+  const beat = currentBeat(state)
+  if (!lineQuizPending(state) || !beat) return false
+  if (state.solo || beat.speaker === 'Narrator') return true
+  return cast === beat.owner
+}
+
+/** Podejście i szukanie artefaktu. Narratora może wykonać każdy, kwestię postaci jej rola. */
+export function canPerformDuty(state: StoryState, cast: CastId): boolean {
+  const beat = currentBeat(state)
+  if (!beat || (beat.gate !== 'walk' && beat.gate !== 'find') || state.lineShown) return false
+  if (state.solo || beat.speaker === 'Narrator') return true
+  return cast === beat.owner
+}
+
+export function nearSpot(pose: Pose, spot: { x: number; z: number }, reach = 1.35): boolean {
+  return Math.hypot(pose.x - spot.x, pose.z - spot.z) <= reach
 }
 
 function previousBeat(state: StoryState): NarrBeat | null {
@@ -274,8 +297,16 @@ export function waitingLabel(state: StoryState): string {
     const beat = currentBeat(state)
     if (!beat) return 'Czekamy na kolejną kwestię.'
     if (lineQuizPending(state)) {
-      const who = beat.speaker === 'Narrator' ? 'Euklides' : castLine(beat.owner)
+      const who = beat.speaker === 'Narrator' ? 'każdy' : castLine(beat.owner)
       return `Czekamy, aż ${who} wybierze swoją kwestię.`
+    }
+    if (gatePending(state) && beat.gate === 'walk') {
+      const who = beat.speaker === 'Narrator' ? 'każdy' : castLine(beat.owner)
+      return `Czekamy, aż ${who} podejdzie do znacznika.`
+    }
+    if (gatePending(state) && beat.gate === 'find') {
+      const who = beat.speaker === 'Narrator' ? 'każdy' : castLine(beat.owner)
+      return `Czekamy, aż ${who} znajdzie artefakt.`
     }
     if (beat.speaker === 'Narrator') return 'Czekamy, aż Euklides przeczyta narrację.'
     return `Czekamy, aż ${castLine(beat.owner)} przeczyta swoją kwestię.`
@@ -435,6 +466,24 @@ export function reduceStory(state: StoryState, cast: CastId, action: StoryAction
     const from = state.places[cast]
     const next = applyStep(from, action.yaw, action.forward)
     return { ...state, places: { ...state.places, [cast]: next } }
+  }
+  if (action.type === 'duty') {
+    const beat = currentBeat(state)
+    if (!beat?.spot || !canPerformDuty(state, cast)) return note(state, waitingLabel(state))
+    const pose = state.places[cast]
+    if (!pose || !nearSpot(pose, beat.spot)) return note(state, 'Podejdź bliżej znacznika na scenie.')
+    const done = award(
+      { ...state, lineShown: true },
+      linePointId(state.chapter, state.lane, state.scene),
+      beat.owner,
+    )
+    return note(done, beat.gate === 'find' ? 'Artefakt znaleziony. Przeczytaj kwestię.' : 'Jesteś na miejscu. Przeczytaj kwestię.')
+  }
+  if (action.type === 'visit') {
+    return note(
+      { ...state, visits: { ...state.visits, [cast]: action.chamber } },
+      action.chamber == null ? 'Wracasz na scenę opowieści.' : `Wchodzisz do komnaty ${action.chamber}.`,
+    )
   }
   if (action.type === 'station') {
     const found = taskById(action.id)

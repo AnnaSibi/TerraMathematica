@@ -10,7 +10,7 @@ import { ROOM_ALPHABET } from '../roomCode'
 import { chapterBook, quizFor, type Choice } from '../story/book'
 import { beatShown, levelCaption } from '../story/narracja'
 import { interactsFor } from '../story/interact'
-import { canAdvanceBeat, canAnswerLine, canGoBack, currentBeat, lineChoices, lineQuizPending, teamScore } from '../story/play'
+import { canAdvanceBeat, canAnswerLine, canGoBack, canPerformDuty, currentBeat, gatePending, lineChoices, lineQuizPending, teamScore } from '../story/play'
 import type { RoundId } from '../story/relayBook'
 import { shownLine } from '../story/wzory'
 import { CAST_ORDER, castLine, type CastId } from '../story/cast'
@@ -147,10 +147,13 @@ function StoryPlates() {
       : null
   const beat = currentBeat(story)
   const pending = lineQuizPending(story)
+  const duty = beat != null && gatePending(story) && (beat.gate === 'walk' || beat.gate === 'find') && canPerformDuty(story, mine)
   const options = beat && pending ? lineChoices(story) : []
   const text =
     beat && pending
       ? `${beat.speaker} wybiera kwestię. ${options.map((option, index) => `${index + 1}. ${shownLine(option)}`).join(' ')}`
+      : duty && beat
+        ? `${beat.speaker}. ${beat.gate === 'find' ? 'Znajdź artefakt.' : 'Podejdź do znacznika.'}`
       : beat
       ? `${levelCaption(beat) ? `${levelCaption(beat)}. ` : ''}${beat.speaker}. ${beatShown(beat)}`
       : story.phase === 'quiz' && quizCast && !story.quizDone[quizCast]
@@ -187,6 +190,9 @@ function StoryPlates() {
             if (spec) storyAct({ type: 'solve-interact', id: spec.id })
           }}
         />
+      )}
+      {duty && (
+        <PlateButton label="Jestem" position={[0, -0.35, 0]} width={0.9} onPress={() => storyAct({ type: 'duty' })} />
       )}
       {pending && canAnswerLine(story, mine) &&
         options.map((option, index) => (

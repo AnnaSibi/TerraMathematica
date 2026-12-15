@@ -9,6 +9,7 @@ import { useTerra } from '../store'
 import { autoView, VIEWS, type ViewId } from '../views'
 import { terraXr } from '../xr'
 import { ChamberRoom } from './ChamberRoom'
+import { ReturnPad } from './Teleporters'
 import { Garden } from './Garden'
 import { FollowCam } from './Follow'
 import { StoryStage } from './StoryStage'
@@ -114,6 +115,7 @@ export function TerraCanvas() {
           <>
             <color attach="background" args={['#101820']} />
             <ChamberRoom chamber={chamber} />
+            {table?.self && table.story.visits[table.self] != null && table.story.phase !== 'chamber' ? <ReturnPad /> : null}
           </>
         ) : null}
         {follow ? null : <DeskOrbit />}
